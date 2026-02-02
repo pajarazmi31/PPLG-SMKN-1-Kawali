@@ -158,19 +158,17 @@
                                         </button>
                                     </form>
 
-                                    {{-- Tolak --}}
-                                    <form action="{{ route('admin.proyek.reject', $proyek) }}" method="POST" class="inline">
-                                        @csrf
-                                        <button type="submit"
-                                                class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#EF4444] flex items-center justify-center text-white text-xs transition-all duration-300 hover:scale-110 hover:shadow-lg"
-                                                title="Reject">
-                                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd"
-                                                      d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                                                      clip-rule="evenodd"></path>
-                                            </svg>
-                                        </button>
-                                    </form>
+                                    {{-- ✅ TOLAK: KLIK BUKA MODAL --}}
+                                    <button type="button"
+                                            onclick="openRejectModal({{ $proyek->id }}, '{{ addslashes($proyek->nama_siswa) }}')"
+                                            class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#EF4444] flex items-center justify-center text-white text-xs transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                                            title="Reject">
+                                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                                  clip-rule="evenodd"></path>
+                                        </svg>
+                                    </button>
 
                                 </div>
                             </td>
@@ -192,6 +190,65 @@
             <p class="text-xs sm:text-sm text-gray-500 text-center">Tidak ada postingan yang menunggu konfirmasi saat ini.</p>
         </div>
     @endif
+</div>
+
+{{-- ========================================
+     ✅ MODAL REJECT + INPUT CATATAN ADMIN
+======================================== --}}
+<div id="rejectModal" class="hidden fixed inset-0 z-[9999] bg-black/50 px-3 sm:px-4">
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[92vw] sm:max-w-lg">
+        <div class="rounded-2xl bg-white shadow-2xl overflow-hidden border border-gray-200">
+            
+            {{-- Header --}}
+            <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-200 flex items-center justify-between">
+                <h3 class="text-sm sm:text-base font-semibold text-gray-900">Tolak Proyek</h3>
+                <button type="button" onclick="closeRejectModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Form --}}
+            <form id="rejectForm" method="POST" action="">
+                @csrf
+                <div class="px-4 sm:px-6 py-4 sm:py-5 max-h-[60vh] overflow-y-auto">
+                    
+                    {{-- Info Siswa --}}
+                    <div class="mb-4 p-3 bg-red-50 border border-red-100 rounded-lg">
+                        <p class="text-xs text-red-600 mb-1">Anda akan menolak proyek dari:</p>
+                        <p class="text-sm font-semibold text-red-900" id="rejectNamaSiswa">-</p>
+                    </div>
+
+                    {{-- Input Catatan --}}
+                    <div>
+                        <label for="catatan_admin" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Alasan Penolakan <span class="text-red-500">*</span>
+                        </label>
+                        <textarea id="catatan_admin" name="catatan_admin" rows="5" required
+                                  class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                                  placeholder="Contoh: Thumbnail kurang jelas, deskripsi terlalu singkat, mohon perbaiki..."></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Minimal 5 karakter. Catatan akan dilihat oleh siswa.</p>
+                        <p id="catatanError" class="hidden text-xs text-red-500 mt-1"></p>
+                    </div>
+
+                </div>
+
+                {{-- Footer --}}
+                <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-gray-200 flex justify-end gap-3">
+                    <button type="button" onclick="closeRejectModal()"
+                            class="px-4 py-2.5 rounded-lg border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2.5 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition">
+                        Tolak Proyek
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
 </div>
 
 <style>
@@ -223,8 +280,11 @@
     }
 </style>
 
-{{-- SCRIPT JAM REALTIME --}}
+{{-- SCRIPT JAM REALTIME + MODAL --}}
 <script>
+// ==================
+// JAM REALTIME
+// ==================
 (function () {
     const clockEl = document.getElementById('adminClock');
     const dateEl  = document.getElementById('adminDate');
@@ -234,11 +294,7 @@
 
     function render() {
         const now = new Date();
-
-        // HH:mm:ss
         clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-
-        // Hari, dd Mon yyyy (Indonesia)
         dateEl.textContent = now.toLocaleDateString('id-ID', {
             weekday: 'long',
             day: '2-digit',
@@ -250,6 +306,62 @@
     render();
     setInterval(render, 1000);
 })();
+
+// ==================
+// MODAL REJECT
+// ==================
+const modal = document.getElementById('rejectModal');
+const form = document.getElementById('rejectForm');
+const namaSiswaEl = document.getElementById('rejectNamaSiswa');
+const catatanInput = document.getElementById('catatan_admin');
+const catatanError = document.getElementById('catatanError');
+
+function openRejectModal(proyekId, namaSiswa) {
+    // Set action form
+    form.action = `/admin/proyek/${proyekId}/reject`;
+    
+    // Set nama siswa
+    namaSiswaEl.textContent = namaSiswa;
+    
+    // Reset input & error
+    catatanInput.value = '';
+    catatanError.classList.add('hidden');
+    
+    // Show modal
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+    
+    // Focus textarea
+    setTimeout(() => catatanInput.focus(), 100);
+}
+
+function closeRejectModal() {
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+}
+
+// Close modal dengan ESC
+document.addEventListener('keydown', function(e) {
+    if (!modal.classList.contains('hidden') && e.key === 'Escape') {
+        closeRejectModal();
+    }
+});
+
+// Validasi form sebelum submit
+form.addEventListener('submit', function(e) {
+    const catatan = catatanInput.value.trim();
+    
+    if (catatan.length < 5) {
+        e.preventDefault();
+        catatanError.textContent = 'Catatan minimal 5 karakter.';
+        catatanError.classList.remove('hidden');
+        catatanInput.focus();
+        return false;
+    }
+    
+    catatanError.classList.add('hidden');
+    return true;
+});
 </script>
 
 @endsection

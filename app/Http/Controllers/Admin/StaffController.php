@@ -42,7 +42,7 @@ class StaffController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nip'      => 'required|string|max:30|unique:staff,nip',
+            'nip'      => 'required|string|max:30|unique:staffs,nip',
             'name'     => 'required|string|max:255',
             'position' => 'required|string|max:255',
             'photo'    => 'nullable|image|max:2048',
@@ -67,7 +67,7 @@ class StaffController extends Controller
     public function update(Request $request, Staff $staff)
     {
         $validated = $request->validate([
-            'nip'      => 'required|string|max:30|unique:staff,nip,' . $staff->id,
+            'nip'      => 'required|string|max:30|unique:staffs,nip,' . $staff->id,
             'name'     => 'required|string|max:255',
             'position' => 'required|string|max:255',
             'photo'    => 'nullable|image|max:2048',

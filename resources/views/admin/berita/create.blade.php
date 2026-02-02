@@ -45,7 +45,8 @@
               method="POST"
               enctype="multipart/form-data"
               class="space-y-6"
-              id="beritaForm">
+              id="beritaForm"
+              novalidate>
             @csrf
 
             {{-- Judul --}}
@@ -217,6 +218,55 @@
     </div>
 </div>
 
+{{-- =========================
+     ✅ MODAL VALIDASI FORM (NO X)
+========================= --}}
+<div id="beritaInvalidModal"
+     class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
+    {{-- backdrop --}}
+    <div class="absolute inset-0 bg-black/50" data-close-berita-modal></div>
+
+    {{-- modal box --}}
+    <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+            <h3 class="text-base font-semibold text-gray-900">Form belum lengkap</h3>
+        </div>
+
+        <div class="p-6">
+            <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-yellow-100 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 9v2m0 4h.01M5.07 19H18.93c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
+                    </svg>
+                </div>
+
+                <div class="min-w-0 w-full">
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        Ada beberapa field yang wajib diisi sebelum submit:
+                    </p>
+
+                    <ul id="beritaInvalidList" class="mt-3 space-y-2 text-sm text-gray-700">
+                        {{-- diisi via JS --}}
+                    </ul>
+
+                    <p class="text-xs text-gray-500 mt-4">
+                        Isi dulu datanya, baru klik tombol <span class="font-semibold">Tambah Data</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-gray-200 bg-white flex justify-end">
+            <button type="button"
+                    class="px-5 py-2.5 rounded-lg text-sm font-medium bg-gray-900 hover:bg-gray-800 text-white transition-colors"
+                    data-close-berita-modal>
+                Oke
+            </button>
+        </div>
+    </div>
+</div>
+
 @push('scripts')
 <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
 
@@ -329,19 +379,83 @@ function handlePickSquare(input) {
   setSideFromFile(file);
 }
 
-// ===== SUBMIT SYNC + VALIDATION =====
-document.getElementById('beritaForm').addEventListener('submit', function(e) {
-  document.getElementById('description').value = quill.root.innerHTML;
+// ============================
+// ✅ MODAL VALIDATION (NO ALERT)
+// ============================
+const beritaForm = document.getElementById('beritaForm');
+const modal = document.getElementById('beritaInvalidModal');
+const list = document.getElementById('beritaInvalidList');
 
-  if (quill.getText().trim().length === 0) {
-    e.preventDefault();
-    document.getElementById('descClientError').classList.remove('hidden');
-    quill.focus();
-    return;
-  }
-  document.getElementById('descClientError').classList.add('hidden');
+function openModal(missing) {
+  list.innerHTML = '';
+  missing.forEach(item => {
+    const li = document.createElement('li');
+    li.className = 'flex items-start gap-2';
+    li.innerHTML = `
+      <span class="mt-0.5 w-5 h-5 rounded-full bg-yellow-100 text-yellow-700 flex items-center justify-center text-xs font-bold">!</span>
+      <span>${item}</span>
+    `;
+    list.appendChild(li);
+  });
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+modal.addEventListener('click', (e) => {
+  if (e.target.matches('[data-close-berita-modal]')) closeModal();
 });
 
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+    e.preventDefault();
+    closeModal();
+  }
+});
+
+// ===== SUBMIT SYNC + VALIDATION =====
+beritaForm.addEventListener('submit', function(e) {
+  document.getElementById('description').value = quill.root.innerHTML;
+
+  const missing = [];
+
+  const title = (document.getElementById('titleInput')?.value || '').trim();
+  const hasDesc = quill.getText().trim().length > 0;
+
+  const photoLandscape = document.getElementById('photoLandscape');
+  const photoSquare = document.getElementById('photoSquare');
+
+  const fileLand = photoLandscape?.files?.[0] ?? null;
+  const fileSq = photoSquare?.files?.[0] ?? null;
+
+  if (!title) missing.push('Judul wajib diisi.');
+  if (!hasDesc) missing.push('Deskripsi wajib diisi.');
+  if (!fileLand) missing.push('Foto 1 [Landscape] wajib diupload.');
+  if (!fileSq) missing.push('Foto 2 [Square] wajib diupload.');
+
+  if (missing.length > 0) {
+    e.preventDefault();
+    openModal(missing);
+
+    // optional: fokus otomatis ke yg pertama kosong
+    if (!title) document.getElementById('titleInput')?.focus();
+    else if (!hasDesc) quill.focus();
+    else if (!fileLand) photoLandscape?.focus();
+    else if (!fileSq) photoSquare?.focus();
+
+    return false;
+  }
+
+  // client error desc label (kalau masih dipake)
+  document.getElementById('descClientError').classList.add('hidden');
+});
 
 updatePreviewText();
 </script>

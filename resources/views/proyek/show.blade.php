@@ -13,149 +13,116 @@
 @section('title', ($proyek->judul ?? 'Detail Proyek') . ' - Jurusan PPLG')
 
 @section('content')
-<div class="min-h-screen">
+<div class="min-h-screen bg-[#F7F8FB]">
 
     {{-- HERO SECTION --}}
     <section class="pt-2 md:pt-4">
-        <div class="hero-container relative w-full rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden bg-gradient-to-b from-gray-900 via-gray-700 to-gray-500 shadow-lg group"
-             style="animation: fadeIn 0.8s ease-out;">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="hero-container relative w-full rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800 via-gray-600 to-gray-500 shadow-lg group"
+                 style="animation: fadeIn 0.8s ease-out;">
 
-            @php $heroImage = $proyek->thumbnail; @endphp
+                @php $heroImage = $proyek->thumbnail; @endphp
 
-            @if($heroImage)
-                <img src="{{ $imgUrl($heroImage) }}"
-                     class="w-full h-full object-cover opacity-30 transition-all duration-700 group-hover:opacity-40 group-hover:scale-105"
-                     alt="{{ $proyek->judul }}">
-            @endif
+                @if($heroImage)
+                    <img src="{{ $imgUrl($heroImage) }}"
+                         class="w-full h-full object-cover opacity-50 transition-all duration-700 group-hover:opacity-60 group-hover:scale-105"
+                         alt="{{ $proyek->judul }}">
+                @endif
 
-            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/75"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/50"></div>
 
-            <div class="absolute inset-0 flex items-end">
-                <div class="w-full px-4 sm:px-6 md:px-8 pb-5 md:pb-8">
-                    <h1 class="hero-title text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight drop-shadow-2xl transition-transform duration-500 group-hover:translate-x-2"
-                        style="animation: slideUp 0.8s ease-out 0.2s both;">
-                        {{ $proyek->judul ?? '-' }}
-                    </h1>
+                <div class="absolute inset-0 flex items-end">
+                    <div class="w-full px-4 sm:px-6 md:px-8 pb-5 md:pb-8">
+                        <h1 class="hero-title text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight drop-shadow-2xl transition-transform duration-500 group-hover:translate-x-2"
+                            style="animation: slideUp 0.8s ease-out 0.2s both;">
+                            {{ $proyek->judul ?? '-' }}
+                        </h1>
 
-                    <p class="text-gray-100 mt-2 md:mt-3 text-sm md:text-base transition-all duration-500 group-hover:translate-x-2"
-                       style="animation: slideUp 0.8s ease-out 0.3s both;">
-                        {{ $proyek->nama_siswa ?? '-' }}
-                        @if(!empty($proyek->kelas))
-                            <span class="text-white/70"> • {{ $proyek->kelas }}</span>
-                        @endif
-                        @if(!empty($proyek->nis))
-                            <span class="text-white/70"> • NIS {{ $proyek->nis }}</span>
-                        @endif
-                    </p>
+                        <p class="text-gray-100 mt-2 text-xs sm:text-sm md:text-base transition-all duration-500 group-hover:translate-x-2"
+                           style="animation: slideUp 0.8s ease-out 0.3s both;">
+                            Pembuat : {{ $proyek->nama_siswa ?? '-' }}
+                            @if(!empty($proyek->kelas))
+                                <span class="text-white/90"> • {{ $proyek->kelas }}</span>
+                            @endif
+                        </p>
+                    </div>
                 </div>
-            </div>
 
+            </div>
         </div>
     </section>
 
-    {{-- DETAIL CARD --}}
-    <section class="pt-8 md:pt-10 pb-8 md:pb-10">
-        <div class="bg-white rounded-lg md:rounded-xl lg:rounded-2xl shadow-sm p-4 sm:p-6 md:p-8"
+    {{-- DETAIL SECTION - TANPA CARD --}}
+    <section class="pt-8 md:pt-10 pb-20 md:pb-28">
+        <div class="max-w-6xl mx-auto px-6"
              style="animation: fadeInUp 0.8s ease-out 0.4s both;">
 
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 mb-5 md:mb-6">
-                <div>
-                    <h2 class="text-base sm:text-lg font-semibold text-gray-900">Detail Proyek</h2>
-                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Informasi lengkap proyek siswa.</p>
-                </div>
+            <div class="mb-5 md:mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900">Deskripsi Singkat</h2>
             </div>
 
-            <div class="space-y-4 md:space-y-5 text-sm text-gray-700">
+            <div class="space-y-4 md:space-y-5 text-sm md:text-base text-gray-700">
                 <div class="prose prose-sm sm:prose max-w-none leading-relaxed">
                     {!! $proyek->deskripsi ?: '<p class="text-gray-400">Deskripsi belum tersedia.</p>' !!}
                 </div>
 
                 @if(!empty($proyek->link_demo))
-                    <div class="pt-3 md:pt-4 border-t border-gray-100">
-                        <p class="text-gray-500 font-medium mb-1.5 text-xs sm:text-sm">Link Demo</p>
-                        <a href="{{ $proyek->link_demo }}" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700 text-xs sm:text-sm font-medium transition-colors group">
-                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                            </svg>
-                            <span class="break-all">{{ Str::limit($proyek->link_demo, 60) }}</span>
-                        </a>
+                    <div class="pt-3 md:pt-4">
+                        <p class="text-gray-900 font-normal text-sm md:text-base italic">
+                            Link Demo : <a href="{{ $proyek->link_demo }}" target="_blank" rel="noopener noreferrer"
+                           class="text-orange-accent hover:text-orange-600 font-normal transition hover:translate-x-1 inline-block underline">{{ $proyek->link_demo }}</a>
+                        </p>
                     </div>
                 @endif
             </div>
 
-            <div class="mt-6 md:mt-8 pt-5 md:pt-6 border-t border-gray-100">
-                <a href="{{ route('proyek.index') }}"
-                   class="inline-flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs sm:text-sm font-medium transition-all duration-300 hover:shadow-md">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                    </svg>
-                    <span>Kembali</span>
-                </a>
-            </div>
         </div>
     </section>
 
-    {{-- PROYEK LAINNYA: SAMAKAN DENGAN CARD DESKRIPSI (CARD PUTIH YANG SAMA) --}}
+    {{-- REKOMENDASI PROYEK LAINNYA - TANPA CARD PEMBUNGKUS --}}
     @if(isset($relatedProyeks) && $relatedProyeks->count())
-        <section class="pb-10 md:pb-12">
-            <div class="bg-white rounded-lg md:rounded-xl lg:rounded-2xl shadow-sm p-4 sm:p-6 md:p-8"
+        <section class="pb-10 md:pb-16" style="font-family: 'Poppins', sans-serif;">
+            <div class="max-w-6xl mx-auto px-6"
                  style="animation: fadeInUp 0.8s ease-out 0.55s both;">
 
-                <div class="mb-5 md:mb-6">
-                    <h2 class="text-base sm:text-lg font-semibold text-gray-900">
-                        {{ $relatedTitle ?? 'Proyek Lainnya' }}
-                    </h2>
-                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
-                        Rekomendasi proyek lain yang mungkin kamu suka.
-                    </p>
-                </div>
+                <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-6">
+                    {{ $relatedTitle ?? 'Proyek Lainnya Yang Mungkin Anda Suka' }}
+                </h2>
 
-                {{-- GRID CARD: tetap style index --}}
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach ($relatedProyeks as $item)
-                        <a href="{{ route('proyek.show', $item) }}"
-                           class="group no-underline"
-                           style="animation: fadeInUp 0.6s ease-out {{ $loop->index * 0.08 }}s both;">
-                            <div class="bg-white rounded-lg md:rounded-xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 md:hover:-translate-y-3 hover:border-teal-400 border border-transparent h-full">
-
+                        <article class="floating-card bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-500"
+                                 style="animation: fadeInUp 0.6s ease-out {{ $loop->index * 0.08 }}s both;">
+                            <a href="{{ route('proyek.show', $item) }}" class="block overflow-hidden">
                                 @if($imgUrl($item->thumbnail))
-                                    <div class="w-full h-40 sm:h-44 md:h-48 bg-gray-200 overflow-hidden">
-                                        <img src="{{ $imgUrl($item->thumbnail) }}"
-                                             alt="{{ $item->judul }}"
-                                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                                    </div>
+                                    <img src="{{ $imgUrl($item->thumbnail) }}"
+                                         class="w-full h-44 object-cover transition-transform duration-500 hover:scale-110"
+                                         alt="{{ $item->judul }}">
                                 @else
-                                    <div class="w-full h-40 sm:h-44 md:h-48 bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
-                                        <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                        </svg>
-                                    </div>
+                                    <div class="w-full h-44 bg-gradient-to-b from-gray-200 via-gray-300 to-gray-400"></div>
                                 @endif
+                            </a>
 
-                                <div class="p-4 md:p-5 transition-colors duration-300 group-hover:bg-gray-50">
-                                    <h3 class="text-gray-900 font-semibold text-base md:text-lg mb-1 group-hover:text-orange-accent transition-colors duration-300 line-clamp-2">
-                                        {{ $item->judul ?? '-' }}
-                                    </h3>
+                            <div class="p-4">
+                                <h3 class="font-semibold text-gray-900 text-sm leading-snug">
+                                    <a href="{{ route('proyek.show', $item) }}" class="hover:text-teal-700 transition-colors">
+                                        {{ Str::limit($item->judul, 80) }}
+                                    </a>
+                                </h3>
 
-                                    <p class="text-gray-700 text-xs md:text-sm">
-                                        {{ $item->nama_siswa ?? '-' }}
-                                        @if(!empty($item->kelas))
-                                            <span class="text-gray-400 text-xs"> • {{ $item->kelas }}</span>
-                                        @endif
-                                    </p>
-
-                                    @if(!empty($item->deskripsi_singkat))
-                                        <p class="text-gray-500 text-xs mt-2 line-clamp-2">
-                                            {{ $item->deskripsi_singkat }}
-                                        </p>
+                                <p class="text-xs text-gray-500 mt-2">
+                                    {{ $item->nama_siswa ?? '-' }}
+                                    @if(!empty($item->kelas))
+                                        <span class="text-gray-400"> • {{ $item->kelas }}</span>
                                     @endif
-                                </div>
+                                </p>
+
+                                <a href="{{ route('proyek.show', $item) }}"
+                                   class="text-sm text-orange-accent hover:text-orange-600 transition hover:translate-x-1 font-semibold mt-3 inline-block underline">
+                                    Lihat selengkapnya...
+                                </a>
                             </div>
-                        </a>
+                        </article>
                     @endforeach
                 </div>
 
@@ -166,6 +133,9 @@
 </div>
 
 <style>
+    /* Import Poppins Font */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
     /* Prose styling */
     .prose p { margin: 0 0 1rem 0; }
     .prose strong { font-weight: 700; }
@@ -178,22 +148,48 @@
     /* Hero height */
     .hero-container { height: 280px; }
 
+    /* Floating Card Animation - Lebih Terlihat */
+    .floating-card {
+        animation: floating 4s ease-in-out infinite;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .floating-card:hover {
+        animation-play-state: paused;
+        transform: translateY(-15px) scale(1.02);
+    }
+
+    .floating-card:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    .floating-card:nth-child(2) {
+        animation-delay: 1.3s;
+    }
+
+    .floating-card:nth-child(3) {
+        animation-delay: 2.6s;
+    }
+
+    @keyframes floating {
+        0%, 100% {
+            transform: translateY(0px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        50% {
+            transform: translateY(-20px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    }
+
     /* Animations */
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Clamp */
-    .line-clamp-2{
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
     @media (max-width: 640px){
         .hero-container { height: 220px; }
-        .hero-title { font-size: 1.25rem; line-height: 1.75rem; }
+        .hero-title { font-size: 1.125rem; line-height: 1.5rem; }
     }
 
     @media (min-width: 1025px){

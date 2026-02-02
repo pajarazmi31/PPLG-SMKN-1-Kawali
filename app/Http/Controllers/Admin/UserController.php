@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Kelas;
+use App\Models\Proyek; // ✅ TAMBAHKAN INI
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -108,7 +109,39 @@ class UserController extends Controller
             unset($data['password']);
         }
 
+        // ✅ SIMPAN DATA LAMA UNTUK PENGECEKAN
+        $oldNama = $user->nama;
+        $oldUsername = $user->username;
+        $oldKelas = $user->kelas;
+
+        // Update user
         $user->update($data);
+
+        // ========================================
+        // ✅ AUTO-SYNC PROYEK SISWA
+        // ========================================
+        if ($data['role'] === 'siswa') {
+            // Cek apakah ada perubahan pada nama, username (NIS), atau kelas
+            $namaBerubah = $oldNama !== $data['nama'];
+            $nisBerubah = $oldUsername !== $data['username'];
+            $kelasBerubah = $oldKelas !== ($data['kelas'] ?? null);
+
+            if ($namaBerubah || $nisBerubah || $kelasBerubah) {
+                // Update semua proyek milik siswa ini
+                $updatedCount = Proyek::where('user_id', $user->id)->update([
+                    'nama_siswa' => $data['nama'],
+                    'nis' => $data['username'],
+                    'kelas' => $data['kelas'] ?? null,
+                ]);
+
+                // Optional: Tambahkan info ke flash message
+                if ($updatedCount > 0) {
+                    return redirect()
+                        ->route('admin.users.index', ['role' => $data['role']])
+                        ->with('success', "User berhasil diperbarui. {$updatedCount} proyek siswa ikut diperbarui.");
+                }
+            }
+        }
 
         return redirect()
             ->route('admin.users.index', ['role' => $data['role']])

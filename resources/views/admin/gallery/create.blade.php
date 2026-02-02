@@ -130,8 +130,7 @@
 
 {{-- =========================
      ✅ MODAL VALIDASI FORM (Tailwind)
-     - UI selaras admin panel
-     - blok native browser popup
+     - TANPA tombol X
 ========================= --}}
 <div id="galleryInvalidModal"
      class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
@@ -140,17 +139,8 @@
 
     {{-- modal box --}}
     <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
             <h3 class="text-base font-semibold text-gray-900">Form belum lengkap</h3>
-            <button type="button"
-                    class="w-9 h-9 rounded-lg hover:bg-gray-100 grid place-items-center transition"
-                    aria-label="Close"
-                    data-close-gallery-modal>
-                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
         </div>
 
         <div class="p-6">
@@ -264,7 +254,6 @@
     });
 
     form.addEventListener('submit', function (e) {
-        // validasi manual (native HTML validation dimatikan pakai novalidate)
         const missing = [];
 
         const file = input?.files?.[0] ?? null;
@@ -279,7 +268,6 @@
             e.preventDefault();
             openModal(missing);
 
-            // auto focus field pertama kosong
             if (!file) input?.focus();
             else if (!title) titleInput?.focus();
             else if (!category) categorySelect?.focus();

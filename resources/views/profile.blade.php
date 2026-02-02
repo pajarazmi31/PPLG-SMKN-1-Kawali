@@ -95,7 +95,7 @@
 
     <div class="p-0">
         <div class="row g-3 g-md-4 align-items-stretch">
-            <div class="col-lg-6 order-2 order-lg-1">
+            <div class="col-lg-6 order-2 order-lg-1 pe-5">
                 <div class="h-100 d-flex align-items-center">
                     @if($profile && $profile->about)
                         @php
@@ -139,7 +139,7 @@
 
 {{-- Visi Misi Tujuan --}}
 <section class="mb-16 scroll-animate">
-    <div class="rounded-2xl p-4 p-md-6 p-lg-10" style="background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);">
+    <div class="rounded-2xl p-4 p-md-6 p-lg-10 py-5" style="background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);">
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-center mb-6 md:mb-8 text-gray-800">Visi, Misi, & Tujuan</h2>
 
         <div class="row g-3 g-md-4">

@@ -165,8 +165,25 @@
                         <td class="py-4 px-4 text-sm text-gray-700">{{ $proyek->kelas }}</td>
                         <td class="py-4 px-4 text-sm text-gray-700">{{ $proyek->nis }}</td>
                         <td class="py-4 px-4">
-                            <div class="inline-flex items-center justify-center w-10 h-10 {{ $config['bg'] }} rounded-xl">
-                                <i class="bi bi-{{ $config['icon'] }} {{ $config['text'] }} text-lg"></i>
+                            <div class="flex items-center gap-2">
+                                {{-- Icon Status --}}
+                                <div class="inline-flex items-center justify-center w-10 h-10 {{ $config['bg'] }} rounded-xl">
+                                    <i class="bi bi-{{ $config['icon'] }} {{ $config['text'] }} text-lg"></i>
+                                </div>
+
+                                {{-- ✅ TOMBOL LIHAT CATATAN (khusus ditolak) --}}
+                                @if($status === 'ditolak' && $proyek->catatan_admin)
+                                    <button type="button" 
+                                            onclick="openCatatanModal('{{ addslashes($proyek->judul) }}', '{{ addslashes($proyek->catatan_admin) }}')"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium hover:bg-red-100 transition-all"
+                                            title="Lihat Catatan Admin">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        <span>Lihat Catatan</span>
+                                    </button>
+                                @endif
                             </div>
                         </td>
                     </tr>
@@ -196,8 +213,76 @@
     @endif
 </div>
 
-{{-- SCRIPT JAM --}}
+{{-- ========================================
+     ✅ MODAL CATATAN ADMIN (UNTUK SISWA)
+======================================== --}}
+<div id="catatanModal" class="hidden fixed inset-0 z-[9999] bg-black/50 px-3 sm:px-4">
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[92vw] sm:max-w-lg">
+        <div class="rounded-2xl bg-white shadow-2xl overflow-hidden border border-red-200">
+            
+            {{-- Header --}}
+            <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-red-50 border-b border-red-200 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-semibold text-red-900">Proyek Ditolak</h3>
+                </div>
+                <button type="button" onclick="closeCatatanModal()" class="text-red-400 hover:text-red-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Content --}}
+            <div class="px-4 sm:px-6 py-4 sm:py-5 max-h-[60vh] overflow-y-auto">
+                
+                {{-- Judul Proyek --}}
+                <div class="mb-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <p class="text-xs text-gray-500 mb-1">Proyek:</p>
+                    <p class="text-sm font-semibold text-gray-900" id="catatanJudulProyek">-</p>
+                </div>
+
+                {{-- Catatan dari Admin --}}
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        📝 Catatan dari Admin:
+                    </label>
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
+                        <p class="text-sm text-gray-800 leading-relaxed whitespace-pre-wrap" id="catatanContent">-</p>
+                    </div>
+                </div>
+
+                {{-- Info Tambahan --}}
+                <div class="mt-4 p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                    <p class="text-xs text-blue-700">
+                        💡 <strong>Saran:</strong> Perbaiki proyek sesuai catatan admin, lalu upload ulang.
+                    </p>
+                </div>
+
+            </div>
+
+            {{-- Footer --}}
+            <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-gray-200 flex justify-end">
+                <button type="button" onclick="closeCatatanModal()"
+                        class="px-5 py-2.5 rounded-lg bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800 transition">
+                    Tutup
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{{-- SCRIPT JAM + MODAL --}}
 <script>
+// ==================
+// JAM REALTIME
+// ==================
 (function () {
     const clockEl = document.getElementById('siswaClock');
     const dateEl  = document.getElementById('siswaDate');
@@ -219,6 +304,33 @@
     render();
     setInterval(render, 1000);
 })();
+
+// ==================
+// MODAL CATATAN
+// ==================
+const catatanModal = document.getElementById('catatanModal');
+const catatanJudulEl = document.getElementById('catatanJudulProyek');
+const catatanContentEl = document.getElementById('catatanContent');
+
+function openCatatanModal(judul, catatan) {
+    catatanJudulEl.textContent = judul;
+    catatanContentEl.textContent = catatan;
+    
+    catatanModal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+}
+
+function closeCatatanModal() {
+    catatanModal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+}
+
+// Close modal dengan ESC
+document.addEventListener('keydown', function(e) {
+    if (!catatanModal.classList.contains('hidden') && e.key === 'Escape') {
+        closeCatatanModal();
+    }
+});
 </script>
 
 @endsection

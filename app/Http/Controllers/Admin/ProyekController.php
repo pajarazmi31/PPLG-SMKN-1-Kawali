@@ -58,15 +58,14 @@ class ProyekController extends Controller
             'is_published'      => ['nullable'],
         ]);
 
-        // ✅ upload thumbnail ke disk public
         if ($request->hasFile('thumbnail')) {
             $data['thumbnail'] = $request->file('thumbnail')->store('proyek', 'public');
-            // hasil: "proyek/namafile.jpg"
         }
 
         $data['slug'] = $this->uniqueSlug($data['judul']);
         $data['status'] = 'diterima';
         $data['is_published'] = true;
+        $data['catatan_admin'] = null;
 
         Proyek::create($data);
 
@@ -87,7 +86,6 @@ class ProyekController extends Controller
 
     public function update(Request $request, Proyek $proyek)
     {
-        // ✅ VALIDASI: detail proyek saja (data siswa kita kunci dari DB)
         $data = $request->validate([
             'judul'             => ['required', 'string', 'max:255'],
             'deskripsi'         => ['nullable', 'string'],
@@ -97,17 +95,14 @@ class ProyekController extends Controller
             'is_published'      => ['nullable'],
         ]);
 
-        // ✅ kunci data siswa: ambil dari DB, bukan request
         $data['nama_siswa'] = $proyek->nama_siswa;
-        $data['nis'] = $proyek->nis;
-        $data['kelas'] = $proyek->kelas;
+        $data['nis']        = $proyek->nis;
+        $data['kelas']      = $proyek->kelas;
 
-        // ✅ slug update kalau judul berubah
         if ($proyek->judul !== $data['judul']) {
             $data['slug'] = $this->uniqueSlug($data['judul']);
         }
 
-        // ✅ handle upload thumbnail baru (hapus lama, simpan baru)
         if ($request->hasFile('thumbnail')) {
             $this->deletePublicFileIfExists($proyek->thumbnail);
             $data['thumbnail'] = $request->file('thumbnail')->store('proyek', 'public');
@@ -115,6 +110,7 @@ class ProyekController extends Controller
 
         $data['status'] = 'diterima';
         $data['is_published'] = true;
+        $data['catatan_admin'] = null;
 
         $proyek->update($data);
 
@@ -124,10 +120,9 @@ class ProyekController extends Controller
 
     public function destroy(Proyek $proyek)
     {
-        // ✅ hapus file thumbnail juga
         $this->deletePublicFileIfExists($proyek->thumbnail);
-
         $proyek->delete();
+
         return back()->with('success', 'Proyek berhasil dihapus.');
     }
 
@@ -141,19 +136,28 @@ class ProyekController extends Controller
         $proyek->update([
             'status' => 'diterima',
             'is_published' => true,
+            'catatan_admin' => null, // reset catatan lama
         ]);
 
         return back()->with('success', 'Proyek disetujui.');
     }
 
-    public function reject(Proyek $proyek)
+    /**
+     * 🔴 REJECT + CATATAN (TAMBAHAN SAJA)
+     */
+    public function reject(Request $request, Proyek $proyek)
     {
+        $data = $request->validate([
+            'catatan_admin' => ['required', 'string', 'min:5'],
+        ]);
+
         $proyek->update([
             'status' => 'ditolak',
             'is_published' => false,
+            'catatan_admin' => $data['catatan_admin'],
         ]);
 
-        return back()->with('success', 'Proyek ditolak.');
+        return back()->with('success', 'Proyek ditolak dengan catatan.');
     }
 
     private function uniqueSlug(string $judul): string
@@ -170,26 +174,15 @@ class ProyekController extends Controller
         return $slug;
     }
 
-    /**
-     * ✅ Aman hapus file di disk public.
-     * Menerima value thumbnail dalam format:
-     * - "proyek/abc.jpg"
-     * - "public/proyek/abc.jpg"
-     * - "storage/proyek/abc.jpg"
-     * - "/storage/proyek/abc.jpg"
-     */
     private function deletePublicFileIfExists(?string $path): void
     {
         if (!$path) return;
 
         $p = trim($path);
-
-        // normalisasi berbagai format yang sering kejadian
         $p = preg_replace('#^/storage/#', '', $p);
         $p = preg_replace('#^storage/#', '', $p);
         $p = preg_replace('#^public/#', '', $p);
 
-        // sekarang harusnya jadi "proyek/abc.jpg"
         if ($p && Storage::disk('public')->exists($p)) {
             Storage::disk('public')->delete($p);
         }

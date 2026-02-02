@@ -118,6 +118,9 @@ class ProyekController extends Controller
         $data['status'] = 'pending';
         $data['is_published'] = 0;
 
+        // ✅ PENTING: reset catatan admin (default)
+        $data['catatan_admin'] = null;
+
         if ($request->hasFile('thumbnail')) {
             $data['thumbnail'] = $request->file('thumbnail')->store('proyek_thumbnails', 'public');
         }
@@ -158,7 +161,6 @@ class ProyekController extends Controller
 
         $user = auth()->user();
 
-        
         $data['nama_siswa'] = $user->nama ?? $proyek->nama_siswa;
         $data['kelas']      = $user->kelas ?? $proyek->kelas;
         $data['nis']        = $user->username ?? ($user->nis ?? $proyek->nis);
@@ -168,9 +170,12 @@ class ProyekController extends Controller
             $data['slug'] = $this->uniqueSlug($data['judul'], $proyek->id);
         }
 
-        // ✅ INI KUNCI: setelah edit, wajib verifikasi ulang admin
+        // ✅ setelah edit → verifikasi ulang admin
         $data['status'] = 'pending';
         $data['is_published'] = 0;
+
+        // ✅ PENTING: reset catatan admin setelah revisi
+        $data['catatan_admin'] = null;
 
         // ✅ thumbnail baru: hapus lama, simpan baru
         if ($request->hasFile('thumbnail')) {
@@ -186,7 +191,6 @@ class ProyekController extends Controller
 
     public function destroy(string $idOrSlug)
     {
-        
         $proyek = $this->findMineOrFail($idOrSlug);
 
         $this->deletePublicFileIfExists($proyek->thumbnail);

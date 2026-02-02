@@ -24,4 +24,22 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+   
+    public function proyeks()
+    {
+        return $this->hasMany(Proyek::class);
+    }
+
+   
+    public function isSiswa()
+    {
+        return $this->role === 'siswa';
+    }
+
+  
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
 }

@@ -73,6 +73,7 @@
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-600">Nama</th>
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-600">Kelas</th>
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-600">NIS</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-600">Judul</th>
                         <th class="px-6 py-3 text-center text-sm font-semibold text-gray-600">Status</th>
                         <th class="px-6 py-3 text-center text-sm font-semibold text-gray-600">Aksi</th>
                     </tr>
@@ -91,6 +92,11 @@
                             </td>
                             <td class="px-6 py-4 text-sm text-gray-700">
                                 {{ $proyek->nis ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-700">
+                                <div class="max-w-xs truncate" title="{{ $proyek->judul }}">
+                                    {{ $proyek->judul }}
+                                </div>
                             </td>
                             <td class="px-6 py-4 text-center">
                                 @if($proyek->is_published)
@@ -144,7 +150,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-10 text-center text-gray-500">
+                            <td colspan="7" class="px-6 py-10 text-center text-gray-500">
                                 Belum ada data proyek. Klik <strong>"Tambah Proyek"</strong> untuk menambahkan proyek baru.
                             </td>
                         </tr>

@@ -16,7 +16,7 @@
 <div class="max-w-7xl mx-auto px-4 py-3">
 
     <form method="GET" action="{{ route('berita.index') }}" class="mb-8" style="animation: slideDown 0.6s ease-out;">
-        <div class="flex items-center bg-gray-100 border border-gray-300 rounded-xl px-4 py-3 shadow-sm gap-3 transition-all duration-300 hover:shadow-md hover:border-teal-400">
+        <div class="flex items-center bg-gray-100 border border-gray-300 rounded-xl px-2 py-2 shadow-sm gap-3 transition-all duration-300 hover:shadow-md hover:border-teal-400">
 
             <!-- BUTTON SEARCH (AKTIF) DI KIRI -->
             <button

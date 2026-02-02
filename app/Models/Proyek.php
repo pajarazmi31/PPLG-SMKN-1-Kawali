@@ -20,9 +20,9 @@ class Proyek extends Model
         'link_demo',
         'thumbnail',
         'status',
+        'catatan_admin',
         'is_published',
         'slug',
-        // 'source', // ❗hapus kalau kolomnya memang tidak ada di tabel
     ];
 
     protected $casts = [

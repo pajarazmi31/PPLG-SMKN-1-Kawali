@@ -57,7 +57,7 @@
 
         <a href="{{ route('berita.index') }}"
            class="text-sm text-gray-600 hover:text-orange-accent transition hover:translate-x-1">
-            Lihat semua →
+            Lihat semua
         </a>
     </div>
 

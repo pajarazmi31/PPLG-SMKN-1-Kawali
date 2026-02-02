@@ -69,6 +69,9 @@
               id="proyekForm">
             @csrf
 
+            {{-- =========================
+                 SECTION: DATA SISWA
+               ========================= --}}
             <div class="rounded-xl border border-gray-200 bg-gray-50/60 p-5 space-y-4">
                 <div class="flex items-start justify-between gap-4">
                     <div>
@@ -116,13 +119,15 @@
                     </div>
                 </div>
 
-                {{-- Hidden fields (yang dikirim ke controller) --}}
+                {{-- Hidden fields --}}
                 <input type="hidden" id="nama_siswa" name="nama_siswa" value="{{ old('nama_siswa') }}">
                 <input type="hidden" id="kelas" name="kelas" value="{{ old('kelas') }}">
                 <input type="hidden" id="nis" name="nis" value="{{ old('nis') }}">
             </div>
 
-            {{-- SECTION: DETAIL PROYEK --}}
+            {{-- =========================
+                 SECTION: DETAIL PROYEK
+               ========================= --}}
             <div class="rounded-xl border border-gray-200 p-5 space-y-6">
                 <div class="flex items-start justify-between gap-4">
                     <div>
@@ -153,7 +158,7 @@
 
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1">
-                        Deskripsi Lengkap
+                        Deskripsi Lengkap <span class="text-red-500">*</span>
                     </label>
 
                     <div id="editorDeskripsi" class="bg-white rounded-lg border border-gray-300"></div>
@@ -172,10 +177,11 @@
 
                     <div>
                         <label for="thumbnail" class="block text-sm font-semibold text-gray-700 mb-1">
-                            Thumbnail Proyek
+                            Thumbnail Proyek <span class="text-red-500">*</span>
                         </label>
                         <input type="file" id="thumbnail" name="thumbnail" accept="image/*"
                                class="block w-full text-sm text-gray-700 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-teal-700 file:text-white hover:file:bg-teal-800">
+                        <p class="text-xs text-gray-400 mt-1">Wajib upload thumbnail saat menambah proyek baru.</p>
                     </div>
                 </div>
             </div>
@@ -196,58 +202,48 @@
 </div>
 
 {{-- =========================
-     ✅ Modal Warning Validasi (UI selaras)
-========================= --}}
-<div id="formWarningModal"
-     class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
-    {{-- backdrop --}}
-    <div class="absolute inset-0 bg-black/50" data-close-warning-modal></div>
+     MODAL VALIDASI (REAL CENTER, TANPA X)
+   ========================= --}}
+<div id="formWarningModal" class="hidden">
+    <div class="fixed inset-0 z-[9999] bg-black/30 px-4">
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg">
+            <div class="rounded-2xl bg-white shadow-2xl overflow-hidden border border-gray-200">
 
-    {{-- modal box --}}
-    <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-            <h3 class="text-base font-semibold text-gray-900">Form Belum Lengkap</h3>
-
-            <button type="button"
-                    class="w-9 h-9 rounded-lg hover:bg-gray-100 grid place-items-center transition"
-                    aria-label="Close"
-                    data-close-warning-modal>
-                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
-
-        <div class="p-6">
-            <div class="flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M12 9v2m0 4h.01M5.07 19H18.93c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
-                    </svg>
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-base font-semibold text-gray-900">Form belum lengkap</h3>
                 </div>
 
-                <div class="min-w-0">
-                    <p class="text-sm text-gray-700 leading-relaxed" id="formWarningMessage">
-                        Mohon lengkapi data yang wajib diisi.
-                    </p>
+                <div class="px-6 py-5">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-2xl bg-yellow-100 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M12 9v4m0 4h.01M10.29 3.86l-8.02 13.89A2 2 0 004 21h16a2 2 0 001.73-3.25L13.71 3.86a2 2 0 00-3.42 0z"/>
+                            </svg>
+                        </div>
 
-                    <ul id="formWarningList" class="mt-3 space-y-1 text-sm text-gray-600 list-disc list-inside hidden"></ul>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm text-gray-700 mb-3" id="formWarningMessage">
+                                Ada data yang belum kamu isi:
+                            </p>
 
-                    <p class="text-xs text-gray-500 mt-3">
-                        Lengkapi dulu ya biar datanya aman dan nggak error di server.
-                    </p>
+                            <ul id="formWarningList" class="space-y-2"></ul>
+
+                            <p class="text-xs text-gray-500 mt-3">
+                                Isi dulu datanya, baru klik tombol <span class="font-semibold text-gray-600">Simpan Proyek</span>.
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
+                <div class="px-6 py-4 border-t border-gray-200 flex justify-end">
+                    <button type="button" id="closeWarningModalBtn"
+                            class="px-7 py-2.5 rounded-xl bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition">
+                        Oke
+                    </button>
+                </div>
+
             </div>
-        </div>
-
-        <div class="px-6 py-4 border-t border-gray-200 bg-white flex flex-col sm:flex-row gap-2 sm:gap-3 sm:justify-end">
-            <button type="button"
-                    class="w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-medium bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors"
-                    data-close-warning-modal>
-                Oke
-            </button>
         </div>
     </div>
 </div>
@@ -261,7 +257,6 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-
     const $siswa = $('#siswa_id');
 
     $siswa.select2({
@@ -306,6 +301,9 @@ document.addEventListener('DOMContentLoaded', function () {
     $siswa.on('change', fillSiswaFields);
     fillSiswaFields();
 
+    // =========================
+    // QUILL
+    // =========================
     const quill = new Quill('#editorDeskripsi', {
         theme: 'snow',
         modules: {
@@ -321,93 +319,101 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     const textarea = document.getElementById('deskripsi');
-
     if (textarea.value && textarea.value.trim() !== '') {
         quill.root.innerHTML = textarea.value;
     }
-
     quill.on('text-change', function () {
         textarea.value = quill.root.innerHTML;
     });
 
-    // ============================
-    // ✅ Modal Warning helper
-    // ============================
-    const warningModal = document.getElementById('formWarningModal');
-    const warningMsg   = document.getElementById('formWarningMessage');
-    const warningList  = document.getElementById('formWarningList');
+    // =========================
+    // MODAL (PIN TO BODY, TRUE CENTER)
+    // =========================
+    const warningModalRoot = document.getElementById('formWarningModal');
+    document.body.appendChild(warningModalRoot); // FIX utama: pindah ke body biar center
 
-    const openWarning = (message, items = []) => {
-        if (!warningModal) return;
+    const warningMsg  = document.getElementById('formWarningMessage');
+    const warningList = document.getElementById('formWarningList');
+    const closeBtn    = document.getElementById('closeWarningModalBtn');
 
-        warningMsg.textContent = message || 'Mohon lengkapi data yang wajib diisi.';
+    function openWarning(items = []) {
+        warningList.innerHTML = '';
 
-        if (warningList) {
-            warningList.innerHTML = '';
-            if (items.length) {
-                warningList.classList.remove('hidden');
-                items.forEach((it) => {
-                    const li = document.createElement('li');
-                    li.textContent = it;
-                    warningList.appendChild(li);
-                });
-            } else {
-                warningList.classList.add('hidden');
-            }
-        }
+        items.forEach(txt => {
+            const li = document.createElement('li');
+            li.className = 'flex items-center gap-3 text-gray-700';
+            li.innerHTML = `
+                <span class="w-6 h-6 rounded-full bg-yellow-100 flex items-center justify-center shrink-0">
+                    <span class="text-yellow-700 text-sm font-bold">!</span>
+                </span>
+                <span class="text-sm">${txt}</span>
+            `;
+            warningList.appendChild(li);
+        });
 
-        warningModal.classList.remove('hidden');
-        warningModal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-    };
+        warningModalRoot.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+    }
 
-    const closeWarning = () => {
-        if (!warningModal) return;
-        warningModal.classList.add('hidden');
-        warningModal.classList.remove('flex');
-        document.body.style.overflow = '';
-    };
+    function closeWarning() {
+        warningModalRoot.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
 
-    warningModal?.addEventListener('click', (e) => {
-        if (e.target.closest('[data-close-warning-modal]')) closeWarning();
+    closeBtn.addEventListener('click', closeWarning);
+
+    // backdrop close
+    warningModalRoot.addEventListener('click', function(e){
+        if (e.target.classList.contains('fixed')) closeWarning();
     });
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && warningModal && !warningModal.classList.contains('hidden')) {
-            e.preventDefault();
-            closeWarning();
-        }
+    // esc close
+    document.addEventListener('keydown', function(e){
+        if (!warningModalRoot.classList.contains('hidden') && e.key === 'Escape') closeWarning();
     });
 
-    // ============================
-    // ✅ Submit validation => Modal (NO alert)
-    // ============================
+    // =========================
+    // VALIDATION SUBMIT
+    // =========================
+    function stripHtml(html) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        return (tmp.textContent || tmp.innerText || '').trim();
+    }
+
     document.getElementById('proyekForm').addEventListener('submit', function (e) {
         textarea.value = quill.root.innerHTML;
 
         const missing = [];
 
         // wajib: siswa
-        if (!$siswa.val()) missing.push('Siswa wajib dipilih');
+        if (!$siswa.val()) missing.push('Siswa wajib dipilih.');
 
         // wajib: judul
         const judul = (document.getElementById('judul')?.value || '').trim();
-        if (!judul) missing.push('Judul proyek wajib diisi');
+        if (!judul) missing.push('Judul proyek wajib diisi.');
 
-        // hidden fields siswa wajib kebentuk
+        // wajib: deskripsi
+        const descText = stripHtml(quill.root.innerHTML);
+        if (!descText) missing.push('Deskripsi wajib diisi.');
+
+        // wajib: thumbnail (create)
+        const thumb = document.getElementById('thumbnail');
+        if (!thumb || !thumb.files || thumb.files.length === 0) {
+            missing.push('Thumbnail proyek wajib diupload.');
+        }
+
+        // hidden siswa
         const nis   = ($('#nis').val() || '').trim();
         const kelas = ($('#kelas').val() || '').trim();
         const nama  = ($('#nama_siswa').val() || '').trim();
-
         if ($siswa.val() && (!nis || !kelas || !nama)) {
             missing.push('Data siswa belum lengkap (nama/kelas/nis). Pilih ulang siswa.');
         }
 
         if (missing.length) {
             e.preventDefault();
-            openWarning('Ada data yang belum kamu isi:', missing);
-
-            // auto fokus ke bagian atas biar user langsung ngerti
+            openWarning(missing);
             window.scrollTo({ top: 0, behavior: 'smooth' });
             return false;
         }

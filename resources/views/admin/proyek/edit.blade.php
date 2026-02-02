@@ -61,10 +61,8 @@
                         <h3 class="text-sm font-bold text-gray-900">Data Siswa</h3>
                         <p class="text-xs text-gray-500 mt-0.5">Data siswa dikunci dan tidak bisa diubah saat edit.</p>
                     </div>
-                   
                 </div>
 
-                {{-- TAMPILAN READONLY --}}
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div class="rounded-lg border border-gray-200 bg-white p-3">
                         <div class="text-[11px] text-gray-500 mb-1">Nama</div>
@@ -91,8 +89,7 @@
                     </div>
                 </div>
 
-                {{-- Hidden fields (yang dikirim ke controller) --}}
-                {{-- NOTE: karena ini edit, datanya harus tetap dari $proyek (locked) --}}
+                {{-- Hidden fields --}}
                 <input type="hidden" name="siswa_id" value="{{ old('siswa_id', $proyek->siswa_id ?? '') }}">
                 <input type="hidden" name="nama_siswa" value="{{ old('nama_siswa', $proyek->nama_siswa) }}">
                 <input type="hidden" name="kelas" value="{{ old('kelas', $proyek->kelas) }}">
@@ -104,7 +101,7 @@
             </div>
 
             {{-- =========================
-                 SECTION: DETAIL PROYEK (STEP 2)
+                 SECTION: DETAIL PROYEK
                ========================= --}}
             <div class="rounded-xl border border-gray-200 p-5 space-y-6">
                 <div class="flex items-start justify-between gap-4">
@@ -112,7 +109,6 @@
                         <h3 class="text-sm font-bold text-gray-900">Detail Proyek</h3>
                         <p class="text-xs text-gray-500 mt-0.5">Perbarui informasi proyek di bawah ini.</p>
                     </div>
-                    
                 </div>
 
                 <div>
@@ -137,13 +133,15 @@
 
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1">
-                        Deskripsi Lengkap
+                        Deskripsi Lengkap <span class="text-red-500">*</span>
                     </label>
 
                     <div id="editorDeskripsi" class="bg-white rounded-lg border border-gray-300"></div>
                     <textarea id="deskripsi" name="deskripsi" class="hidden">{!! old('deskripsi', $proyek->deskripsi) !!}</textarea>
+                    <p class="text-xs text-gray-400 mt-1">Wajib diisi.</p>
                 </div>
 
+                {{-- ✅ LINK DEMO TETAP ADA --}}
                 <div class="grid md:grid-cols-[1fr,auto] gap-4 items-start">
                     <div>
                         <label for="link_demo" class="block text-sm font-semibold text-gray-700 mb-1">
@@ -188,12 +186,64 @@
         </form>
     </div>
 </div>
+
+{{-- =========================
+     POPUP VALIDASI FORM (TAMPILAN TETAP SAMA, RESPONSIVE MOBILE)
+========================= --}}
+<div id="validationModal" class="hidden">
+    <div class="fixed inset-0 z-[9999] bg-black/30 px-4">
+        {{-- ✅ responsive width --}}
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[92vw] sm:max-w-xl">
+            <div class="rounded-2xl bg-white shadow-2xl overflow-hidden border border-gray-200">
+
+                {{-- Header --}}
+                <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200">
+                    <h3 class="text-sm sm:text-base md:text-lg font-semibold text-gray-900">Form belum lengkap</h3>
+                </div>
+
+                {{-- Body --}}
+                <div class="px-4 sm:px-6 py-4 sm:py-5 max-h-[60vh] overflow-y-auto">
+                    <div class="flex gap-3 sm:gap-4 items-start">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-yellow-100 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M12 9v4m0 4h.01M10.29 3.86l-8.02 13.89A2 2 0 004 21h16a2 2 0 001.73-3.25L13.71 3.86a2 2 0 00-3.42 0z"/>
+                            </svg>
+                        </div>
+
+                        <div class="flex-1">
+                            <p class="text-xs sm:text-sm text-gray-700 mb-3">
+                                Ada beberapa field yang wajib diisi sebelum submit:
+                            </p>
+
+                            <ul id="missingFieldsList" class="space-y-2"></ul>
+
+                            <p class="text-[11px] sm:text-xs text-gray-500 mt-3">
+                                Isi dulu datanya, baru klik tombol <span class="font-semibold text-gray-600">Simpan Perubahan</span>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Footer --}}
+                <div class="px-4 sm:px-6 py-3 sm:py-4 border-t border-gray-200 flex justify-end">
+                    <button type="button" id="closeModalBtn"
+                            class="px-6 sm:px-7 py-2.5 rounded-xl bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition">
+                        Oke
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
 <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+
     const quill = new Quill('#editorDeskripsi', {
         theme: 'snow',
         modules: {
@@ -208,6 +258,7 @@ document.addEventListener('DOMContentLoaded', function () {
         placeholder: 'Jelaskan detail proyek...'
     });
 
+    const form = document.getElementById('proyekForm');
     const textarea = document.getElementById('deskripsi');
 
     if (textarea.value && textarea.value.trim() !== '') {
@@ -218,8 +269,102 @@ document.addEventListener('DOMContentLoaded', function () {
         textarea.value = quill.root.innerHTML;
     });
 
-    document.getElementById('proyekForm').addEventListener('submit', function () {
+    // =========================
+    // MODAL
+    // =========================
+    const modalRoot = document.getElementById('validationModal');
+    document.body.appendChild(modalRoot);
+
+    const missingList = document.getElementById('missingFieldsList');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openModal(missingFields) {
+        missingList.innerHTML = '';
+
+        missingFields.forEach(field => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2 text-gray-700';
+
+            li.innerHTML = `
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-yellow-100 flex items-center justify-center shrink-0">
+                    <span class="text-yellow-700 text-xs font-bold">!</span>
+                </span>
+                <span class="text-xs sm:text-sm">${field}</span>
+            `;
+
+            missingList.appendChild(li);
+        });
+
+        modalRoot.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+        modalRoot.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+
+    modalRoot.addEventListener('click', function (e) {
+        if (e.target.classList.contains('fixed')) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e){
+        if (!modalRoot.classList.contains('hidden') && e.key === 'Escape') closeModal();
+    });
+
+    // =========================
+    // VALIDATION
+    // =========================
+    function stripHtml(html) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        return (tmp.textContent || tmp.innerText || '').trim();
+    }
+
+    function setErrorState(el, isError) {
+        if (!el) return;
+        if (isError) el.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+        else el.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+    }
+
+    form.addEventListener('submit', function (e) {
         textarea.value = quill.root.innerHTML;
+
+        const missing = [];
+
+        const judul = document.getElementById('judul');
+        const judulVal = judul.value.trim();
+
+        if (!judulVal) {
+            missing.push('Judul wajib diisi.');
+            setErrorState(judul, true);
+        } else {
+            setErrorState(judul, false);
+        }
+
+        const editorBox = document.querySelector('#editorDeskripsi');
+        const deskripsiText = stripHtml(quill.root.innerHTML);
+
+        if (!deskripsiText) {
+            missing.push('Deskripsi wajib diisi.');
+            if (editorBox) editorBox.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+        } else {
+            if (editorBox) editorBox.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+        }
+
+        if (missing.length > 0) {
+            e.preventDefault();
+            openModal(missing);
+
+            if (!judulVal) {
+                judul.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                judul.focus();
+            } else {
+                editorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
     });
 });
 </script>

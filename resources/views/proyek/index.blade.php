@@ -39,7 +39,7 @@
             style="text-shadow: 0 2px 8px rgba(0,0,0,0.3); animation: slideUp 0.8s ease-out;">
             {{ $pengaturan->hero_judul ?? 'Proyek Pembuatan Aplikasi dan Website Siswa PPLG SMKN 1 Kawali' }}
         </h1>
-        <p class="text-white text-base md:text-lg max-w-3xl font-medium opacity-95"
+        <p class="text-white text-base md:text-lg max-w-3xl font-light opacity-95"
            style="animation: slideUp 0.8s ease-out 0.2s both;">
             {{ $pengaturan->hero_subjudul ?? 'Proyek ini bertujuan mengembangkan aplikasi dan website sebagai implementasi kompetensi siswa PPLG SMKN 1 Kawali dalam bidang teknologi.' }}
         </p>
@@ -51,38 +51,33 @@
     @if($proyeks->count())
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($proyeks as $proyek)
-                <a href="{{ route('proyek.show', $proyek) }}" class="group no-underline"
+                <a href="{{ route('proyek.show', $proyek) }}" class="group no-underline block"
                    style="animation: fadeInUp 0.6s ease-out {{ $loop->index * 0.1 }}s both;">
-                    <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:border-teal-400 border border-transparent">
-
-                        @if($imgUrl($proyek->thumbnail))
-                            <div class="w-full h-48 bg-gray-200 overflow-hidden">
-                                <img src="{{ $imgUrl($proyek->thumbnail) }}"
-                                     alt="{{ $proyek->judul }}"
-                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                            </div>
-                        @else
-                            <div class="w-full h-48 bg-gradient-to-br from-gray-300 to-gray-400"></div>
-                        @endif
-
-                        <div class="p-5 transition-colors duration-300 group-hover:bg-gray-50">
-                            <h3 class="text-gray-900 font-semibold text-lg mb-1 group-hover:text-orange-accent transition-colors duration-300">
-                                {{ $proyek->judul }}
-                            </h3>
-                            <p class="text-gray-700 text-sm">
-                                {{ $proyek->nama_siswa }}
-                                @if($proyek->kelas)
-                                    <span class="text-gray-400 text-xs"> • {{ $proyek->kelas }}</span>
-                                @endif
-                            </p>
-
-                            @if(!empty($proyek->deskripsi_singkat))
-                                <p class="text-gray-500 text-xs mt-2 line-clamp-2">
-                                    {{ $proyek->deskripsi_singkat }}
-                                </p>
-                            @endif
+                    
+                    {{-- IMAGE - Ukuran Fixed 340x262 (sesuai Figma) --}}
+                    @if($imgUrl($proyek->thumbnail))
+                        <div class="w-full h-[262px] bg-gray-200 rounded-lg overflow-hidden mb-3">
+                            <img src="{{ $imgUrl($proyek->thumbnail) }}"
+                                 alt="{{ $proyek->judul }}"
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                         </div>
+                    @else
+                        <div class="w-full h-[262px] bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg mb-3"></div>
+                    @endif
+
+                    {{-- CONTENT --}}
+                    <div>
+                        <h3 class="text-gray-900 font-semibold text-sm leading-snug mb-1 group-hover:text-orange-accent transition-colors duration-300">
+                            {{ $proyek->judul }}
+                        </h3>
+                        <p class="text-gray-600 text-xs">
+                            {{ $proyek->nama_siswa }}
+                            @if($proyek->kelas)
+                                <span class="text-gray-500"> • {{ $proyek->kelas }}</span>
+                            @endif
+                        </p>
                     </div>
+
                 </a>
             @endforeach
         </div>
