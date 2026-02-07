@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Kelas;
-use App\Models\Proyek; // ✅ TAMBAHKAN INI
+use App\Models\Proyek; 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -43,8 +43,8 @@ class UserController extends Controller
             });
         }
 
-        // ✅ SORT A-Z (Ascending) berdasarkan nama
-        // stabil: kalau nama sama, urutkan username juga
+        
+        //descending
         $users = $query
             ->orderBy('nama', 'asc')
             ->orderBy('username', 'asc')
@@ -109,7 +109,7 @@ class UserController extends Controller
             unset($data['password']);
         }
 
-        // ✅ SIMPAN DATA LAMA UNTUK PENGECEKAN
+        //  SIMPAN DATA LAMA UNTUK PENGECEKAN
         $oldNama = $user->nama;
         $oldUsername = $user->username;
         $oldKelas = $user->kelas;
@@ -118,7 +118,7 @@ class UserController extends Controller
         $user->update($data);
 
         // ========================================
-        // ✅ AUTO-SYNC PROYEK SISWA
+        // AUTO-SYNC PROYEK SISWA
         // ========================================
         if ($data['role'] === 'siswa') {
             // Cek apakah ada perubahan pada nama, username (NIS), atau kelas
@@ -159,7 +159,7 @@ class UserController extends Controller
     }
 
     // =========================
-    // ✅ EXPORT
+    // EXPORT
     // =========================
     public function export(Request $request)
     {
@@ -173,7 +173,7 @@ class UserController extends Controller
     }
 
     // =========================
-    // ✅ IMPORT (REVISI: duplikat diskip + laporan)
+    //  IMPORT (REVISI: duplikat diskip + laporan)
     // =========================
     public function import(Request $request)
     {

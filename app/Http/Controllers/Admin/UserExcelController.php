@@ -8,7 +8,7 @@ use App\Imports\UsersImport;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use Maatwebsite\Excel\Validators\ValidationException;
-
+ 
 class UserExcelController extends Controller
 {
     public function export(Request $request)

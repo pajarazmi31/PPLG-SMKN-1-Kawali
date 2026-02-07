@@ -56,7 +56,7 @@ class ProyekController extends Controller
                 ->take(6)
                 ->get();
 
-            $relatedTitle = 'Rekomendasi Proyek (Terbaru 1 Bulan)';
+            $relatedTitle = 'Rekomendasi Proyek lainnya yang mungkin anda suka';
         } else {
             $relatedProyeks = $mine;
             $relatedTitle   = "Proyek lainnya oleh {$firstName}";

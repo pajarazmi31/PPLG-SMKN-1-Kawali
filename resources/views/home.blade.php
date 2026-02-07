@@ -80,37 +80,37 @@
                 @endphp
 
                 <div class="col-lg-4 col-md-6 scroll-animate" style="animation-delay: {{ $loop->index * 0.1 }}s;">
-                    <article class="news-card h-100 d-flex flex-column">
+                    <a href="{{ route('berita.show', $item->slug) }}" class="news-card-link">
+                        <article class="news-card h-100 d-flex flex-column">
 
-                        {{-- THUMBNAIL (FIX) --}}
-                        @if($thumbUrl)
-                            <img src="{{ $thumbUrl }}"
-                                 class="w-full h-52 object-cover"
-                                 alt="{{ $item->title }}">
-                        @else
-                            <div class="w-full h-52 bg-gray-200"></div>
-                        @endif
+                            {{-- THUMBNAIL (FIX) --}}
+                            @if($thumbUrl)
+                                <img src="{{ $thumbUrl }}"
+                                     class="w-full h-52 object-cover"
+                                     alt="{{ $item->title }}">
+                            @else
+                                <div class="w-full h-52 bg-gray-200"></div>
+                            @endif
 
-                        <div class="news-body d-flex flex-column flex-grow-1">
-                            <h3 class="news-title">
-                                <a href="{{ route('berita.show', $item->slug) }}" class="no-underline">
+                            <div class="news-body d-flex flex-column flex-grow-1">
+                                <h3 class="news-title">
                                     {{ $item->title }}
-                                </a>
-                            </h3>
+                                </h3>
 
-                            <span class="news-date">
-                                {{ $item->created_at->format('d F Y') }}
-                            </span>
+                                <span class="news-date">
+                                    {{ $item->created_at->format('d F Y') }}
+                                </span>
 
-                            <p class="news-excerpt flex-grow-1">
-                                {{ Str::limit(strip_tags($item->content), 110) }}
-                            </p>
+                                <p class="news-excerpt flex-grow-1">
+                                    {{ Str::limit(strip_tags($item->content), 110) }}
+                                </p>
 
-                            <a href="{{ route('berita.show', $item->slug) }}" class="news-link mt-auto">
-                                Baca selengkapnya...
-                            </a>
-                        </div>
-                    </article>
+                                <span class="news-link mt-auto">
+                                    Baca selengkapnya...
+                                </span>
+                            </div>
+                        </article>
+                    </a>
                 </div>
             @endforeach
         </div>
@@ -144,6 +144,14 @@
     padding: 0;
 }
 
+/* ✅ Wrapper link yang membungkus card */
+.news-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
 .news-card {
     background: #fff;
     border-radius: 16px;
@@ -151,8 +159,11 @@
     border: 1px solid #eef2f7;
     box-shadow: 0 8px 24px rgba(0,0,0,.06);
     transition: 0.25s ease;
+    height: 100%;
 }
-.news-card:hover {
+
+/* ✅ Hover effect tetap sama */
+.news-card-link:hover .news-card {
     transform: translateY(-4px);
     box-shadow: 0 16px 40px rgba(0,0,0,.1);
 }
@@ -166,11 +177,11 @@
     font-weight: 700;
     line-height: 1.35rem;
     margin-bottom: 4px;
-}
-.news-title a {
     color: #111827;
 }
-.news-title a:hover {
+
+/* ✅ Hover effect untuk title */
+.news-card-link:hover .news-title {
     color: #f97316;
 }
 
@@ -191,8 +202,11 @@
     font-size: .85rem;
     font-weight: 700;
     color: #f97316;
+    display: inline-block;
 }
-.news-link:hover {
+
+/* ✅ Hover effect untuk link */
+.news-card-link:hover .news-link {
     color: #ea580c;
 }
 
