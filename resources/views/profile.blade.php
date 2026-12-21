@@ -155,7 +155,7 @@
                         <h3 class="text-lg md:text-xl font-bold text-gray-800 m-0">Visi</h3>
                     </div>
                     <p class="text-gray-700 text-xs md:text-sm leading-relaxed m-0">
-                        {{ $profile?->vision ?? 'Menjadi jurusan unggulan dalam pengembangan perangkat lunak dan gim yang berkarakter, kompeten, dan berdaya saing global.' }}
+                        {{ $profile?->vision ?? 'Menjadi jurus unggulan dalam pengembangan perangkat lunak dan gim yang berkarakter, kompeten, dan berdaya saing global.' }}
                     </p>
                 </div>
             </div>
