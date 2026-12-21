@@ -4,7 +4,7 @@
 
 @section('content')
 
-{{-- Header: Hallo Admin + Jam (SEJAJAR) --}}
+
 <div class="flex items-center justify-between mb-6 sm:mb-8 gap-3 flex-nowrap" style="animation: slideDown 0.6s ease-out;">
     <div class="flex items-center gap-3 min-w-0">
         <div class="h-8 w-1 rounded-full bg-[#295A60]"></div>
@@ -13,7 +13,7 @@
         </h1>
     </div>
 
-    {{-- JAM REALTIME --}}
+
     <div class="bg-white rounded-[20px] shadow-[0_20px_45px_rgba(15,23,42,0.06)] px-4 sm:px-5 py-3 border border-gray-100 flex items-center gap-3 flex-shrink-0">
         <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#DFF3EA] flex items-center justify-center flex-shrink-0">
             <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#295A60]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -29,7 +29,7 @@
 </div>
 
 
-{{-- Stats Cards (RESPONSIF) --}}
+
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-10">
     {{-- Jumlah Pengguna --}}
     <div class="bg-white rounded-[20px] sm:rounded-[26px] shadow-[0_20px_45px_rgba(15,23,42,0.06)] px-6 sm:px-8 py-5 sm:py-7 flex items-center gap-4 sm:gap-6 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group"

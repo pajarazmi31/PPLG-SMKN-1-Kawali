@@ -107,17 +107,16 @@
                 <input type="text" id="deskripsi_singkat" name="deskripsi_singkat"
                        class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                        value="{{ old('deskripsi_singkat') }}">
-                <p class="text-xs text-gray-400 mt-1">Ditampilkan di card proyek dan hero detail (jika diisi).</p>
+                
             </div>
 
-            {{-- Deskripsi Lengkap (Quill) --}}
+            {{-- Deskripsi Lengkap  --}}
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-1">
                     Deskripsi Lengkap <span class="text-red-500">*</span>
                 </label>
                 <div id="editorDeskripsi" class="bg-white rounded-lg border border-gray-300"></div>
                 <textarea id="deskripsi" name="deskripsi" class="hidden">{{ old('deskripsi') }}</textarea>
-                <p class="text-xs text-gray-400 mt-1">Text saja: tebal / miring / garis bawah.</p>
             </div>
 
             {{-- Link Demo --}}
@@ -265,7 +264,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const quillDeskripsi = new Quill('#editorDeskripsi', {
         theme: 'snow',
         modules: { toolbar: toolbarOptions },
-        placeholder: 'Tulis deskripsi proyek (text saja)...'
+        placeholder: 'Tulis deskripsi Proyek dengan bahasa yang sopan dan mudah dipahami...'
     });
 
     const textarea = document.getElementById('deskripsi');

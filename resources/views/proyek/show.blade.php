@@ -39,6 +39,14 @@
                             {{ $proyek->judul ?? '-' }}
                         </h1>
 
+                        {{-- ✅ TAMPILKAN DESKRIPSI SINGKAT DI HERO --}}
+                        @if(!empty($proyek->deskripsi_singkat))
+                            <p class="text-white/95 mt-2 text-sm md:text-base leading-relaxed transition-all duration-500 group-hover:translate-x-2"
+                               style="animation: slideUp 0.8s ease-out 0.25s both;">
+                                {{ $proyek->deskripsi_singkat }}
+                            </p>
+                        @endif
+
                         <p class="text-gray-100 mt-2 text-xs sm:text-sm md:text-base transition-all duration-500 group-hover:translate-x-2"
                            style="animation: slideUp 0.8s ease-out 0.3s both;">
                             Pembuat : {{ $proyek->nama_siswa ?? '-' }}
@@ -59,7 +67,7 @@
              style="animation: fadeInUp 0.8s ease-out 0.4s both;">
 
             <div class="mb-5 md:mb-6">
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-900">Deskripsi Singkat</h2>
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900">Deskripsi Lengkap</h2>
             </div>
 
             <div class="space-y-4 md:space-y-5 text-sm md:text-base text-gray-700">
@@ -121,6 +129,13 @@
                                     </a>
                                 </h3>
 
+                                {{-- ✅ TAMPILKAN DESKRIPSI SINGKAT DI CARD --}}
+                                @if(!empty($item->deskripsi_singkat))
+                                    <p class="text-xs text-gray-600 mt-2 line-clamp-2 leading-relaxed">
+                                        {{ Str::limit($item->deskripsi_singkat, 100) }}
+                                    </p>
+                                @endif
+
                                 <p class="text-xs text-gray-500 mt-2">
                                     {{ $item->nama_siswa ?? '-' }}
                                     @if(!empty($item->kelas))
@@ -152,6 +167,14 @@
 
     @media (min-width: 1025px){
         .hero-container { height: 370px; }
+    }
+
+    /* LINE CLAMP untuk deskripsi singkat di card */
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
     }
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

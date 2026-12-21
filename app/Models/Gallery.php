@@ -10,7 +10,7 @@ class Gallery extends Model
 {
     use HasFactory;
 
-    protected $table = 'gallery'; // singular, sesuai yang kamu pakai
+    protected $table = 'galleries'; // singular, sesuai yang kamu pakai
 
     protected $fillable = [
         'title',

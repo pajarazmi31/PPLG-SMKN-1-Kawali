@@ -152,8 +152,8 @@
                     <input type="text" id="deskripsi_singkat" name="deskripsi_singkat"
                            class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                            value="{{ old('deskripsi_singkat') }}"
-                           placeholder="Ringkas (tanpa HTML)">
-                    <p class="text-xs text-gray-400 mt-1">Plain text (tanpa tag HTML).</p>
+                           placeholder="Ringkas">
+                    <p class="text-xs text-gray-400 mt-1">Masukkan deskripsi singkat</p>
                 </div>
 
                 <div>
@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const $siswa = $('#siswa_id');
 
     $siswa.select2({
-        placeholder: 'Cari siswa (nama / kelas / NIS)...',
+        placeholder: 'Cari siswa berdasarkan -> Nama / Kelas / NIS',
         allowClear: true,
         width: '100%',
         minimumResultsForSearch: 0,

@@ -10,15 +10,12 @@ class LoginController extends Controller
 {
     use AuthenticatesUsers;
 
-    /**
-     * Setelah login, default redirect.
-     * Sebenarnya kita override di authenticated().
-     */
+    
     protected $redirectTo = '/';
 
     public function __construct()
     {
-        // Hanya guest yang boleh akses login, kecuali logout
+       
         $this->middleware('guest')->except('logout');
     }
 

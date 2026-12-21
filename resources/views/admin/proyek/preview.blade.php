@@ -64,6 +64,23 @@
     </div>
 </section>
 
+{{-- CATATAN ADMIN (jika ditolak) --}}
+@if($proyek->status === 'ditolak' && !empty($proyek->catatan_admin))
+<section class="mb-8" style="animation: fadeInUp 0.8s ease-out 0.45s both;">
+    <div class="bg-red-50 border-l-4 border-red-500 rounded-lg p-6 shadow-sm">
+        <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+            </svg>
+            <div class="flex-1">
+                <h3 class="text-red-800 font-semibold text-lg mb-2">Catatan dari Admin</h3>
+                <p class="text-red-700 text-sm leading-relaxed">{{ $proyek->catatan_admin }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+
 {{-- DESCRIPTION SECTION --}}
 <section class="mb-12" style="animation: fadeInUp 0.8s ease-out 0.5s both;">
     <div class="bg-white rounded-xl p-8 md:p-10 shadow-sm transition-all duration-500 hover:shadow-xl hover:-translate-y-1">
@@ -94,7 +111,8 @@
     </div>
 </section>
 
-{{-- ADMIN ACTIONS --}}
+{{-- ADMIN ACTIONS - Hanya muncul jika status masih pending --}}
+@if($proyek->status === 'pending')
 <section class="mb-10" style="animation: fadeInUp 0.8s ease-out 0.58s both;">
     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
@@ -106,6 +124,7 @@
             <form action="{{ route('admin.proyek.approve', $proyek) }}" method="POST">
                 @csrf
                 <button type="submit"
+                        onclick="return confirm('Yakin ingin menyetujui proyek ini?')"
                         class="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16a34a] text-white px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
                     <span>Approve</span>
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -116,30 +135,33 @@
                 </button>
             </form>
 
-            <form action="{{ route('admin.proyek.reject', $proyek) }}" method="POST">
-                @csrf
-                <button type="submit"
-                        class="inline-flex items-center gap-2 bg-[#EF4444] hover:bg-[#dc2626] text-white px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
-                    <span>Reject</span>
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd"
-                              d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                              clip-rule="evenodd"></path>
-                    </svg>
-                </button>
-            </form>
-
-            {{-- kalau sudah publish, kasih quick link ke publik --}}
-            @if(($proyek->status ?? null) === 'diterima' && !empty($proyek->slug) && !empty($proyek->is_published))
-                <a href="{{ route('proyek.show', $proyek->slug) }}" target="_blank"
-                   class="inline-flex items-center gap-2 bg-[#FFC94A] hover:bg-[#fbbf24] text-white px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
-                    Lihat Publik
-                    <span>↗</span>
-                </a>
-            @endif
+            <button type="button"
+                    onclick="openRejectModal({{ $proyek->id }}, '{{ addslashes($proyek->nama_siswa) }}')"
+                    class="inline-flex items-center gap-2 bg-[#EF4444] hover:bg-[#dc2626] text-white px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
+                <span>Reject</span>
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                          clip-rule="evenodd"></path>
+                </svg>
+            </button>
         </div>
     </div>
 </section>
+@endif
+
+{{-- Link ke halaman publik (jika sudah diterima dan di-publish) --}}
+@if(($proyek->status ?? null) === 'diterima' && !empty($proyek->slug) && !empty($proyek->is_published))
+<section class="mb-10" style="animation: fadeInUp 0.8s ease-out 0.6s both;">
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 text-center">
+        <a href="{{ route('proyek.show', $proyek->slug) }}" target="_blank"
+           class="inline-flex items-center gap-2 bg-[#FFC94A] hover:bg-[#fbbf24] text-white px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
+            Lihat Publik
+            <span>↗</span>
+        </a>
+    </div>
+</section>
+@endif
 
 {{-- BACK BUTTON --}}
 <div class="mb-8" style="animation: fadeInUp 0.8s ease-out 0.65s both;">
@@ -150,6 +172,63 @@
         </svg>
         Kembali ke Dashboard Admin
     </a>
+</div>
+
+{{-- MODAL REJECT --}}
+<div id="rejectModal" class="hidden fixed inset-0 z-[9999] bg-black/50 px-3 sm:px-4">
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[92vw] sm:max-w-lg">
+        <div class="rounded-2xl bg-white shadow-2xl overflow-hidden border border-gray-200">
+            
+            {{-- Header --}}
+            <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-200 flex items-center justify-between">
+                <h3 class="text-sm sm:text-base font-semibold text-gray-900">Tolak Proyek</h3>
+                <button type="button" onclick="closeRejectModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Form --}}
+            <form id="rejectForm" method="POST" action="">
+                @csrf
+                <div class="px-4 sm:px-6 py-4 sm:py-5 max-h-[60vh] overflow-y-auto">
+                    
+                    {{-- Info Siswa --}}
+                    <div class="mb-4 p-3 bg-red-50 border border-red-100 rounded-lg">
+                        <p class="text-xs text-red-600 mb-1">Anda akan menolak proyek dari:</p>
+                        <p class="text-sm font-semibold text-red-900" id="rejectNamaSiswa">-</p>
+                    </div>
+
+                    {{-- Input Catatan --}}
+                    <div>
+                        <label for="catatan_admin" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Alasan Penolakan <span class="text-red-500">*</span>
+                        </label>
+                        <textarea id="catatan_admin" name="catatan_admin" rows="5" required
+                                  class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                                  placeholder="Contoh: Thumbnail kurang jelas, deskripsi terlalu singkat, mohon perbaiki..."></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Minimal 5 karakter. Catatan akan dilihat oleh siswa.</p>
+                        <p id="catatanError" class="hidden text-xs text-red-500 mt-1"></p>
+                    </div>
+
+                </div>
+
+                {{-- Footer --}}
+                <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-gray-200 flex justify-end gap-3">
+                    <button type="button" onclick="closeRejectModal()"
+                            class="px-4 py-2.5 rounded-lg border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2.5 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition">
+                        Tolak Proyek
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
 </div>
 
 <style>
@@ -168,5 +247,62 @@
         to   { opacity: 1; transform: translateY(0); }
     }
 </style>
+
+{{-- SCRIPT MODAL REJECT --}}
+<script>
+// MODAL REJECT
+const modal = document.getElementById('rejectModal');
+const form = document.getElementById('rejectForm');
+const namaSiswaEl = document.getElementById('rejectNamaSiswa');
+const catatanInput = document.getElementById('catatan_admin');
+const catatanError = document.getElementById('catatanError');
+
+function openRejectModal(proyekId, namaSiswa) {
+    // Set action form
+    form.action = `/admin/proyek/${proyekId}/reject`;
+    
+    // Set nama siswa
+    namaSiswaEl.textContent = namaSiswa;
+    
+    // Reset input & error
+    catatanInput.value = '';
+    catatanError.classList.add('hidden');
+    
+    // Show modal
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+    
+    // Focus textarea
+    setTimeout(() => catatanInput.focus(), 100);
+}
+
+function closeRejectModal() {
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+}
+
+// Close modal dengan ESC
+document.addEventListener('keydown', function(e) {
+    if (!modal.classList.contains('hidden') && e.key === 'Escape') {
+        closeRejectModal();
+    }
+});
+
+// Validasi form sebelum submit
+form.addEventListener('submit', function(e) {
+    const catatan = catatanInput.value.trim();
+    
+    if (catatan.length < 5) {
+        e.preventDefault();
+        catatanError.textContent = 'Catatan minimal 5 karakter.';
+        catatanError.classList.remove('hidden');
+        catatanInput.focus();
+        return false;
+    }
+    
+    catatanError.classList.add('hidden');
+    return true;
+});
+</script>
 
 @endsection

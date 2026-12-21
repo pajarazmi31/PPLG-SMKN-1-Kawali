@@ -12,11 +12,9 @@ return new class extends Migration
     Schema::create('staffs', function (Blueprint $table) {
         $table->id();
         $table->string('name');
-        $table->string('role')->nullable(); // Guru Mata Pelajaran / Jabatan
-        $table->text('bio')->nullable();
+        $table->string('nip')->nullable()->unique();
+        $table->string('position')->nullable();
         $table->string('photo')->nullable();
-        $table->string('contact')->nullable();
-        $table->integer('order')->default(0);
         $table->timestamps();
     });
 }

@@ -12,6 +12,8 @@ return new class extends Migration {
             $table->string('title')->nullable();
             $table->string('image'); // required
             $table->string('caption')->nullable();
+            $table->text('description')->nullable();
+            $table->string('category')->nullable();
             $table->integer('order')->default(0);
             $table->timestamps();
         });

@@ -122,7 +122,6 @@
                 <input type="text" id="deskripsi_singkat" name="deskripsi_singkat"
                        class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                        value="{{ old('deskripsi_singkat', $proyek->deskripsi_singkat) }}">
-                <p class="text-xs text-gray-400 mt-1">Ditampilkan di card proyek dan hero detail (jika diisi).</p>
             </div>
 
             {{-- Deskripsi Lengkap (Quill text-only) --}}
@@ -130,7 +129,6 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-1">Deskripsi Lengkap</label>
                 <div id="editorDeskripsi" class="bg-white rounded-lg border border-gray-300"></div>
                 <textarea id="deskripsi" name="deskripsi" class="hidden">{{ old('deskripsi', $proyek->deskripsi) }}</textarea>
-                <p class="text-xs text-gray-400 mt-1">Text saja: tebal / miring / garis bawah.</p>
             </div>
 
             {{-- Link Demo --}}
@@ -145,13 +143,13 @@
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">
                     Thumbnail Proyek 
-                    <span class="text-xs font-normal text-gray-500">(Opsional - Biarkan kosong jika tidak ingin mengubah)</span>
+                    <span class="text-xs font-normal text-gray-500">(Jika tidak ingin mengganti maka biarkan saja..)</span>
                 </label>
                 
                 {{-- Preview Foto Lama --}}
                 @if($proyek->thumbnail)
                     <div class="mb-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                        <p class="text-xs font-semibold text-gray-600 mb-2">📷 Thumbnail Saat Ini:</p>
+                        <p class="text-xs font-semibold text-gray-600 mb-2">Thumbnail Saat Ini:</p>
                         <div class="flex items-start gap-4">
                             <img src="{{ Storage::url($proyek->thumbnail) }}" 
                                  alt="Thumbnail Preview" 
@@ -185,7 +183,7 @@
 
                 {{-- Preview Foto Baru (sebelum upload) --}}
                 <div id="newThumbnailPreview" class="hidden mt-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                    <p class="text-xs font-semibold text-blue-700 mb-2">✨ Preview Foto Baru:</p>
+                    <p class="text-xs font-semibold text-blue-700 mb-2">Preview Foto Baru:</p>
                     <div class="flex items-start gap-4">
                         <img id="newThumbnailImage" 
                              src="" 
@@ -205,7 +203,7 @@
                 </div>
 
                 <p class="text-xs text-gray-500 mt-2">
-                    💡 <strong>Tips:</strong> Disarankan rasio 16:9, maksimal 2MB. Format: JPG, PNG, WEBP.
+                    <strong>Tips:</strong> Disarankan rasio 16:9, maksimal 2MB. Format: JPG, PNG, WEBP.
                 </p>
             </div>
 
