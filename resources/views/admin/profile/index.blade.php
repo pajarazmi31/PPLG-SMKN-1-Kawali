@@ -6,9 +6,9 @@
 <div class="max-w-6xl mx-auto space-y-6">
     {{-- Flash message --}}
     @if(session('success'))
-        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-lg">
-            <p class="text-sm text-green-700">{{ session('success') }}</p>
-        </div>
+    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-lg">
+        <p class="text-sm text-green-700">{{ session('success') }}</p>
+    </div>
     @endif
 
     {{-- Header --}}
@@ -20,10 +20,10 @@
             </p>
         </div>
         <a href="{{ route('admin.profile.edit') }}"
-           class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#295A60] text-white text-sm rounded-lg hover:bg-[#1f454a] transition-all">
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#295A60] text-white text-sm rounded-lg hover:bg-[#1f454a] transition-all">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
             Edit Profil
         </a>
@@ -43,7 +43,7 @@
                 <ul class="text-gray-700 list-disc list-inside space-y-1">
                     <li>Deskripsi profil</li>
                     <li>Hero image</li>
-                    <li>Visi, misi, tujuan</li>
+                    <li>Visi, misi</li>
                     <li>Judul & subjudul section</li>
                 </ul>
             </div>
@@ -55,10 +55,10 @@
                 </p>
                 <div class="mt-3">
                     <a href="{{ route('admin.staffs.create') }}"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#295A60] text-white text-xs rounded-lg hover:bg-[#1f454a] transition-all">
+                        class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#295A60] text-white text-xs rounded-lg hover:bg-[#1f454a] transition-all">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M12 4v16m8-8H4" />
+                                d="M12 4v16m8-8H4" />
                         </svg>
                         Tambah Staf
                     </a>
@@ -72,10 +72,10 @@
                 </p>
                 <div class="mt-3">
                     <a href="{{ route('profile') }}" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-gray-300 text-gray-700 text-xs rounded-lg hover:bg-gray-50 transition-all">
+                        class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-gray-300 text-gray-700 text-xs rounded-lg hover:bg-gray-50 transition-all">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M14 3h7v7m0-7L10 14m-4 7h12a2 2 0 002-2V9" />
+                                d="M14 3h7v7m0-7L10 14m-4 7h12a2 2 0 002-2V9" />
                         </svg>
                         Lihat Halaman Public
                     </a>
@@ -89,25 +89,19 @@
         <h2 class="text-lg font-semibold text-gray-800 mb-2">Status Konten</h2>
 
         @php
-            $hasAbout   = (bool) optional($profile)->about;
-            $hasHero    = (bool) optional($profile)->hero_image;
-            $hasVision  = (bool) optional($profile)->vision;
-            $hasMission = (bool) optional($profile)->mission;
-            $hasGoal    = (bool) optional($profile)->goal;
+        $hasHero = (bool) optional($profile)->hero_image;
+        $hasVision = (bool) optional($profile)->vision;
+        $hasMission = (bool) optional($profile)->mission;
+        $hasHeadName = (bool) optional($profile)->head_name;
+        $hasHeadMessage = (bool) optional($profile)->head_message;
+        $hasHeadPhoto = (bool) optional($profile)->head_photo;
 
-            $staffCount = $staffs->count();
+        $staffCount = $staffs->count();
         @endphp
 
         <div class="grid md:grid-cols-2 gap-4 text-sm">
             <div class="border border-gray-200 rounded-xl p-4 space-y-2">
                 <p class="font-semibold text-gray-800">Profil</p>
-
-                <div class="flex items-center justify-between">
-                    <span class="text-gray-700">Deskripsi</span>
-                    <span class="text-xs px-2.5 py-1 rounded-full {{ $hasAbout ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200' }}">
-                        {{ $hasAbout ? 'Sudah diisi' : 'Belum diisi' }}
-                    </span>
-                </div>
 
                 <div class="flex items-center justify-between">
                     <span class="text-gray-700">Hero Image</span>
@@ -124,6 +118,13 @@
                 </div>
 
                 <div class="flex items-center justify-between">
+                    <span class="text-gray-700">Sejarah Jurusan</span>
+                    <span class="text-xs px-2.5 py-1 rounded-full {{ count(optional($profile)->histories ?? []) > 0 ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200' }}">
+                        {{ count(optional($profile)->histories ?? []) }} item
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-between">
                     <span class="text-gray-700">Misi</span>
                     <span class="text-xs px-2.5 py-1 rounded-full {{ $hasMission ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200' }}">
                         {{ $hasMission ? 'Sudah diisi' : 'Belum diisi' }}
@@ -131,9 +132,23 @@
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <span class="text-gray-700">Tujuan</span>
-                    <span class="text-xs px-2.5 py-1 rounded-full {{ $hasGoal ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200' }}">
-                        {{ $hasGoal ? 'Sudah diisi' : 'Belum diisi' }}
+                    <span class="text-gray-700">Nama Kepala Program</span>
+                    <span class="text-xs px-2.5 py-1 rounded-full {{ $hasHeadName ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200' }}">
+                        {{ $hasHeadName ? 'Sudah diisi' : 'Belum diisi' }}
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-700">Sambutan Kaprog</span>
+                    <span class="text-xs px-2.5 py-1 rounded-full {{ $hasHeadMessage ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200' }}">
+                        {{ $hasHeadMessage ? 'Sudah diisi' : 'Belum diisi' }}
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-700">Foto Kaprog</span>
+                    <span class="text-xs px-2.5 py-1 rounded-full {{ $hasHeadPhoto ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200' }}">
+                        {{ $hasHeadPhoto ? 'Sudah ada' : 'Belum ada' }}
                     </span>
                 </div>
             </div>
@@ -154,11 +169,11 @@
 
                 <div class="flex items-center gap-3 pt-2">
                     <a href="{{ route('admin.staffs.index') }}"
-                       class="px-4 py-2.5 bg-white border border-gray-300 text-gray-700 text-xs rounded-lg hover:bg-gray-50 transition-all">
+                        class="px-4 py-2.5 bg-white border border-gray-300 text-gray-700 text-xs rounded-lg hover:bg-gray-50 transition-all">
                         Kelola Staf
                     </a>
                     <a href="{{ route('admin.staffs.create') }}"
-                       class="px-4 py-2.5 bg-[#295A60] text-white text-xs rounded-lg hover:bg-[#1f454a] transition-all">
+                        class="px-4 py-2.5 bg-[#295A60] text-white text-xs rounded-lg hover:bg-[#1f454a] transition-all">
                         Tambah Staf
                     </a>
                 </div>
@@ -170,7 +185,7 @@
                 Ringkasannya hanya status. Detail konten bisa diedit di halaman Edit.
             </p>
             <a href="{{ route('admin.profile.edit') }}"
-               class="px-6 py-2.5 bg-[#295A60] text-white text-sm rounded-lg hover:bg-[#1f454a] transition-all">
+                class="px-6 py-2.5 bg-[#295A60] text-white text-sm rounded-lg hover:bg-[#1f454a] transition-all">
                 Edit Sekarang
             </a>
         </div>

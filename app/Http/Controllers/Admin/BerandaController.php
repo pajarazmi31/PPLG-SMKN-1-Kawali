@@ -20,8 +20,8 @@ class BerandaController extends Controller
         if (!$beranda) {
             // buat default row agar admin bisa langsung edit (safe defaults)
             $beranda = Beranda::create([
-                'title'         => 'Jurusan Pengembangan Perangkat Lunak dan Gim',
-                'hero_title'    => 'Selamat Datang di Jurusan Pengembangan Perangkat Lunak dan Gim',
+                'title'         => 'Jurusan PPLG',
+                'hero_title'    => 'Jurusan Pengembangan Perangkat Lunak dan Gim',
                 'hero_subtitle' => 'Membentuk masa depan teknologi melalui inovasi, dan pendidikan berkualitas.',
                 'about'         => 'Jurusan Pengembangan Perangkat Lunak dan Gim menggabungkan disiplin ilmu komputer dengan kreativitas industri kreatif untuk mencetak solusi digital. Melalui kurikulum berbasis proyek nyata, kolaborasi industri, dan bimbingan praktisi, mahasiswa dibekali keterampilan mengembangkan perangkat lunak mutakhir dan gim imersif. Lulusannya tidak hanya siap menjadi software engineer atau game developer unggul, tetapi juga mampu mencipta dampak sosial melalui teknologi yang memadukan presisi kode dengan imajinasi tak terbatas.',
                 'content'       => '',

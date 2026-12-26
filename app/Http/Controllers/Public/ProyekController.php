@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\HeroSetting;
 use App\Models\Proyek;
-use App\Models\ProyekPengaturan;
 
 class ProyekController extends Controller
 {
@@ -15,7 +15,7 @@ class ProyekController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        $pengaturan = ProyekPengaturan::first();
+        $pengaturan = HeroSetting::where('page', 'proyek')->first();
 
         return view('proyek.index', compact('proyeks', 'pengaturan'));
     }

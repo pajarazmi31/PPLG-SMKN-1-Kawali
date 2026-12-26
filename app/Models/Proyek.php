@@ -12,17 +12,19 @@ class Proyek extends Model
     protected $fillable = [
         'user_id',
         'judul',
+        'slug',
+        'kategori',
         'nama_siswa',
         'kelas',
         'nis',
         'deskripsi_singkat',
         'deskripsi',
+        'tanggal',
         'link_demo',
         'thumbnail',
         'status',
         'catatan_admin',
-        'is_published',
-        'slug',
+        'is_published'
     ];
 
     protected $casts = [

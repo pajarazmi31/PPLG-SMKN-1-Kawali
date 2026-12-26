@@ -20,7 +20,7 @@
     <div class="flex items-center justify-between mb-6">
         <div>
             <h1 class="text-2xl font-bold text-gray-800">Edit Proyek</h1>
-            <p class="text-sm text-gray-500 mt-1">Perbarui data proyek aplikasi / website siswa PPLG.</p>
+            <p class="text-sm text-gray-500 mt-1">Perbarui data proyek website / game siswa PPLG.</p>
         </div>
 
         <a href="{{ route('admin.proyek.index') }}"
@@ -90,7 +90,7 @@
                 </div>
 
                 {{-- Hidden fields --}}
-                <input type="hidden" name="siswa_id" value="{{ old('siswa_id', $proyek->siswa_id ?? '') }}">
+                <input type="hidden" name="user_id" value="{{ old('user_id', $proyek->user_id ?? '') }}">
                 <input type="hidden" name="nama_siswa" value="{{ old('nama_siswa', $proyek->nama_siswa) }}">
                 <input type="hidden" name="kelas" value="{{ old('kelas', $proyek->kelas) }}">
                 <input type="hidden" name="nis" value="{{ old('nis', $proyek->nis) }}">
@@ -120,6 +120,29 @@
                            value="{{ old('judul', $proyek->judul) }}" required>
                 </div>
 
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="kategori" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Kategori <span class="text-red-500">*</span>
+                        </label>
+                        <select id="kategori" name="kategori" required
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="website" {{ old('kategori', $proyek->kategori) == 'website' ? 'selected' : '' }}>Website</option>
+                            <option value="game" {{ old('kategori', $proyek->kategori) == 'game' ? 'selected' : '' }}>Game</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="tanggal" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Tanggal Proyek
+                        </label>
+                        <input type="date" id="tanggal" name="tanggal"
+                               class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                               value="{{ old('tanggal', $proyek->tanggal ? \Carbon\Carbon::parse($proyek->tanggal)->format('Y-m-d') : '') }}">
+                    </div>
+                </div>
+
                 <div>
                     <label for="deskripsi_singkat" class="block text-sm font-semibold text-gray-700 mb-1">
                         Deskripsi Singkat
@@ -141,7 +164,6 @@
                     <p class="text-xs text-gray-400 mt-1">Wajib diisi.</p>
                 </div>
 
-                {{-- ✅ LINK DEMO TETAP ADA --}}
                 <div class="grid md:grid-cols-[1fr,auto] gap-4 items-start">
                     <div>
                         <label for="link_demo" class="block text-sm font-semibold text-gray-700 mb-1">
@@ -187,21 +209,16 @@
     </div>
 </div>
 
-{{-- =========================
-     POPUP VALIDASI FORM (TAMPILAN TETAP SAMA, RESPONSIVE MOBILE)
-========================= --}}
+{{-- POPUP VALIDASI FORM --}}
 <div id="validationModal" class="hidden">
     <div class="fixed inset-0 z-[9999] bg-black/30 px-4">
-        {{-- ✅ responsive width --}}
         <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[92vw] sm:max-w-xl">
             <div class="rounded-2xl bg-white shadow-2xl overflow-hidden border border-gray-200">
 
-                {{-- Header --}}
                 <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200">
                     <h3 class="text-sm sm:text-base md:text-lg font-semibold text-gray-900">Form belum lengkap</h3>
                 </div>
 
-                {{-- Body --}}
                 <div class="px-4 sm:px-6 py-4 sm:py-5 max-h-[60vh] overflow-y-auto">
                     <div class="flex gap-3 sm:gap-4 items-start">
                         <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-yellow-100 flex items-center justify-center shrink-0">
@@ -225,7 +242,6 @@
                     </div>
                 </div>
 
-                {{-- Footer --}}
                 <div class="px-4 sm:px-6 py-3 sm:py-4 border-t border-gray-200 flex justify-end">
                     <button type="button" id="closeModalBtn"
                             class="px-6 sm:px-7 py-2.5 rounded-xl bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition">
@@ -269,9 +285,7 @@ document.addEventListener('DOMContentLoaded', function () {
         textarea.value = quill.root.innerHTML;
     });
 
-    // =========================
     // MODAL
-    // =========================
     const modalRoot = document.getElementById('validationModal');
     document.body.appendChild(modalRoot);
 
@@ -314,9 +328,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!modalRoot.classList.contains('hidden') && e.key === 'Escape') closeModal();
     });
 
-    // =========================
     // VALIDATION
-    // =========================
     function stripHtml(html) {
         const tmp = document.createElement('div');
         tmp.innerHTML = html;
@@ -344,11 +356,21 @@ document.addEventListener('DOMContentLoaded', function () {
             setErrorState(judul, false);
         }
 
+        const kategori = document.getElementById('kategori');
+        const kategoriVal = kategori.value.trim();
+
+        if (!kategoriVal) {
+            missing.push('Kategori wajib dipilih.');
+            setErrorState(kategori, true);
+        } else {
+            setErrorState(kategori, false);
+        }
+
         const editorBox = document.querySelector('#editorDeskripsi');
         const deskripsiText = stripHtml(quill.root.innerHTML);
 
         if (!deskripsiText) {
-            missing.push('Deskripsi wajib diisi.');
+            missing.push('Deskripsi lengkap wajib diisi.');
             if (editorBox) editorBox.classList.add('border-red-500', 'ring-2', 'ring-red-200');
         } else {
             if (editorBox) editorBox.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
@@ -361,6 +383,9 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!judulVal) {
                 judul.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 judul.focus();
+            } else if (!kategoriVal) {
+                kategori.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                kategori.focus();
             } else {
                 editorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }

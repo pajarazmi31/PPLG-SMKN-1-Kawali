@@ -19,11 +19,16 @@ class ProyekController extends Controller
             $query->where('status', $request->status);
         }
 
+        if ($request->filled('kategori') && in_array($request->kategori, ['website', 'game'], true)) {
+            $query->where('kategori', $request->kategori);
+        }
+
         if ($request->filled('search')) {
             $search = trim($request->search);
             $query->where(function ($q) use ($search) {
                 $q->where('nama_siswa', 'like', "%{$search}%")
                   ->orWhere('judul', 'like', "%{$search}%")
+                  ->orWhere('kategori', 'like', "%{$search}%")
                   ->orWhere('kelas', 'like', "%{$search}%")
                   ->orWhere('nis', 'like', "%{$search}%");
             });
@@ -47,14 +52,17 @@ class ProyekController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
+            'user_id'           => ['required', 'exists:users,id'],
             'judul'             => ['required', 'string', 'max:255'],
+            'kategori'          => ['required', 'in:website,game'],
+            'tanggal'           => ['nullable', 'date'],
             'nama_siswa'        => ['required', 'string', 'max:255'],
             'nis'               => ['required', 'string', 'max:50'],
             'kelas'             => ['required', 'string', 'max:50'],
-            'deskripsi'         => ['nullable', 'string'],
+            'deskripsi'         => ['required', 'string'],
             'deskripsi_singkat' => ['nullable', 'string', 'max:255'],
             'link_demo'         => ['nullable', 'url'],
-            'thumbnail'         => ['nullable', 'image', 'max:2048'],
+            'thumbnail'         => ['required', 'image', 'max:2048'],
             'is_published'      => ['nullable'],
         ]);
 
@@ -87,14 +95,18 @@ class ProyekController extends Controller
     public function update(Request $request, Proyek $proyek)
     {
         $data = $request->validate([
+            'user_id'           => ['nullable', 'exists:users,id'],
             'judul'             => ['required', 'string', 'max:255'],
-            'deskripsi'         => ['nullable', 'string'],
+            'kategori'          => ['required', 'in:website,game'],
+            'tanggal'           => ['nullable', 'date'],
+            'deskripsi'         => ['required', 'string'],
             'deskripsi_singkat' => ['nullable', 'string', 'max:255'],
             'link_demo'         => ['nullable', 'url'],
             'thumbnail'         => ['nullable', 'image', 'max:2048'],
             'is_published'      => ['nullable'],
         ]);
 
+        $data['user_id']    = $proyek->user_id;
         $data['nama_siswa'] = $proyek->nama_siswa;
         $data['nis']        = $proyek->nis;
         $data['kelas']      = $proyek->kelas;
@@ -136,15 +148,12 @@ class ProyekController extends Controller
         $proyek->update([
             'status' => 'diterima',
             'is_published' => true,
-            'catatan_admin' => null, // reset catatan lama
+            'catatan_admin' => null,
         ]);
 
         return back()->with('success', 'Proyek disetujui.');
     }
 
-    /**
-     * 🔴 REJECT + CATATAN (TAMBAHAN SAJA)
-     */
     public function reject(Request $request, Proyek $proyek)
     {
         $data = $request->validate([

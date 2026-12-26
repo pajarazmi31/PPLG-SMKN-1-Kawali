@@ -21,6 +21,20 @@
     <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
 
     <div class="relative z-10 h-full flex flex-col justify-center px-8 md:px-12">
+        <div class="flex flex-wrap items-center gap-2 mb-3" style="animation: slideUp 0.8s ease-out;">
+            @if(!empty($proyek->kategori))
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide text-white {{ $proyek->kategori === 'game' ? 'bg-purple-600/90' : 'bg-teal-600/90' }}">
+                    {{ $proyek->kategori }}
+                </span>
+            @endif
+
+            @if(!empty($proyek->tanggal))
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/20 text-white backdrop-blur-sm">
+                    {{ \Carbon\Carbon::parse($proyek->tanggal)->translatedFormat('F Y') }}
+                </span>
+            @endif
+        </div>
+
         <h1 class="text-white text-4xl md:text-5xl font-bold mb-3"
             style="text-shadow: 0 2px 8px rgba(0,0,0,0.3); animation: slideUp 0.8s ease-out;">
             {{ $proyek->judul }}
@@ -90,7 +104,6 @@
 
         <div class="space-y-4 text-gray-700 text-base leading-relaxed">
             @if(!empty($proyek->deskripsi))
-                {{-- Deskripsi lengkap = HTML dari Quill --}}
                 <div class="prose max-w-none">
                     {!! $proyek->deskripsi !!}
                 </div>
@@ -178,8 +191,7 @@
 <div id="rejectModal" class="hidden fixed inset-0 z-[9999] bg-black/50 px-3 sm:px-4">
     <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[92vw] sm:max-w-lg">
         <div class="rounded-2xl bg-white shadow-2xl overflow-hidden border border-gray-200">
-            
-            {{-- Header --}}
+
             <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-200 flex items-center justify-between">
                 <h3 class="text-sm sm:text-base font-semibold text-gray-900">Tolak Proyek</h3>
                 <button type="button" onclick="closeRejectModal()" class="text-gray-400 hover:text-gray-600 transition">
@@ -189,18 +201,14 @@
                 </button>
             </div>
 
-            {{-- Form --}}
             <form id="rejectForm" method="POST" action="">
                 @csrf
                 <div class="px-4 sm:px-6 py-4 sm:py-5 max-h-[60vh] overflow-y-auto">
-                    
-                    {{-- Info Siswa --}}
                     <div class="mb-4 p-3 bg-red-50 border border-red-100 rounded-lg">
                         <p class="text-xs text-red-600 mb-1">Anda akan menolak proyek dari:</p>
                         <p class="text-sm font-semibold text-red-900" id="rejectNamaSiswa">-</p>
                     </div>
 
-                    {{-- Input Catatan --}}
                     <div>
                         <label for="catatan_admin" class="block text-sm font-semibold text-gray-700 mb-2">
                             Alasan Penolakan <span class="text-red-500">*</span>
@@ -211,10 +219,8 @@
                         <p class="text-xs text-gray-500 mt-1">Minimal 5 karakter. Catatan akan dilihat oleh siswa.</p>
                         <p id="catatanError" class="hidden text-xs text-red-500 mt-1"></p>
                     </div>
-
                 </div>
 
-                {{-- Footer --}}
                 <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-gray-200 flex justify-end gap-3">
                     <button type="button" onclick="closeRejectModal()"
                             class="px-4 py-2.5 rounded-lg border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">
@@ -248,9 +254,7 @@
     }
 </style>
 
-{{-- SCRIPT MODAL REJECT --}}
 <script>
-// MODAL REJECT
 const modal = document.getElementById('rejectModal');
 const form = document.getElementById('rejectForm');
 const namaSiswaEl = document.getElementById('rejectNamaSiswa');
@@ -258,21 +262,12 @@ const catatanInput = document.getElementById('catatan_admin');
 const catatanError = document.getElementById('catatanError');
 
 function openRejectModal(proyekId, namaSiswa) {
-    // Set action form
     form.action = `/admin/proyek/${proyekId}/reject`;
-    
-    // Set nama siswa
     namaSiswaEl.textContent = namaSiswa;
-    
-    // Reset input & error
     catatanInput.value = '';
     catatanError.classList.add('hidden');
-    
-    // Show modal
     modal.classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
-    
-    // Focus textarea
     setTimeout(() => catatanInput.focus(), 100);
 }
 
@@ -281,17 +276,15 @@ function closeRejectModal() {
     document.body.classList.remove('overflow-hidden');
 }
 
-// Close modal dengan ESC
 document.addEventListener('keydown', function(e) {
     if (!modal.classList.contains('hidden') && e.key === 'Escape') {
         closeRejectModal();
     }
 });
 
-// Validasi form sebelum submit
 form.addEventListener('submit', function(e) {
     const catatan = catatanInput.value.trim();
-    
+
     if (catatan.length < 5) {
         e.preventDefault();
         catatanError.textContent = 'Catatan minimal 5 karakter.';
@@ -299,7 +292,7 @@ form.addEventListener('submit', function(e) {
         catatanInput.focus();
         return false;
     }
-    
+
     catatanError.classList.add('hidden');
     return true;
 });

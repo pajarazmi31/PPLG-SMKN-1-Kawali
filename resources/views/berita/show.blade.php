@@ -2,16 +2,13 @@
     use Illuminate\Support\Facades\Storage;
     use Illuminate\Support\Str;
 
-    // SMART URL: link langsung OR storage path
     $imgUrl = function (?string $v) {
         if (!$v) return null;
         return Str::startsWith($v, ['http://', 'https://', '//']) ? $v : Storage::url($v);
     };
 
-    // Ambil HTML asli dari DB
     $rawHtml = $post->description ?: $post->content ?: '';
 
-    // Ambil paragraf valid
     $paragraphs = [];
     if (is_string($rawHtml) && trim($rawHtml) !== '') {
         preg_match_all('/<p\b[^>]*>.*?<\/p>/is', $rawHtml, $m);
@@ -29,134 +26,198 @@
         }));
     }
 
-    // Mapping bagian
     $pTop  = $paragraphs[0] ?? '';
     $pMid  = ($paragraphs[1] ?? '') . ($paragraphs[2] ?? '');
     $pRest = count($paragraphs) > 3 ? implode('', array_slice($paragraphs, 3)) : '';
 
-    // Gambar
     $heroImage = $post->photo_landscape ?: $post->thumbnail;
     $sideImage = $post->photo_square ?: $post->thumbnail ?: $post->photo_landscape;
 @endphp
 
 @extends('layouts.app')
 
-@section('title', $post->title)
+@section('title', $post->title . ' - PPLG')
 
 @section('content')
-<div class="min-h-screen bg-[#F7F8FB]">
 
-    {{-- HERO BERITA --}}
-    <section data-hero="true" class="page-container pt-10">
-        <div class="relative w-full h-[320px] md:h-[380px] rounded-2xl overflow-hidden shadow-lg">
+{{-- HERO BERITA (Menyatu dengan Navbar Transparan di app.blade.php) --}}
+<section id="hero-section" data-hero="true" class="hero-berita-show relative rounded-3xl overflow-hidden mb-12 shadow-2xl">
+    @if($heroImage)
+        <img src="{{ $imgUrl($heroImage) }}"
+             class="absolute inset-0 w-full h-full object-cover object-center hero-kenburns"
+             alt="{{ $post->title }}">
+    @else
+        <div class="absolute inset-0" style="background: linear-gradient(135deg, #075EA8 0%, #0B0F17 100%);"></div>
+    @endif
 
-            @if($heroImage)
-                <img src="{{ $imgUrl($heroImage) }}"
-                     class="absolute inset-0 w-full h-full object-cover"
-                     alt="{{ $post->title }}">
-                <div class="absolute inset-0 bg-black/40"></div>
-            @else
-                <div class="absolute inset-0 bg-gradient-to-b from-gray-300 to-gray-500"></div>
-            @endif
+    <div class="hero-blue-overlay absolute inset-0"></div>
 
-            <div class="relative z-10 h-full flex flex-col justify-end px-6 md:px-10 pb-8">
-                <h1 class="text-white text-2xl md:text-4xl font-extrabold leading-tight">
-                    {{ $post->title }}
-                </h1>
-                <p class="text-white/90 mt-2 text-sm">
-                    {{ $post->created_at->translatedFormat('d F Y') }}
-                </p>
+    <div class="relative z-10 flex flex-col justify-end h-full px-6 md:px-14 pt-32 md:pt-44 pb-10 md:pb-12">
+        <div class="max-w-4xl text-white hero-slide-up">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <a href="{{ route('berita.index') }}"
+                   class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 hover:bg-[#E6FF66] text-white hover:text-gray-900 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full transition-colors no-underline">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    Kembali
+                </a>
+
+                <span class="inline-flex items-center gap-2 text-[11px] font-semibold bg-black/35 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E6FF66]"></span>
+                    {{ $post->created_at->locale('id')->translatedFormat('d F Y') }}
+                </span>
             </div>
+
+            <h1 class="text-2xl sm:text-4xl md:text-[46px] font-medium leading-[1.15] tracking-[-0.02em] m-0 hero-title-shadow">
+                {{ $post->title }}
+            </h1>
         </div>
-    </section>
+    </div>
+</section>
 
-    {{-- KONTEN BERITA --}}
-    <section class="page-container pt-10 pb-12">
-
+{{-- KONTEN BERITA --}}
+<section class="mb-20 scroll-animate">
+    <div class="bg-white rounded-3xl p-6 md:p-12 border border-gray-100 shadow-sm">
         {{-- Paragraf atas --}}
-        <div class="content-prose text-gray-900 leading-relaxed text-justify">
+        <div class="content-prose text-gray-700 text-sm md:text-base leading-[1.8] text-justify">
             {!! $pTop ?: '<p class="text-gray-500">Konten belum tersedia.</p>' !!}
         </div>
 
         {{-- Tengah: teks + gambar --}}
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-10 items-start">
-
-            <div class="content-prose text-gray-900 leading-relaxed text-justify">
-                {!! $pMid !!}
-            </div>
-
-            <div class="rounded-2xl overflow-hidden bg-white shadow-md border border-gray-100">
-                @if($sideImage)
-                    <img src="{{ $imgUrl($sideImage) }}"
-                         class="w-full h-[360px] object-cover"
-                         alt="{{ $post->title }}">
-                @else
-                    <div class="w-full h-[360px] bg-gray-200"></div>
+        @if(trim($pMid) !== '' || $sideImage)
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 mt-8 items-start">
+                @if(trim($pMid) !== '')
+                    <div class="content-prose text-gray-700 text-sm md:text-base leading-[1.8] text-justify">
+                        {!! $pMid !!}
+                    </div>
                 @endif
-            </div>
 
-        </div>
-
-        {{-- Paragraf bawah --}}
-        @if(trim($pRest) !== '')
-            <div class="content-prose text-gray-900 leading-relaxed text-justify mt-10">
-                {!! $pRest !!}
+                @if($sideImage)
+                    <div class="rounded-3xl overflow-hidden bg-gray-100 shadow-md border border-gray-100">
+                        <img src="{{ $imgUrl($sideImage) }}"
+                             class="w-full h-[320px] md:h-[380px] object-cover"
+                             alt="{{ $post->title }}">
+                    </div>
+                @endif
             </div>
         @endif
 
-    </section>
+        {{-- Paragraf bawah --}}
+        @if(trim($pRest) !== '')
+            <div class="content-prose text-gray-700 text-sm md:text-base leading-[1.8] text-justify mt-8">
+                {!! $pRest !!}
+            </div>
+        @endif
+    </div>
+</section>
 
-    {{-- BERITA LAINNYA --}}
-    <section class="page-container pb-16">
-        <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-8">
-            Berita lainnya
-        </h2>
+{{-- BERITA LAINNYA --}}
+<section class="mb-16 scroll-animate">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-gray-900"></span>
+            Berita Lainnya
+        </span>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            @foreach ($relatedPosts as $item)
-                @php
-                    $thumb = $item->photo_landscape ?: $item->thumbnail;
-                @endphp
+        <a href="{{ route('berita.index') }}"
+           class="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#E6FF66] text-white hover:text-gray-900 text-[11px] font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition-all duration-300 no-underline shadow-sm">
+            <span>Lihat Semua Berita</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
+        </a>
+    </div>
 
-                <article class="news-card bg-white rounded-2xl border border-gray-100 overflow-hidden">
-                    <a href="{{ route('berita.show', $item->slug) }}" class="block overflow-hidden">
-                        @if($thumb)
-                            <img src="{{ $imgUrl($thumb) }}"
-                                 class="w-full h-44 object-cover"
-                                 alt="{{ $item->title }}">
-                        @else
-                            <div class="w-full h-44 bg-gray-200"></div>
-                        @endif
-                    </a>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        @foreach ($relatedPosts as $item)
+            @php
+                $thumb = $item->thumbnail ?? $item->photo_landscape ?? $item->photo_square ?? null;
+                $thumbUrl = $imgUrl($thumb);
 
-                    <div class="p-4">
-                        <h3 class="font-semibold text-gray-900 text-sm leading-snug">
-                            <a href="{{ route('berita.show', $item->slug) }}" class="hover:text-teal-700">
-                                {{ Str::limit($item->title, 80) }}
-                            </a>
-                        </h3>
+                $ringkasan = !empty($item->description)
+                    ? strip_tags($item->description)
+                    : strip_tags($item->content);
+            @endphp
 
-                        <p class="text-xs text-gray-500 mt-2">
-                            {{ $item->created_at->translatedFormat('d F Y') }}
-                        </p>
+            <a href="{{ route('berita.show', $item->slug) }}"
+               class="group relative rounded-3xl overflow-hidden flex flex-col justify-between aspect-[3/4] min-h-[380px] bg-[#0B0F17] text-white shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 no-underline">
 
-                        <a href="{{ route('berita.show', $item->slug) }}"
-                           class="text-orange-500 text-sm font-semibold mt-3 inline-block hover:text-orange-600">
-                            Baca selengkapnya →
-                        </a>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-    </section>
+                {{-- Background Foto Berita --}}
+                @if($thumbUrl)
+                    <img src="{{ $thumbUrl }}"
+                         alt="{{ $item->title }}"
+                         class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                @endif
 
-</div>
+                {{-- Gradient Overlay Gelap di Bawah --}}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10"></div>
 
-{{-- STYLE KHUSUS HALAMAN BERITA --}}
+                {{-- Baris Atas: Badge Pill Tanggal --}}
+                <div class="relative z-10 p-4 flex items-start">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-black/50 text-white backdrop-blur-sm border border-white/15">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#E6FF66]"></span>
+                        {{ $item->created_at->locale('id')->translatedFormat('d M Y') }}
+                    </span>
+                </div>
+
+                {{-- Baris Bawah: Judul, Ringkasan & Link Aksi --}}
+                <div class="relative z-10 mt-auto p-5 pt-0 flex flex-col">
+                    <h3 class="text-base sm:text-lg font-bold tracking-tight leading-snug text-white line-clamp-2 mb-2">
+                        {{ $item->title }}
+                    </h3>
+
+                    <p class="text-xs leading-relaxed text-white/80 line-clamp-2 mb-4 m-0">
+                        {{ Str::limit($ringkasan, 100) }}
+                    </p>
+
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#E6FF66] group-hover:text-[#d8f542] transition-colors">
+                        <span>Lihat Detail Berita</span>
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </span>
+                </div>
+            </a>
+        @endforeach
+    </div>
+</section>
+
 <style>
-    /* TYPOGRAPHY */
+    @keyframes kenBurns {
+        from { transform: scale(1); }
+        to { transform: scale(1.08); }
+    }
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-berita-show {
+        min-height: 400px;
+    }
+    .hero-kenburns {
+        animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+    .hero-slide-up {
+        animation: slideUp 0.8s ease-out;
+    }
+    .hero-title-shadow {
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+    .hero-blue-overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(7, 94, 168, 0.65) 0%,
+            rgba(11, 15, 23, 0.45) 50%,
+            rgba(11, 15, 23, 0.88) 100%
+        );
+    }
+
     .content-prose p { margin-bottom: 18px; }
-    .content-prose strong { font-weight: 700; }
+    .content-prose strong { font-weight: 700; color: #111827; }
     .content-prose em { font-style: italic; }
     .content-prose ul,
     .content-prose ol {
@@ -164,21 +225,36 @@
         margin-bottom: 18px;
     }
 
-    /* HOVER CARD BERITA */
-    .news-card{
-        transition: transform .35s ease, box-shadow .35s ease;
-        will-change: transform;
-        box-shadow: 0 6px 16px rgba(15,23,42,.08);
+    .scroll-animate {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 0.6s ease;
     }
-    .news-card:hover{
-        transform: translateY(-8px);
-        box-shadow: 0 18px 40px rgba(15,23,42,.18);
+    .scroll-animate.visible {
+        opacity: 1;
+        transform: translateY(0);
     }
-    .news-card img{
-        transition: transform .4s ease;
-    }
-    .news-card:hover img{
-        transform: scale(1.04);
+
+    @media (max-width: 768px) {
+        .hero-berita-show {
+            min-height: 320px;
+            border-radius: 16px;
+        }
     }
 </style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const els = document.querySelectorAll('.scroll-animate');
+        const onScroll = () => {
+            els.forEach(el => {
+                if (el.getBoundingClientRect().top <= window.innerHeight * 0.85) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', onScroll);
+        onScroll();
+    });
+</script>
 @endsection

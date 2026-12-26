@@ -1,6 +1,20 @@
 @php
-    use Illuminate\Support\Facades\Storage;
-    use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+$profileImage = ($profile && $profile->hero_image)
+? (Str::startsWith($profile->hero_image, ['http://', 'https://'])
+? $profile->hero_image
+: Storage::url($profile->hero_image))
+: 'https://images.unsplash.com/photo-1562774053-701939374585?w=1200&q=80&auto=format&fit=crop';
+
+$kaprogPhoto = ($profile && !empty($profile->head_photo))
+? (Str::startsWith($profile->head_photo, ['http://', 'https://'])
+? $profile->head_photo
+: Storage::url($profile->head_photo))
+: null;
+
+$facilityList = $facilities ?? collect();
 @endphp
 
 @extends('layouts.app')
@@ -9,385 +23,583 @@
 
 @section('content')
 
+{{-- HERO SECTION (Menyatu dengan Navbar Transparan di app.blade.php) --}}
+<section id="hero-section" data-hero="true" class="hero-profile relative rounded-3xl overflow-hidden mb-20 shadow-2xl">
+    <img src="{{ $profileImage }}"
+        alt="Profil Jurusan PPLG"
+        class="absolute inset-0 w-full h-full object-cover object-center hero-kenburns">
+
+    <div class="hero-blue-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 flex flex-col justify-center items-center h-full px-6 md:px-14 pt-32 md:pt-44 pb-12 md:pb-16">
+        <div class="w-full max-w-3xl mx-auto text-center text-white hero-slide-up">
+
+            <h1 class="text-3xl sm:text-5xl md:text-[52px] font-bold leading-[1.12] tracking-[-0.03em] mb-4 hero-title-shadow">
+                Profil Jurusan Pengembangan Perangkat Lunak dan Gim
+            </h1>
+
+            <p class="max-w-xl mx-auto text-sm md:text-base text-white/90 leading-relaxed m-0">
+                Mencetak talenta digital yang kreatif, kompeten, dan siap bersaing di era industri teknologi modern.
+            </p>
+        </div>
+    </div>
+</section>
+
+{{-- 1. SEJARAH JURUSAN (Horizontal Timeline Staggered seperti Referensi) --}}
+@php
+// Jika nanti ada data $histories / $timelines dari database, otomatis dipakai.
+// Jika belum, gunakan data default berikut sebagai contoh tampilan.
+$sejarahList = $histories ?? collect([
+(object) [
+'year' => '2007',
+'image' => 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80&auto=format&fit=crop',
+'offset' => 'top', // naik
+'points' => [
+'Pembentukan awal kompetensi keahlian bidang teknologi informasi di SMKN 1 Kawali.',
+'Fokus utama pada pengenalan perangkat lunak, algoritma dasar, dan jaringan komputer.',
+'Mulai mencetak lulusan pertama yang siap berkarya di bidang IT.',
+],
+],
+(object) [
+'year' => '2013',
+'image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80&auto=format&fit=crop',
+'offset' => 'bottom', // turun
+'points' => [
+'Resmi menggunakan kurikulum Rekayasa Perangkat Lunak (RPL) dengan laboratorium komputer yang diperbarui.',
+],
+],
+(object) [
+'year' => '2018',
+'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80&auto=format&fit=crop',
+'offset' => 'top', // naik
+'points' => [
+'Memperkuat kerja sama dengan Dunia Usaha dan Dunia Industri (DUDI) untuk program PKL siswa.',
+'Penerapan pembelajaran berbasis proyek nyata (Project Based Learning).',
+],
+],
+(object) [
+'year' => '2022',
+'image' => 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80&auto=format&fit=crop',
+'offset' => 'bottom', // turun
+'points' => [
+'Transformasi resmi dari RPL menjadi Pengembangan Perangkat Lunak dan Gim (PPLG) sesuai Kurikulum Merdeka.',
+],
+],
+(object) [
+'year' => '2026',
+'image' => 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80&auto=format&fit=crop',
+'offset' => 'top', // naik
+'points' => [
+'Terus berinovasi mencetak talenta digital di bidang Web, Mobile App, UI/UX, dan Game Development.',
+'Aktif menampilkan berbagai karya unggulan siswa melalui portal resmi jurusan.',
+],
+],
+]);
+@endphp
+
+<section id="sejarah" class="mb-24 scroll-animate">
+    {{-- Header Section --}}
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] leading-[1.15] text-gray-900 m-0">
+                Sejarah Jurusan
+            </h2>
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900 mb-3">
+                
+                Pengembangan Perangkat Lunak dan Gim (PPLG)
+            </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-gray-500 m-0 max-w-xs sm:text-right">
+            Geser ke samping untuk melihat jejak langkah perkembangan jurusan dari masa ke masa.
+        </p>
+    </div>
+
+    {{-- Horizontal Timeline Container --}}
+    <div class="relative -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div class="flex gap-5 sm:gap-6 overflow-x-auto pb-6 no-scrollbar snap-x snap-mandatory items-start">
+            @foreach($sejarahList as $index => $item)
+            @php
+            $isDown = isset($item->offset) ? ($item->offset === 'bottom') : ($index % 2 === 1);
+            $imgUrl = !empty($item->image)
+            ? (Str::startsWith($item->image, ['http://', 'https://']) ? $item->image : Storage::url($item->image))
+            : null;
+            $points = $item->points ?? (!empty($item->description) ? [$item->description] : []);
+            @endphp
+
+            <div class="group shrink-0 w-[230px] sm:w-[250px] lg:w-[260px] snap-start flex flex-col {{ $isDown ? 'mt-16 sm:mt-24' : 'mt-0' }}">
+                {{-- Foto Vertikal + Angka Tahun Besar di Bawah (Ukuran Seragam) --}}
+                <div class="relative w-full aspect-[3/4] overflow-hidden rounded-[10px] bg-[#0B0F17] mb-4 shadow-md">
+                    @if($imgUrl)
+                    <img src="{{ $imgUrl }}"
+                        alt="Sejarah PPLG {{ $item->year }}"
+                        class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                    @endif
+
+                    {{-- Overlay Gradien Bawah agar angka tahun selalu jelas --}}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+
+                    {{-- Angka Tahun Besar --}}
+                    <span class="absolute bottom-3 left-4 text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-white leading-none select-none group-hover:text-[#E6FF66] transition-colors duration-300">
+                        {{ $item->year }}
+                    </span>
+                </div>
+
+                {{-- Poin-poin Penjelasan di Bawah Foto --}}
+                @if(!empty($points))
+                <ul class="space-y-2.5 m-0 p-0 list-none">
+                    @foreach($points as $point)
+                    <li class="flex items-start gap-2 text-xs leading-relaxed text-gray-600">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#075EA8] mt-1.5 shrink-0"></span>
+                        <span>{{ $point }}</span>
+                    </li>
+                    @endforeach
+                </ul>
+                @endif
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- 2. VISI & MISI JURUSAN --}}
+<section id="visi-misi" class="mb-20 scroll-animate">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900 mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#075EA8]"></span>
+                Arah &amp; Komitmen
+            </span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-gray-900 m-0">
+                Visi &amp; Misi Jurusan
+            </h2>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {{-- VISI (Putih) --}}
+        <div class="group bg-white border border-gray-100 rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 hover:border-[#075EA8]/20 transition-all duration-300">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#075EA8]/10 text-[#075EA8]">
+                        01 / Visi
+                    </span>
+                    <div class="w-11 h-11 rounded-full bg-[#075EA8]/10 text-[#075EA8] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Visi</h3>
+                <div class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    @if(!empty($profile?->vision))
+                    {!! $profile->vision !!}
+                    @else
+                    Menjadi jurusan unggulan dalam pengembangan perangkat lunak dan gim yang berkarakter, kompeten, inovatif, serta berdaya saing global.
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        {{-- MISI (Neon Lime - Aksen khas Home) --}}
+        <div class="group bg-[#E6FF66] rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 transition-all duration-300">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gray-900/10 text-gray-900">
+                        02 / Misi
+                    </span>
+                    <div class="w-11 h-11 rounded-full bg-gray-900 text-[#E6FF66] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Misi</h3>
+                <div class="text-gray-900/85 text-sm sm:text-base leading-relaxed">
+                    @if(!empty($profile?->mission))
+                    {!! $profile->mission !!}
+                    @else
+                    Menyelenggarakan pendidikan vokasi berbasis proyek nyata, membangun budaya riset dan inovasi digital, serta menjalin kemitraan strategis dengan dunia industri.
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- 3. SAMBUTAN KEPALA PROGRAM KEAHLIAN --}}
+<section id="sambutan" class="mb-20 scroll-animate">
+    <div class="bg-[#0B0F17] text-white rounded-3xl overflow-hidden shadow-xl border border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {{-- Foto Kepala Program --}}
+            <div class="lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] lg:min-h-full">
+                @if($kaprogPhoto)
+                <img src="{{ $kaprogPhoto }}"
+                    alt="{{ $profile?->head_name ?? 'Kepala Program Keahlian PPLG' }}"
+                    class="absolute inset-0 w-full h-full object-cover object-top">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F17] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0B0F17]"></div>
+                @else
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center"
+                    style="background: linear-gradient(135deg, #075EA8 0%, #0B0F17 100%);">
+                    <div class="w-24 h-24 rounded-full bg-[#E6FF66]/15 border-2 border-[#E6FF66]/40 flex items-center justify-center text-[#E6FF66] text-4xl font-bold mb-4">
+                        {{ strtoupper(substr($profile?->head_name ?? 'K', 0, 1)) }}
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-white/70">
+                        Kepala Program Keahlian
+                    </span>
+                </div>
+                @endif
+            </div>
+
+            {{-- Teks Sambutan --}}
+            <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+                <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6FF66] mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E6FF66]"></span>
+                    Sambutan Kepala Program Keahlian
+                </span>
+
+                <div class="relative mb-6">
+                    <svg class="w-8 h-8 text-[#E6FF66]/25 mb-3" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                    </svg>
+                    <div class="text-white/85 text-sm sm:text-base leading-[1.8]">
+                        @if(!empty($profile?->head_message))
+                        {!! $profile->head_message !!}
+                        @else
+                        Selamat datang di portal resmi Jurusan Pengembangan Perangkat Lunak dan Gim (PPLG). Di era transformasi digital saat ini, kami berkomitmen untuk membekali setiap peserta didik dengan keterampilan teknis yang relevan, karakter yang kuat, serta semangat kolaborasi agar mampu menjadi pencipta solusi teknologi di masa depan.
+                        @endif
+                    </div>
+                </div>
+
+                <div class="pt-5 border-t border-white/10">
+                    <h3 class="text-lg font-bold text-white m-0">
+                        {{ $profile?->head_name ?? 'Kepala Program Keahlian PPLG' }}
+                    </h3>
+                    <p class="text-xs text-[#E6FF66] font-medium mt-1 m-0">
+                        {{ $profile?->head_title ?? 'Kepala Program Keahlian PPLG' }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- 4. GURU JURUSAN PPLG --}}
+<section id="guru" class="mb-20 scroll-animate">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-8 items-end">
+        <div class="lg:col-span-6">
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900 mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#075EA8]"></span>
+                Tim Pengajar
+            </span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-gray-900 m-0">
+                {{ $profile?->staff_title ?? 'Guru Jurusan PPLG' }}
+            </h2>
+        </div>
+
+        <div class="lg:col-span-6 lg:text-right">
+            <p class="text-gray-500 text-sm md:text-base m-0">
+                {{ $profile?->staff_subtitle ?? 'Kenali tenaga pendidik yang berdedikasi membimbing siswa PPLG.' }}
+            </p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        @forelse($staffs ?? [] as $staff)
+        <article class="group relative rounded-3xl overflow-hidden bg-[#0B0F17] aspect-[3/4] min-h-[340px] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+            @if($staff->photo)
+            <img src="{{ Storage::url($staff->photo) }}"
+                alt="{{ $staff->name }}"
+                class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
+            @else
+            <div class="absolute inset-0 flex items-center justify-center"
+                style="background: linear-gradient(135deg, #075EA8 0%, #0B0F17 100%);">
+                <span class="text-[#E6FF66] font-bold text-6xl transition-transform duration-500 group-hover:scale-110">
+                    {{ strtoupper(substr($staff->name, 0, 1)) }}
+                </span>
+            </div>
+            @endif
+
+            <div class="relative z-10 h-full flex flex-col justify-end p-6 text-white">
+                <span class="inline-block w-fit text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-[#E6FF66] mb-2.5">
+                    {{ $staff->position ?? 'Guru PPLG' }}
+                </span>
+                <h3 class="text-lg font-bold tracking-tight leading-snug m-0">
+                    {{ $staff->name }}
+                </h3>
+            </div>
+        </article>
+        @empty
+        <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-gray-100 shadow-sm text-gray-500 text-sm">
+            Belum ada data guru. Silakan tambahkan dari halaman admin.
+        </div>
+        @endforelse
+    </div>
+</section>
+
+{{-- 5. FASILITAS JURUSAN (Full-Width Auto-Scroll Slider) --}}
+@php
+$sliderFacilities = ($facilityList && $facilityList->isNotEmpty())
+? $facilityList->values()->map(function ($facility) {
+$fPhoto = $facility->photo ?? $facility->image ?? null;
+$fPhotoUrl = $fPhoto
+? (Str::startsWith($fPhoto, ['http://', 'https://']) ? $fPhoto : Storage::url($fPhoto))
+: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1600&q=80&auto=format&fit=crop';
+
+return (object) [
+'title' => $facility->name ?? $facility->title ?? 'Fasilitas PPLG',
+'desc' => $facility->description ?? 'Fasilitas pendukung kegiatan belajar mengajar dan praktik siswa PPLG.',
+'image' => $fPhotoUrl,
+];
+})
+: collect([
+(object) [
+'title' => 'Laboratorium Komputer',
+'desc' => 'Dilengkapi PC spesifikasi modern untuk pemrograman web, mobile, basis data, dan pengembangan gim.',
+'image' => 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1600&q=80&auto=format&fit=crop',
+],
+(object) [
+'title' => 'Jaringan Internet Cepat',
+'desc' => 'Akses internet stabil berkecepatan tinggi di area laboratorium untuk riset dan kolaborasi berbasis cloud.',
+'image' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=80&auto=format&fit=crop',
+],
+(object) [
+'title' => 'Ruang Studio & Presentasi',
+'desc' => 'Ruang diskusi, presentasi proyek siswa, dan kolaborasi tim dengan layar proyektor interaktif.',
+'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80&auto=format&fit=crop',
+],
+]);
+@endphp
+
+<section id="fasilitas" class="mb-20 scroll-animate">
+    {{-- Header Section --}}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-8 items-end">
+        <div class="lg:col-span-6">
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900 mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#075EA8]"></span>
+                Sarana &amp; Prasarana
+            </span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-gray-900 m-0">
+                {{ $profile?->facility_title ?? 'Fasilitas Jurusan' }}
+            </h2>
+        </div>
+
+        <div class="lg:col-span-6 lg:text-right">
+            <p class="text-gray-500 text-sm md:text-base m-0">
+                {{ $profile?->facility_subtitle ?? 'Ruang praktik dan perangkat modern pendukung pembelajaran siswa.' }}
+            </p>
+        </div>
+    </div>
+
+    {{-- Full-Width Auto-Scroll Slider --}}
+    <div class="relative w-full overflow-hidden rounded-3xl shadow-xl bg-[#0B0F17] group"
+        id="facility-slider-wrapper">
+
+        {{-- Track Slide (Menyamping) --}}
+        <div id="facility-slider-track"
+            class="flex transition-transform duration-700 ease-in-out">
+            @foreach($sliderFacilities as $index => $f)
+            <div class="relative w-full shrink-0 h-[360px] sm:h-[460px] md:h-[540px] lg:h-[600px]">
+                <img src="{{ $f->image }}"
+                    alt="{{ $f->title }}"
+                    class="w-full h-full object-cover object-center">
+
+                {{-- Overlay Gradien agar teks selalu terbaca --}}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10"></div>
+
+                {{-- Info Fasilitas di Bawah Kiri --}}
+                <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-10 md:p-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div class="max-w-2xl text-white">
+                        <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 text-[#E6FF66] mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#E6FF66]"></span>
+                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }} / {{ str_pad($sliderFacilities->count(), 2, '0', STR_PAD_LEFT) }}
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-2 m-0">
+                            {{ $f->title }}
+                        </h3>
+                        <p class="text-sm sm:text-base text-white/85 leading-relaxed m-0">
+                            {{ $f->desc }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+
+        {{-- Tombol Panah Kiri & Kanan (Muncul saat di-hover di desktop) --}}
+        @if($sliderFacilities->count() > 1)
+        <button type="button"
+            onclick="moveFacilitySlide(-1)"
+            aria-label="Sebelumnya"
+            class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-[#E6FF66] text-white hover:text-gray-900 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+
+        <button type="button"
+            onclick="moveFacilitySlide(1)"
+            aria-label="Berikutnya"
+            class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-[#E6FF66] text-white hover:text-gray-900 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+
+        {{-- Indikator Dots di Bawah Kanan --}}
+        <div class="absolute bottom-6 right-6 sm:bottom-10 sm:right-10 md:right-14 flex items-center gap-2 z-10">
+            @foreach($sliderFacilities as $index => $f)
+            <button type="button"
+                onclick="goToFacilitySlide({{ $index }})"
+                aria-label="Slide {{ $index + 1 }}"
+                class="facility-dot h-2 rounded-full transition-all duration-300 cursor-pointer border-0 {{ $index === 0 ? 'w-8 bg-[#E6FF66]' : 'w-2 bg-white/50 hover:bg-white' }}">
+            </button>
+            @endforeach
+        </div>
+        @endif
+    </div>
+</section>
+
+{{-- Script Auto-Scroll Slider Fasilitas --}}
+<script>
+    (function() {
+        const track = document.getElementById('facility-slider-track');
+        const wrapper = document.getElementById('facility-slider-wrapper');
+        const dots = document.querySelectorAll('.facility-dot');
+        if (!track || track.children.length <= 1) return;
+
+        const totalSlides = track.children.length;
+        let currentIndex = 0;
+        let autoScrollTimer = null;
+        const intervalMs = 4000; // Otomatis geser setiap 4 detik
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, idx) => {
+                if (idx === currentIndex) {
+                    dot.classList.add('w-8', 'bg-[#E6FF66]');
+                    dot.classList.remove('w-2', 'bg-white/50');
+                } else {
+                    dot.classList.remove('w-8', 'bg-[#E6FF66]');
+                    dot.classList.add('w-2', 'bg-white/50');
+                }
+            });
+        }
+
+        window.moveFacilitySlide = function(step) {
+            currentIndex = (currentIndex + step + totalSlides) % totalSlides;
+            updateSlider();
+            resetTimer();
+        };
+
+        window.goToFacilitySlide = function(index) {
+            currentIndex = index;
+            updateSlider();
+            resetTimer();
+        };
+
+        function startTimer() {
+            autoScrollTimer = setInterval(() => {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateSlider();
+            }, intervalMs);
+        }
+
+        function resetTimer() {
+            clearInterval(autoScrollTimer);
+            startTimer();
+        }
+
+        // Jeda auto-scroll saat mouse diarahkan ke gambar
+        if (wrapper) {
+            wrapper.addEventListener('mouseenter', () => clearInterval(autoScrollTimer));
+            wrapper.addEventListener('mouseleave', startTimer);
+        }
+
+        startTimer();
+    })();
+</script>
+
 <style>
-    @keyframes fadeInScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-    @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes kenBurns {
+        from {
+            transform: scale(1);
+        }
+
+        to {
+            transform: scale(1.08);
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-profile {
+        min-height: 440px;
+    }
+
+    .hero-kenburns {
+        animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+
+    .hero-slide-up {
+        animation: slideUp 0.8s ease-out;
+    }
+
+    .hero-title-shadow {
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-blue-overlay {
+        background: linear-gradient(180deg,
+                rgba(7, 94, 168, 0.92) 0%,
+                rgba(14, 116, 194, 0.72) 45%,
+                rgba(14, 116, 194, 0.25) 100%);
+    }
 
     .scroll-animate {
         opacity: 0;
-        transform: translateY(50px);
-        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        transform: translateY(40px);
+        transition: 0.6s ease;
     }
+
     .scroll-animate.visible {
         opacity: 1;
         transform: translateY(0);
     }
 
-    .staff-img {
-        width: 100%;
-        height: 300px;
-        object-fit: cover;
-        display: block;
-    }
-
-    /* Mobile Responsive Styles */
     @media (max-width: 768px) {
-        .staff-img {
-            height: 250px;
-        }
-        
-        .vmt-card {
-            padding: 1.25rem !important;
-        }
-        
-        .vmt-icon-wrapper {
-            width: 2.5rem !important;
-            height: 2.5rem !important;
-        }
-        
-        .vmt-icon-wrapper svg {
-            width: 1.25rem !important;
-            height: 1.25rem !important;
-        }
-        
-        .profile-image {
-            min-height: 250px !important;
-            max-height: 300px !important;
-        }
-        
-        .project-section {
-            height: 250px !important;
-            padding: 2rem 1.5rem !important;
-        }
-        
-        .project-title {
-            font-size: 1.5rem !important;
-        }
-        
-        .project-subtitle {
-            font-size: 0.875rem !important;
-        }
-    }
-
-    @media (max-width: 576px) {
-        .staff-img {
-            height: 220px;
-        }
-        
-        .profile-image {
-            min-height: 200px !important;
-        }
-        
-        .project-section {
-            height: 220px !important;
-            padding: 1.5rem 1rem !important;
-        }
-        
-        .project-title {
-            font-size: 1.25rem !important;
+        .hero-profile {
+            min-height: 360px;
+            border-radius: 16px;
         }
     }
 </style>
 
-{{-- Profil --}}
-<section class="mb-16 scroll-animate">
-    <h1 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-6 md:mb-8 text-gray-800">Profil Jurusan</h1>
-
-    <div class="p-0">
-        <div class="row g-3 g-md-4 align-items-stretch">
-            <div class="col-lg-6 order-2 order-lg-1 pe-5">
-                <div class="h-100 d-flex align-items-center">
-                    @if($profile && $profile->about)
-                        @php
-                            $about = (string) $profile->about;
-                            $hasHtml = $about !== strip_tags($about);
-                        @endphp
-
-                        <div class="text-gray-800 text-justify" style="font-size: 14px; line-height: 1.7;">
-                            @if($hasHtml)
-                                {!! $about !!}
-                            @else
-                                {!! nl2br(e($about)) !!}
-                            @endif
-                        </div>
-                    @else
-                        <p class="text-gray-800 text-justify mb-0" style="font-size: 14px; line-height: 1.7;">
-                            Jurusan Pengembangan Perangkat Lunak dan Gim menggabungkan disiplin ilmu komputer dengan
-                            kreativitas industri kreatif untuk mencetak solusi digital yang inovatif dan relevan dengan
-                            kebutuhan dunia kerja masa kini.
-                        </p>
-                    @endif
-                </div>
-            </div>
-
-            <div class="col-lg-6 order-1 order-lg-2">
-                @php
-                    $profileImage = ($profile && $profile->hero_image)
-                        ? (Str::startsWith($profile->hero_image, ['http://', 'https://'])
-                            ? $profile->hero_image
-                            : Storage::url($profile->hero_image))
-                        : 'https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80&auto=format&fit=crop';
-                @endphp
-
-                <img src="{{ $profileImage }}" alt="Profile Image"
-                     class="profile-image w-100 rounded-3 shadow-lg h-100 transition-all duration-700 hover:scale-105 hover:shadow-2xl"
-                     style="object-fit: cover; min-height: 350px;">
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- Visi Misi Tujuan --}}
-<section class="mb-16 scroll-animate">
-    <div class="rounded-2xl p-4 p-md-6 p-lg-10 py-5" style="background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);">
-        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-center mb-6 md:mb-8 text-gray-800">Visi, Misi, & Tujuan</h2>
-
-        <div class="row g-3 g-md-4">
-            <div class="col-lg-4">
-                <div class="vmt-card border-l-4 border-orange-accent bg-gray-50 rounded-lg p-4 md:p-5 h-full transition-all duration-500 hover:shadow-xl hover:-translate-y-2 hover:bg-white group">
-                    <div class="flex items-center gap-2 gap-md-3 mb-3 mb-md-4">
-                        <div class="vmt-icon-wrapper w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:rotate-12" style="background: #155B625C;">
-                            <svg class="w-5 h-5 md:w-6 md:h-6 text-black" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
-                                <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg md:text-xl font-bold text-gray-800 m-0">Visi</h3>
-                    </div>
-                    <p class="text-gray-700 text-xs md:text-sm leading-relaxed m-0">
-                        {{ $profile?->vision ?? 'Menjadi jurus unggulan dalam pengembangan perangkat lunak dan gim yang berkarakter, kompeten, dan berdaya saing global.' }}
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-lg-4">
-                <div class="vmt-card border-l-4 border-orange-accent bg-gray-50 rounded-lg p-4 md:p-5 h-full transition-all duration-500 hover:shadow-xl hover:-translate-y-2 hover:bg-white group">
-                    <div class="flex items-center gap-2 gap-md-3 mb-3 mb-md-4">
-                        <div class="vmt-icon-wrapper w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:rotate-12" style="background: #155B625C;">
-                            <svg class="w-5 h-5 md:w-6 md:h-6 text-black" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
-                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg md:text-xl font-bold text-gray-800 m-0">Misi</h3>
-                    </div>
-                    <p class="text-gray-700 text-xs md:text-sm leading-relaxed m-0">
-                        {{ $profile?->mission ?? 'Menyelenggarakan pendidikan berkualitas, membangun budaya riset terapan, serta menjalin kerja sama dengan industri untuk menghasilkan lulusan yang siap kerja dan berjiwa wirausaha.' }}
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-lg-4">
-                <div class="vmt-card border-l-4 border-orange-accent bg-gray-50 rounded-lg p-4 md:p-5 h-full transition-all duration-500 hover:shadow-xl hover:-translate-y-2 hover:bg-white group">
-                    <div class="flex items-center gap-2 gap-md-3 mb-3 mb-md-4">
-                        <div class="vmt-icon-wrapper w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:rotate-12" style="background: #155B625C;">
-                            <svg class="w-5 h-5 md:w-6 md:h-6 text-black" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg md:text-xl font-bold text-gray-800 m-0">Tujuan</h3>
-                    </div>
-                    <p class="text-gray-700 text-xs md:text-sm leading-relaxed m-0">
-                        {{ $profile?->goal ?? 'Menghasilkan lulusan yang berintegritas, adaptif terhadap perkembangan teknologi, dan mampu berkontribusi nyata di dunia industri maupun masyarakat.' }}
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- Proyek --}}
-<section class="mb-16 scroll-animate">
-    <a href="{{ route('proyek.index') }}" class="no-underline">
-        @php
-            $bgProject = ($profile && $profile->project_background_image)
-                ? (Str::startsWith($profile->project_background_image, ['http://', 'https://'])
-                    ? $profile->project_background_image
-                    : Storage::url($profile->project_background_image))
-                : 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&q=60&auto=format&fit=crop';
-        @endphp
-
-        <div class="project-section overflow-hidden transition-all duration-500 hover:shadow-2xl hover:scale-[1.01] group"
-             style="
-                width: 100%;
-                height: 321px;
-                border-radius: 10px;
-                background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-                position: relative;
-             ">
-
-            <div class="p-6 p-md-8 p-lg-12 text-center text-white relative z-10 h-100 d-flex flex-column justify-content-center">
-                <h2 class="project-title text-2xl md:text-3xl lg:text-4xl font-extrabold m-0 transition-all duration-500 group-hover:scale-110"
-                    style="text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
-                    {{ $profile?->project_title ?? 'PROYEK SISWA' }}
-                </h2>
-
-                @if($profile && $profile->project_subtitle)
-                    <p class="project-subtitle mt-2 mt-md-3 text-xs md:text-sm lg:text-base text-gray-100 m-0 transition-all duration-500 group-hover:translate-y-1">
-                        {{ $profile->project_subtitle }}
-                    </p>
-                @else
-                    <p class="project-subtitle mt-2 mt-md-3 text-xs md:text-sm lg:text-base text-gray-100 m-0 transition-all duration-500 group-hover:translate-y-1">
-                        Jelajahi berbagai karya inovatif yang dikembangkan oleh peserta didik PPLG.
-                    </p>
-                @endif
-            </div>
-
-            <div class="transition-all duration-700 group-hover:opacity-25"
-                 style="
-                    position:absolute;
-                    inset:0;
-                    background:url('{{ $bgProject }}') center/cover;
-                    opacity:0.25;
-                 "></div>
-
-            <div style="position:absolute; inset:0; background: rgba(0,0,0,0.45);"></div>
-        </div>
-    </a>
-</section>
-
-{{-- Prospek --}}
-<section class="mb-16 scroll-animate">
-    <div class="text-center mb-5 mb-md-6">
-        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2 mb-md-3 text-gray-800">
-            {{ $profile?->prospects_title ?? 'Prospek Lulusan' }}
-        </h2>
-        <p class="text-gray-600 m-0 text-sm md:text-base px-3">
-            {{ $profile?->prospects_subtitle ?? 'Lulusan PPLG memiliki prospek karir beragam di berbagai bidang industri teknologi terdepan.' }}
-        </p>
-    </div>
-
-    <div class="row g-3 g-md-4 justify-content-center">
-        @foreach(($prospects ?? []) as $index => $item)
-            @php
-                $label = strtolower(trim($item));
-                $icon = 'default';
-
-                if (str_contains($label, 'software')) $icon = 'code';
-                elseif (str_contains($label, 'game')) $icon = 'game';
-                elseif (str_contains($label, 'ui') || str_contains($label, 'ux') || str_contains($label, 'designer')) $icon = 'design';
-                elseif (str_contains($label, 'data')) $icon = 'chart';
-                elseif (str_contains($label, 'cyber') || str_contains($label, 'security')) $icon = 'shield';
-                elseif (str_contains($label, 'consultant')) $icon = 'consultant';
-            @endphp
-
-            <div class="col-lg-4 col-md-6 scroll-animate" style="animation-delay: {{ $index * 0.1 }}s;">
-                <div class="d-flex align-items-stretch rounded-4 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl group"
-                     style="overflow: hidden; height: 70px;">
-                    <div class="d-flex align-items-center justify-content-center transition-all duration-500 group-hover:scale-110"
-                         style="background: linear-gradient(135deg, #FB923C 0%, #F97316 100%); width: 70px; flex-shrink: 0;">
-                        @if($icon === 'code')
-                            <svg class="text-white transition-transform duration-500 group-hover:rotate-12" width="28" height="28"
-                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M14 7l-4 10"/>
-                            </svg>
-                        @elseif($icon === 'game')
-                            <svg class="text-white transition-transform duration-500 group-hover:rotate-12" width="28" height="28"
-                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M7 9h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-2 2h-2l-2-2H10l-2 2H6a2 2 0 0 1-2-2l1-4a4 4 0 0 1 4-4z"/>
-                                <path d="M8 13h3"/><path d="M9.5 11.5v3"/><path d="M16.5 12h0"/><path d="M18 13.5h0"/>
-                            </svg>
-                        @elseif($icon === 'design')
-                            <svg class="text-white transition-transform duration-500 group-hover:rotate-12" width="28" height="28"
-                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 0-4.6H12a2 2 0 0 1 0-4h2.2A4.8 4.8 0 0 0 12 3z"/>
-                                <path d="M7.5 10.5h0"/><path d="M10 8.5h0"/><path d="M14 8.5h0"/><path d="M16.5 10.5h0"/>
-                            </svg>
-                        @elseif($icon === 'chart')
-                            <svg class="text-white transition-transform duration-500 group-hover:rotate-12" width="28" height="28"
-                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 17V11"/><path d="M12 17V7"/><path d="M16 17v-4"/>
-                            </svg>
-                        @elseif($icon === 'shield')
-                            <svg class="text-white transition-transform duration-500 group-hover:rotate-12" width="28" height="28"
-                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 3l7 4v6c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-5"/>
-                            </svg>
-                        @elseif($icon === 'consultant')
-                            <svg class="text-white transition-transform duration-500 group-hover:rotate-12" width="28" height="28"
-                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4z"/><path d="M5 21a7 7 0 0 1 14 0"/>
-                            </svg>
-                        @else
-                            <svg class="text-white transition-transform duration-500 group-hover:rotate-12" width="28" height="28" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                            </svg>
-                        @endif
-                    </div>
-
-                    <div class="d-flex align-items-center px-4 text-white fw-semibold flex-grow-1 transition-all duration-500 group-hover:px-5"
-                         style="background: linear-gradient(135deg, #295A60 0%, #0F766E 100%);">
-                        {{ $item }}
-                    </div>
-                </div>
-            </div>
-        @endforeach
-    </div>
-</section>
-
-{{-- Staf --}}
-<section class="mb-16 scroll-animate">
-    <div class="text-center mb-6 mb-md-8">
-        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2 text-gray-800">
-            {{ $profile?->staff_title ?? 'Staf Pengajar & Tenaga Kependidikan' }}
-        </h2>
-        <p class="text-gray-600 m-0 text-sm md:text-base px-3">
-            {{ $profile?->staff_subtitle ?? 'Kenali tim yang berdedikasi di Jurusan PPLG.' }}
-        </p>
-    </div>
-
-    <div class="row g-3 g-md-4">
-        @forelse($staffs ?? [] as $index => $staff)
-            <div class="col-lg-4 col-md-6 scroll-animate" style="animation-delay: {{ $index * 0.1 }}s;">
-                <article class="transition-all duration-500 hover:-translate-y-3 group">
-                    @if($staff->photo)
-                        <div class="rounded-2xl overflow-hidden shadow-sm transition-all duration-500 group-hover:shadow-2xl">
-                            <img src="{{ Storage::url($staff->photo) }}" alt="{{ $staff->name }}"
-                                 class="staff-img transition-transform duration-700 group-hover:scale-110">
-                        </div>
-                    @else
-                        <div class="rounded-2xl overflow-hidden shadow-sm transition-all duration-500 group-hover:shadow-2xl d-flex align-items-center justify-content-center"
-                             style="height:300px; background: linear-gradient(135deg, #34d399 0%, #0f766e 100%);">
-                            <span class="text-white font-bold transition-transform duration-500 group-hover:scale-125 group-hover:rotate-12"
-                                  style="font-size: 3rem;">
-                                {{ substr($staff->name, 0, 1) }}
-                            </span>
-                        </div>
-                    @endif
-
-                    <div class="pt-3 px-1">
-                        <h3 class="text-sm md:text-base font-bold text-gray-800 m-0 mb-1 transition-colors duration-300 group-hover:text-teal-600">
-                            {{ $staff->name }}
-                        </h3>
-                        <p class="text-xs md:text-sm text-gray-600 m-0">{{ $staff->position ?? 'Guru' }}</p>
-                    </div>
-                </article>
-            </div>
-        @empty
-            <div class="col-12 text-center text-gray-500 text-sm">
-                Belum ada data staf. Silakan tambahkan dari halaman admin.
-            </div>
-        @endforelse
-    </div>
-</section>
-
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const animateElements = document.querySelectorAll('.scroll-animate');
-
-        function checkVisibility() {
-            animateElements.forEach(element => {
-                const rect = element.getBoundingClientRect();
-                const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-                if (rect.top <= windowHeight * 0.85 && rect.bottom >= 0) {
-                    element.classList.add('visible');
+    document.addEventListener('DOMContentLoaded', () => {
+        const els = document.querySelectorAll('.scroll-animate');
+        const onScroll = () => {
+            els.forEach(el => {
+                if (el.getBoundingClientRect().top <= window.innerHeight * 0.85) {
+                    el.classList.add('visible');
                 }
             });
-        }
+        };
 
-        window.addEventListener('scroll', checkVisibility);
-        checkVisibility();
+        window.addEventListener('scroll', onScroll);
+        onScroll();
     });
 </script>
 

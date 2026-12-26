@@ -6,7 +6,7 @@
 <div class="login-container">
     <div class="login-card">
         <div class="text-center mb-4">
-            <img src="https://cdn-icons-png.flaticon.com/512/6295/6295417.png" 
+            <img src="{{ asset('images/logo-pplg.png') }}" 
                  alt="Logo PPLG" 
                  style="height: 80px; margin-bottom: 16px;">
             <h3 class="fw-bold mb-2" style="color: #295A60; font-size: 28px;">Login Admin PPLG</h3>

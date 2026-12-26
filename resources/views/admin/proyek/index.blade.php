@@ -10,7 +10,7 @@
         <div>
             <h1 class="text-xl sm:text-2xl font-bold text-gray-800">Data Proyek</h1>
             <p class="text-xs sm:text-sm text-gray-500 mt-1">
-                Kelola data proyek aplikasi dan website siswa PPLG.
+                Kelola data proyek website dan game siswa PPLG.
             </p>
         </div>
 
@@ -51,6 +51,9 @@
                 @if(request()->filled('status'))
                     <input type="hidden" name="status" value="{{ request('status') }}">
                 @endif
+                @if(request()->filled('kategori'))
+                    <input type="hidden" name="kategori" value="{{ request('kategori') }}">
+                @endif
 
                 <input type="text"
                        id="proyekSearchInput"
@@ -74,6 +77,7 @@
                         <th class="px-3 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold text-gray-600 whitespace-nowrap">Kelas</th>
                         <th class="px-3 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold text-gray-600 whitespace-nowrap">NIS</th>
                         <th class="px-3 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold text-gray-600 whitespace-nowrap">Judul</th>
+                        <th class="px-3 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold text-gray-600 whitespace-nowrap">Kategori</th>
                         <th class="px-3 sm:px-6 py-3 text-center text-xs sm:text-sm font-semibold text-gray-600 whitespace-nowrap">Status</th>
                         <th class="px-3 sm:px-6 py-3 text-center text-xs sm:text-sm font-semibold text-gray-600 whitespace-nowrap">Aksi</th>
                     </tr>
@@ -97,6 +101,19 @@
                                 <div class="max-w-[150px] sm:max-w-xs truncate" title="{{ $proyek->judul }}">
                                     {{ $proyek->judul }}
                                 </div>
+                            </td>
+                            <td class="px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm text-gray-700 whitespace-nowrap">
+                                @if($proyek->kategori === 'game')
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700">
+                                        Game
+                                    </span>
+                                @elseif($proyek->kategori === 'website')
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">
+                                        Website
+                                    </span>
+                                @else
+                                    <span class="text-gray-400">-</span>
+                                @endif
                             </td>
                             <td class="px-3 sm:px-6 py-3 sm:py-4 text-center">
                                 @if($proyek->is_published)
@@ -150,7 +167,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-4 sm:px-6 py-8 sm:py-10 text-center text-gray-500 text-sm">
+                            <td colspan="8" class="px-4 sm:px-6 py-8 sm:py-10 text-center text-gray-500 text-sm">
                                 Belum ada data proyek. Klik <strong>"Tambah Proyek"</strong> untuk menambahkan proyek baru.
                             </td>
                         </tr>
@@ -222,10 +239,8 @@
 {{-- Modal Delete Proyek --}}
 <div id="deleteProyekModal"
      class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
-    {{-- backdrop --}}
     <div class="absolute inset-0 bg-black/50" data-close-delete-proyek-modal></div>
 
-    {{-- modal box --}}
     <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
         <div class="px-4 sm:px-6 py-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-semibold text-gray-900">Konfirmasi Hapus</h3>
@@ -280,7 +295,6 @@
     </div>
 </div>
 
-{{-- Scripts --}}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const input = document.getElementById('proyekSearchInput');
@@ -302,9 +316,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-/**
- * Modal Delete Proyek
- */
 (() => {
   const modal = document.getElementById('deleteProyekModal');
   const form = document.getElementById('deleteProyekForm');

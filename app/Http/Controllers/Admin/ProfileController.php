@@ -15,7 +15,6 @@ class ProfileController extends Controller
         $profile = Profile::first();
         $staffs  = Staff::orderBy('name')->get();
 
-        // dummy staf cuma untuk tampilan front, di index admin kita pakai data asli saja
         return view('admin.profile.index', compact('profile', 'staffs'));
     }
 
@@ -24,7 +23,6 @@ class ProfileController extends Controller
         $profile = Profile::first();
         $staffs  = Staff::orderBy('name')->get();
 
-        // dummy untuk preview jika belum ada data staf sama sekali (opsional)
         $defaultStaff = [
             ['name' => 'Yanto Supriyanto S.Kom', 'position' => 'Kepala Jurusan'],
             ['name' => 'Yanto Supriyanto S.Kom', 'position' => 'Kepala Jurusan'],
@@ -34,46 +32,119 @@ class ProfileController extends Controller
         return view('admin.profile.edit', compact('profile', 'staffs', 'defaultStaff'));
     }
 
-    public function update(Request $request)
+public function update(Request $request)
     {
         $request->validate([
-            'about'              => 'nullable|string',
-            'hero_image'         => 'nullable|image|max:2048',
-            'vision'             => 'nullable|string',
-            'mission'            => 'nullable|string',
-            'goal'               => 'nullable|string',
-            'prospects_title'    => 'nullable|string|max:255',
-            'prospects_subtitle' => 'nullable|string|max:255',
-            'staff_title'        => 'nullable|string|max:255',
-            'staff_subtitle'     => 'nullable|string|max:255',
+            'hero_image'                  => 'nullable|image|max:2048',
+            'vision'                      => 'nullable|string',
+            'mission'                     => 'nullable|string',
+            'head_name'                   => 'nullable|string|max:255',
+            'head_title'                  => 'nullable|string|max:255',
+            'head_photo'                  => 'nullable|image|max:2048',
+            'head_message'                => 'nullable|string',
+            'staff_title'                 => 'nullable|string|max:255',
+            'staff_subtitle'              => 'nullable|string|max:255',
+            'facility_title'              => 'nullable|string|max:255',
+            'facility_subtitle'           => 'nullable|string|max:255',
+            'histories'                   => 'nullable|array',
+            'histories.*.year'            => 'nullable|string|max:20',
+            'histories.*.offset'          => 'nullable|in:top,bottom',
+            'histories.*.points'          => 'nullable|string',
+            'histories.*.image'           => 'nullable|image|max:2048',
+            'histories.*.existing_image'  => 'nullable|string',
+            'facilities'                  => 'nullable|array',
+            'facilities.*.title'          => 'nullable|string|max:255',
+            'facilities.*.description'    => 'nullable|string',
+            'facilities.*.image'          => 'nullable|image|max:2048',
+            'facilities.*.existing_image' => 'nullable|string',
         ]);
 
-        $profile = Profile::first();
+        $profile = Profile::first() ?? new Profile();
 
-        if (!$profile) {
-            $profile = new Profile();
-        }
+        $profile->vision            = $request->input('vision');
+        $profile->mission           = $request->input('mission');
+        $profile->head_name         = $request->input('head_name');
+        $profile->head_title        = $request->input('head_title');
+        $profile->head_message      = $request->input('head_message');
+        $profile->staff_title       = $request->input('staff_title');
+        $profile->staff_subtitle    = $request->input('staff_subtitle');
+        $profile->facility_title    = $request->input('facility_title');
+        $profile->facility_subtitle = $request->input('facility_subtitle');
 
-        $profile->about              = $request->input('about');
-        $profile->vision             = $request->input('vision');
-        $profile->mission            = $request->input('mission');
-        $profile->goal               = $request->input('goal');
-        $profile->prospects_title    = $request->input('prospects_title');
-        $profile->prospects_subtitle = $request->input('prospects_subtitle');
-        $profile->staff_title        = $request->input('staff_title');
-        $profile->staff_subtitle     = $request->input('staff_subtitle');
-
-        // Hero image upload
+        // Upload Hero Image
         if ($request->hasFile('hero_image')) {
-            // hapus lama
             if ($profile->hero_image && Storage::disk('public')->exists($profile->hero_image)) {
                 Storage::disk('public')->delete($profile->hero_image);
             }
-
-            $path = $request->file('hero_image')->store('profile', 'public');
-            $profile->hero_image = $path;
+            $profile->hero_image = $request->file('hero_image')->store('profile', 'public');
         }
 
+        // Upload Foto Kepala Program Keahlian
+        if ($request->hasFile('head_photo')) {
+            if ($profile->head_photo && Storage::disk('public')->exists($profile->head_photo)) {
+                Storage::disk('public')->delete($profile->head_photo);
+            }
+            $profile->head_photo = $request->file('head_photo')->store('profile', 'public');
+        }
+
+        // Proses Kelola Sejarah (JSON)
+        $historiesData = [];
+        $rawHistories = $request->input('histories', []);
+
+        foreach ($rawHistories as $idx => $item) {
+            $year = trim($item['year'] ?? '');
+            if ($year === '') {
+                continue;
+            }
+
+            $imagePath = $item['existing_image'] ?? null;
+
+            if ($request->hasFile("histories.{$idx}.image")) {
+                if ($imagePath && !str_starts_with($imagePath, 'http') && Storage::disk('public')->exists($imagePath)) {
+                    Storage::disk('public')->delete($imagePath);
+                }
+                $imagePath = $request->file("histories.{$idx}.image")->store('profile/histories', 'public');
+            }
+
+            $pointsRaw = $item['points'] ?? '';
+            $points = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $pointsRaw))));
+
+            $historiesData[] = [
+                'year'   => $year,
+                'image'  => $imagePath,
+                'offset' => ($item['offset'] ?? 'top') === 'bottom' ? 'bottom' : 'top',
+                'points' => $points,
+            ];
+        }
+
+        // Proses Kelola Fasilitas (JSON)
+        $facilitiesData = [];
+        $rawFacilities = $request->input('facilities', []);
+
+        foreach ($rawFacilities as $idx => $item) {
+            $title = trim($item['title'] ?? '');
+            if ($title === '') {
+                continue; // lewati baris kosong
+            }
+
+            $imagePath = $item['existing_image'] ?? null;
+
+            if ($request->hasFile("facilities.{$idx}.image")) {
+                if ($imagePath && !str_starts_with($imagePath, 'http') && Storage::disk('public')->exists($imagePath)) {
+                    Storage::disk('public')->delete($imagePath);
+                }
+                $imagePath = $request->file("facilities.{$idx}.image")->store('profile/facilities', 'public');
+            }
+
+            $facilitiesData[] = [
+                'title'       => $title,
+                'description' => trim($item['description'] ?? ''),
+                'image'       => $imagePath,
+            ];
+        }
+
+        $profile->histories  = $historiesData;
+        $profile->facilities = $facilitiesData;
         $profile->save();
 
         return redirect()

@@ -18,11 +18,27 @@ return new class extends Migration
             $table->longText('mission')->nullable();
             $table->longText('goal')->nullable();
 
+            // Sambutan Kepala Program Keahlian
+            $table->string('head_name')->nullable();
+            $table->string('head_title')->nullable();
+            $table->string('head_photo')->nullable();
+            $table->longText('head_message')->nullable();
+
+            // Prospek (opsional, tetap dipertahankan)
             $table->string('prospects_title')->nullable();
             $table->text('prospects_subtitle')->nullable();
 
+            // Guru / Staff
             $table->string('staff_title')->nullable();
             $table->text('staff_subtitle')->nullable();
+
+            // Fasilitas
+            $table->string('facility_title')->nullable();
+            $table->text('facility_subtitle')->nullable();
+
+            // JSON data (bisa diisi/diedit dari admin profile jika diperlukan)
+            $table->json('histories')->nullable();
+            $table->json('facilities')->nullable();
 
             $table->timestamps();
         });

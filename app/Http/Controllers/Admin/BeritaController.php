@@ -18,7 +18,7 @@ class BeritaController extends Controller
 
         $beritas = Berita::query()
             ->latest()
-            ->when($search !== '', fn ($q) => $q->where('title', 'like', "{$search}%"))
+            ->when($search !== '', fn($q) => $q->where('title', 'like', "%{$search}%"))
             ->paginate(10)
             ->withQueryString();
 

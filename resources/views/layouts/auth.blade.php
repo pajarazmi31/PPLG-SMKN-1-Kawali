@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login - PPLG</title>
     <link rel="icon" type="image/png" href="{{ asset('image/logo-smk.png') }}">
-    
+
     <!-- Google Fonts - Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Bootstrap 5.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <style>
         * {
             margin: 0;
@@ -34,61 +35,77 @@
         .login-container {
             display: flex;
             width: 100%;
-            max-width: 900px; /* Diperkecil dari 1200px */
-            min-height: 500px; /* Diperkecil dari 600px */
+            max-width: 900px;
+            /* Diperkecil dari 1200px */
+            min-height: 500px;
+            /* Diperkecil dari 600px */
             background: white;
-            border-radius: 20px; /* Diperkecil dari 24px */
+            border-radius: 20px;
+            /* Diperkecil dari 24px */
             overflow: hidden;
-            box-shadow: 0 8px 40px rgba(0,0,0,.08); /* Shadow lebih subtle */
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .08);
+            /* Shadow lebih subtle */
         }
 
         .login-left {
             flex: 1;
-            padding: 40px; /* Diperkecil dari 60px */
+            padding: 40px;
+            /* Diperkecil dari 60px */
         }
 
         .logo-section {
             display: flex;
             align-items: center;
-            gap: 10px; /* Diperkecil dari 12px */
-            margin-bottom: 30px; /* Diperkecil dari 40px */
+            gap: 10px;
+            /* Diperkecil dari 12px */
+            margin-bottom: 30px;
+            /* Diperkecil dari 40px */
         }
 
         .logo-section img {
-            width: 40px; /* Diperkecil dari 48px */
+            width: 40px;
+            /* Diperkecil dari 48px */
             height: 40px;
         }
 
         .logo-section h1 {
-            font-size: 20px; /* Diperkecil dari 24px */
+            font-size: 20px;
+            /* Diperkecil dari 24px */
             font-weight: 700;
             color: #1a1a1a;
             margin: 0;
         }
 
         .login-header h2 {
-            font-size: 26px; /* Diperkecil dari 32px */
+            font-size: 26px;
+            /* Diperkecil dari 32px */
             font-weight: 700;
             color: #1a1a1a;
-            margin-bottom: 6px; /* Diperkecil dari 8px */
+            margin-bottom: 6px;
+            /* Diperkecil dari 8px */
         }
 
         .login-header p {
-            font-size: 14px; /* Diperkecil dari 15px */
+            font-size: 14px;
+            /* Diperkecil dari 15px */
             color: #6b7280;
-            margin-bottom: 30px; /* Diperkecil dari 40px */
+            margin-bottom: 30px;
+            /* Diperkecil dari 40px */
         }
 
         .form-group {
-            margin-bottom: 20px; /* Diperkecil dari 24px */
+            margin-bottom: 20px;
+            /* Diperkecil dari 24px */
         }
 
         .form-group label {
             display: block;
-            font-size: 13px; /* Diperkecil dari 14px */
+            font-size: 13px;
+            /* Diperkecil dari 14px */
             font-weight: 600;
             color: #374151;
-            margin-bottom: 6px; /* Diperkecil dari 8px */
+            margin-bottom: 6px;
+            /* Diperkecil dari 8px */
         }
 
         .input-wrapper {
@@ -97,7 +114,8 @@
             align-items: center;
             background: #f9fafb;
             border: 2px solid #e5e7eb;
-            border-radius: 10px; /* Diperkecil dari 12px */
+            border-radius: 10px;
+            /* Diperkecil dari 12px */
             overflow: hidden;
             transition: all 0.3s;
         }
@@ -105,11 +123,13 @@
         .input-wrapper:focus-within {
             border-color: #295A60;
             background: white;
-            box-shadow: 0 0 0 3px rgba(41, 90, 96, 0.1); /* Diperkecil dari 4px */
+            box-shadow: 0 0 0 3px rgba(41, 90, 96, 0.1);
+            /* Diperkecil dari 4px */
         }
 
         .input-icon {
-            padding: 12px; /* Diperkecil dari 16px */
+            padding: 12px;
+            /* Diperkecil dari 16px */
             background: transparent;
             border-right: 2px solid #e5e7eb;
             display: flex;
@@ -127,8 +147,10 @@
             flex: 1;
             border: none;
             background: transparent;
-            padding: 12px 16px; /* Diperkecil dari 16px 20px */
-            font-size: 14px; /* Diperkecil dari 15px */
+            padding: 12px 16px;
+            /* Diperkecil dari 16px 20px */
+            font-size: 14px;
+            /* Diperkecil dari 15px */
             color: #1f2937;
             outline: none;
         }
@@ -142,13 +164,17 @@
             background: #295A60;
             color: white;
             border: none;
-            padding: 14px; /* Diperkecil dari 16px */
-            border-radius: 10px; /* Diperkecil dari 12px */
-            font-size: 15px; /* Diperkecil dari 16px */
+            padding: 14px;
+            /* Diperkecil dari 16px */
+            border-radius: 10px;
+            /* Diperkecil dari 12px */
+            font-size: 15px;
+            /* Diperkecil dari 16px */
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
-            margin-top: 6px; /* Diperkecil dari 8px */
+            margin-top: 6px;
+            /* Diperkecil dari 8px */
         }
 
         .btn-login:hover {
@@ -161,12 +187,13 @@
             transform: translateY(0);
         }
 
-        
+
         .login-right {
             flex: 1;
             position: relative;
-            min-height: 500px; /* Diperkecil dari 100vh */
-            background: linear-gradient(135deg, #0a0e27, #1a1f3a);
+            min-height: 500px;
+            /* Diperkecil dari 100vh */
+            background: linear-gradient(135deg, #313232, #1a1f3a);
         }
 
         .illustration-wrapper {
@@ -194,26 +221,33 @@
         }
 
         .cyber-circle:nth-child(1) {
-            width: 250px; /* Diperkecil dari 300px */
+            width: 250px;
+            /* Diperkecil dari 300px */
             height: 250px;
-            top: -80px; /* Disesuaikan dari -100px */
+            top: -80px;
+            /* Disesuaikan dari -100px */
             right: -80px;
             animation-delay: 0s;
         }
 
         .cyber-circle:nth-child(2) {
-            width: 160px; /* Diperkecil dari 200px */
+            width: 160px;
+            /* Diperkecil dari 200px */
             height: 160px;
-            bottom: -40px; /* Disesuaikan dari -50px */
+            bottom: -40px;
+            /* Disesuaikan dari -50px */
             left: -40px;
             animation-delay: 1s;
         }
 
         @keyframes pulse {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: scale(1);
                 opacity: 0.3;
             }
+
             50% {
                 transform: scale(1.1);
                 opacity: 0.6;
@@ -227,16 +261,19 @@
             }
 
             .login-right {
-                min-height: 250px; /* Diperkecil dari 300px */
+                min-height: 250px;
+                /* Diperkecil dari 300px */
                 order: -1;
             }
 
             .login-left {
-                padding: 35px 25px; /* Diperkecil dari 40px 30px */
+                padding: 35px 25px;
+                /* Diperkecil dari 40px 30px */
             }
 
             .login-header h2 {
-                font-size: 24px; /* Diperkecil dari 28px */
+                font-size: 24px;
+                /* Diperkecil dari 28px */
             }
         }
 
@@ -246,47 +283,61 @@
             }
 
             .login-container {
-                border-radius: 14px; /* Diperkecil dari 16px */
+                border-radius: 14px;
+                /* Diperkecil dari 16px */
             }
 
             .login-left {
-                padding: 25px 18px; /* Diperkecil dari 30px 20px */
+                padding: 25px 18px;
+                /* Diperkecil dari 30px 20px */
             }
 
             .logo-section {
-                margin-bottom: 25px; /* Diperkecil dari 30px */
+                margin-bottom: 25px;
+                /* Diperkecil dari 30px */
             }
 
             .logo-section h1 {
-                font-size: 18px; /* Diperkecil dari 20px */
+                font-size: 18px;
+                /* Diperkecil dari 20px */
             }
 
             .login-header h2 {
-                font-size: 22px; /* Diperkecil dari 24px */
+                font-size: 22px;
+                /* Diperkecil dari 24px */
             }
 
             .login-header p {
-                font-size: 13px; /* Diperkecil dari 14px */
-                margin-bottom: 25px; /* Diperkecil dari 30px */
+                font-size: 13px;
+                /* Diperkecil dari 14px */
+                margin-bottom: 25px;
+                /* Diperkecil dari 30px */
             }
 
             .form-control,
             .btn-login {
-                font-size: 13px; /* Diperkecil dari 14px */
-                padding: 12px 14px; /* Diperkecil dari 14px 16px */
+                font-size: 13px;
+                /* Diperkecil dari 14px */
+                padding: 12px 14px;
+                /* Diperkecil dari 14px 16px */
             }
 
             .input-icon {
-                padding: 12px; /* Diperkecil dari 14px */
+                padding: 12px;
+                /* Diperkecil dari 14px */
             }
         }
 
         /* Error Alert */
         .alert {
-            border-radius: 10px; /* Diperkecil dari 12px */
-            padding: 12px 16px; /* Diperkecil dari 14px 18px */
-            margin-bottom: 20px; /* Diperkecil dari 24px */
-            font-size: 13px; /* Diperkecil dari 14px */
+            border-radius: 10px;
+            /* Diperkecil dari 12px */
+            padding: 12px 16px;
+            /* Diperkecil dari 14px 18px */
+            margin-bottom: 20px;
+            /* Diperkecil dari 24px */
+            font-size: 13px;
+            /* Diperkecil dari 14px */
         }
 
         .alert-danger {
@@ -296,15 +347,18 @@
         }
 
         /* SVG Icons */
-        .icon-user, .icon-lock {
-            width: 18px; /* Diperkecil dari 20px */
+        .icon-user,
+        .icon-lock {
+            width: 18px;
+            /* Diperkecil dari 20px */
             height: 18px;
         }
 
         .toggle-password {
             border: none;
             background: transparent;
-            padding: 0 14px; /* Diperkecil dari 16px */
+            padding: 0 14px;
+            /* Diperkecil dari 16px */
             height: 100%;
             display: inline-flex;
             align-items: center;
@@ -319,7 +373,8 @@
         }
 
         .toggle-password svg {
-            width: 18px; /* Diperkecil dari 20px */
+            width: 18px;
+            /* Diperkecil dari 20px */
             height: 18px;
         }
     </style>
@@ -343,9 +398,9 @@
                 @csrf
 
                 @if($errors->any())
-                    <div class="alert alert-danger">
-                        <strong>Error!</strong> {{ $errors->first() }}
-                    </div>
+                <div class="alert alert-danger">
+                    <strong>Error!</strong> {{ $errors->first() }}
+                </div>
                 @endif
 
                 <div class="form-group">
@@ -353,16 +408,16 @@
                     <div class="input-wrapper">
                         <div class="input-icon">
                             <svg class="icon-user" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                         </div>
-                        <input 
-                            type="text" 
-                            class="form-control" 
+                        <input
+                            type="text"
+                            class="form-control"
                             id="username"
-                            name="username" 
+                            name="username"
                             value="{{ old('username') }}"
-                            required 
+                            required
                             autofocus
                             placeholder="Masukkan NIS / Username Anda">
                     </div>
@@ -373,34 +428,34 @@
                     <div class="input-wrapper">
                         <div class="input-icon">
                             <svg class="icon-lock" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                         </div>
-                        <input 
-                            type="password" 
-                            class="form-control" 
+                        <input
+                            type="password"
+                            class="form-control"
                             id="password"
-                            name="password" 
+                            name="password"
                             required
                             placeholder="Masukkan password Anda">
 
                         <button type="button" class="toggle-password" id="togglePassword" aria-label="Tampilkan password">
                             <svg id="iconEye" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
 
                             <svg id="iconEyeOff" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M3 3l18 18"/>
+                                    d="M3 3l18 18" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M10.58 10.58A3 3 0 0012 15a3 3 0 002.42-4.42"/>
+                                    d="M10.58 10.58A3 3 0 0012 15a3 3 0 002.42-4.42" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M9.88 5.09A9.953 9.953 0 0112 5c4.48 0 8.27 2.94 9.54 7a9.99 9.99 0 01-4.12 5.36"/>
+                                    d="M9.88 5.09A9.953 9.953 0 0112 5c4.48 0 8.27 2.94 9.54 7a9.99 9.99 0 01-4.12 5.36" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M6.61 6.61A9.99 9.99 0 002.46 12c1.27 4.06 5.06 7 9.54 7 1.05 0 2.06-.16 3-.46"/>
+                                    d="M6.61 6.61A9.99 9.99 0 002.46 12c1.27 4.06 5.06 7 9.54 7 1.05 0 2.06-.16 3-.46" />
                             </svg>
                         </button>
                     </div>
@@ -419,16 +474,15 @@
         </div>
 
         <!-- Right Side - Illustration -->
-        <div class="login-right">
-            <div class="cyber-circle"></div>
-            <div class="cyber-circle"></div>
-            <div class="illustration-wrapper">
-            </div>
+        <div class="login-right" style="display: flex; justify-content: center; align-items: center;">
+            <img src="{{ asset('image/logo.png') }}"
+                alt="Logo PPLG"
+                style="width: 80%; height: 80%; object-fit: contain;">
         </div>
     </div>
 
     <script>
-        (function () {
+        (function() {
             const input = document.getElementById('password');
             const btn = document.getElementById('togglePassword');
             const eye = document.getElementById('iconEye');
@@ -436,7 +490,7 @@
 
             if (!input || !btn) return;
 
-            btn.addEventListener('click', function () {
+            btn.addEventListener('click', function() {
                 const isHidden = input.type === 'password';
                 input.type = isHidden ? 'text' : 'password';
 
@@ -452,4 +506,5 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>-

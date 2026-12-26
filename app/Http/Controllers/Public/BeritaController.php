@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Berita;
+use App\Models\HeroSetting;
 use Illuminate\Http\Request;
 
 class BeritaController extends Controller
@@ -13,6 +14,8 @@ class BeritaController extends Controller
         // Ambil keyword & rapikan spasi
         $search = trim($request->get('q', ''));
 
+        $heroSetting = HeroSetting::where('page', 'berita')->first();
+
         $posts = Berita::query()
             ->latest()
             ->when($search !== '', function ($query) use ($search) {
@@ -21,7 +24,7 @@ class BeritaController extends Controller
             ->paginate(6)
             ->withQueryString(); // biar ?q= ikut di pagination
 
-        return view('berita.index', compact('posts'));
+        return view('berita.index', compact('posts', 'heroSetting'));
     }
 
     public function show($slug)

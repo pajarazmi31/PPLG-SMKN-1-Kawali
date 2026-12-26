@@ -38,7 +38,7 @@
     <div class="flex items-center justify-between mb-6">
         <div>
             <h1 class="text-2xl font-bold text-gray-800">Tambah Proyek</h1>
-            <p class="text-sm text-gray-500 mt-1">Tambahkan data proyek aplikasi / website siswa PPLG.</p>
+            <p class="text-sm text-gray-500 mt-1">Tambahkan data proyek website / game siswa PPLG.</p>
         </div>
 
         <a href="{{ route('admin.proyek.index') }}"
@@ -81,18 +81,18 @@
                 </div>
 
                 <div>
-                    <label for="siswa_id" class="block text-sm font-semibold text-gray-700 mb-1">
+                    <label for="user_id" class="block text-sm font-semibold text-gray-700 mb-1">
                         Siswa <span class="text-red-500">*</span>
                     </label>
 
-                    <select id="siswa_id" name="siswa_id" class="w-full" required>
+                    <select id="user_id" name="user_id" class="w-full" required>
                         <option value="">Cari siswa (nama / kelas / NIS)...</option>
                         @foreach($siswa as $s)
                             <option value="{{ $s->id }}"
                                     data-nama="{{ $s->nama }}"
                                     data-kelas="{{ $s->kelas }}"
                                     data-nis="{{ $s->username }}"
-                                    {{ old('siswa_id') == $s->id ? 'selected' : '' }}>
+                                    {{ old('user_id') == $s->id ? 'selected' : '' }}>
                                 {{ $s->nama }} — {{ $s->kelas }} — {{ $s->username }}
                             </option>
                         @endforeach
@@ -143,6 +143,29 @@
                     <input type="text" id="judul" name="judul"
                            class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                            value="{{ old('judul') }}" required>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="kategori" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Kategori <span class="text-red-500">*</span>
+                        </label>
+                        <select id="kategori" name="kategori" required
+                                class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="website" {{ old('kategori') == 'website' ? 'selected' : '' }}>Website</option>
+                            <option value="game" {{ old('kategori') == 'game' ? 'selected' : '' }}>Game</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="tanggal" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Tanggal Proyek
+                        </label>
+                        <input type="date" id="tanggal" name="tanggal"
+                               class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                               value="{{ old('tanggal') }}">
+                    </div>
                 </div>
 
                 <div>
@@ -251,13 +274,12 @@
 
 @push('scripts')
 <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
-
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const $siswa = $('#siswa_id');
+    const $siswa = $('#user_id');
 
     $siswa.select2({
         placeholder: 'Cari siswa berdasarkan -> Nama / Kelas / NIS',
@@ -301,9 +323,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $siswa.on('change', fillSiswaFields);
     fillSiswaFields();
 
-    // =========================
     // QUILL
-    // =========================
     const quill = new Quill('#editorDeskripsi', {
         theme: 'snow',
         modules: {
@@ -326,13 +346,10 @@ document.addEventListener('DOMContentLoaded', function () {
         textarea.value = quill.root.innerHTML;
     });
 
-    // =========================
-    // MODAL (PIN TO BODY, TRUE CENTER)
-    // =========================
+    // MODAL
     const warningModalRoot = document.getElementById('formWarningModal');
-    document.body.appendChild(warningModalRoot); // FIX utama: pindah ke body biar center
+    document.body.appendChild(warningModalRoot);
 
-    const warningMsg  = document.getElementById('formWarningMessage');
     const warningList = document.getElementById('formWarningList');
     const closeBtn    = document.getElementById('closeWarningModalBtn');
 
@@ -362,19 +379,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     closeBtn.addEventListener('click', closeWarning);
 
-    // backdrop close
     warningModalRoot.addEventListener('click', function(e){
         if (e.target.classList.contains('fixed')) closeWarning();
     });
 
-    // esc close
     document.addEventListener('keydown', function(e){
         if (!warningModalRoot.classList.contains('hidden') && e.key === 'Escape') closeWarning();
     });
 
-    // =========================
     // VALIDATION SUBMIT
-    // =========================
     function stripHtml(html) {
         const tmp = document.createElement('div');
         tmp.innerHTML = html;
@@ -386,24 +399,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const missing = [];
 
-        // wajib: siswa
         if (!$siswa.val()) missing.push('Siswa wajib dipilih.');
 
-        // wajib: judul
         const judul = (document.getElementById('judul')?.value || '').trim();
         if (!judul) missing.push('Judul proyek wajib diisi.');
 
-        // wajib: deskripsi
-        const descText = stripHtml(quill.root.innerHTML);
-        if (!descText) missing.push('Deskripsi wajib diisi.');
+        const kategori = (document.getElementById('kategori')?.value || '').trim();
+        if (!kategori) missing.push('Kategori proyek wajib dipilih.');
 
-        // wajib: thumbnail (create)
+        const descText = stripHtml(quill.root.innerHTML);
+        if (!descText) missing.push('Deskripsi lengkap wajib diisi.');
+
         const thumb = document.getElementById('thumbnail');
         if (!thumb || !thumb.files || thumb.files.length === 0) {
             missing.push('Thumbnail proyek wajib diupload.');
         }
 
-        // hidden siswa
         const nis   = ($('#nis').val() || '').trim();
         const kelas = ($('#kelas').val() || '').trim();
         const nama  = ($('#nama_siswa').val() || '').trim();

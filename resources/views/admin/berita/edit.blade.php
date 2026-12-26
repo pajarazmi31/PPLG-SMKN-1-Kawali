@@ -1,5 +1,5 @@
 @php
-    use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Storage;
 @endphp
 
 @extends('admin.layouts.app')
@@ -9,15 +9,38 @@
 @push('styles')
 <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
 <style>
-    .ql-editor { min-height: 180px; max-height: 360px; overflow-y: auto; }
-    .ql-container { font-size: 14px; }
+    .ql-editor {
+        min-height: 180px;
+        max-height: 360px;
+        overflow-y: auto;
+    }
+
+    .ql-container {
+        font-size: 14px;
+    }
 
     /* preview typography (samain show) */
-    .content-prose p { margin: 0 0 18px 0; }
-    .content-prose strong { font-weight: 700; }
-    .content-prose em { font-style: italic; }
-    .content-prose ul, .content-prose ol { padding-left: 1.25rem; margin: 0 0 18px 0; }
-    .content-prose li { margin: 6px 0; }
+    .content-prose p {
+        margin: 0 0 18px 0;
+    }
+
+    .content-prose strong {
+        font-weight: 700;
+    }
+
+    .content-prose em {
+        font-style: italic;
+    }
+
+    .content-prose ul,
+    .content-prose ol {
+        padding-left: 1.25rem;
+        margin: 0 0 18px 0;
+    }
+
+    .content-prose li {
+        margin: 6px 0;
+    }
 </style>
 @endpush
 
@@ -31,26 +54,26 @@
 
     {{-- Alert Error --}}
     @if(session('error'))
-        <div class="mb-6 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
-            {{ session('error') }}
-        </div>
+    <div class="mb-6 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+        {{ session('error') }}
+    </div>
     @endif
 
     {{-- Button Kembali --}}
     <div class="mb-6">
         <a href="{{ route('admin.berita.index') }}"
-           class="inline-flex items-center px-5 py-2.5 bg-teal-700 text-white text-sm font-medium rounded-lg hover:bg-teal-800 transition-colors">
+            class="inline-flex items-center px-5 py-2.5 bg-teal-700 text-white text-sm font-medium rounded-lg hover:bg-teal-800 transition-colors">
             Kembali
         </a>
     </div>
 
     <div class="bg-white rounded-xl border border-gray-200 p-8">
         <form action="{{ route('admin.berita.update', $berita->id) }}"
-              method="POST"
-              enctype="multipart/form-data"
-              class="space-y-6"
-              id="beritaEditForm"
-              novalidate>
+            method="POST"
+            enctype="multipart/form-data"
+            class="space-y-6"
+            id="beritaEditForm"
+            novalidate>
             @csrf
             @method('PUT')
 
@@ -58,13 +81,13 @@
             <div>
                 <label class="block text-sm font-medium text-gray-400 mb-2">Judul</label>
                 <input type="text"
-                       name="title"
-                       id="titleInput"
-                       value="{{ old('title', $berita->title) }}"
-                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition-colors"
-                       required>
+                    name="title"
+                    id="titleInput"
+                    value="{{ old('title', $berita->title) }}"
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition-colors"
+                    required>
                 @error('title')
-                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                 @enderror
             </div>
 
@@ -78,7 +101,7 @@
                 <textarea name="description" id="description" class="hidden" aria-hidden="true">{{ old('description', $berita->description) }}</textarea>
 
                 @error('description')
-                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                 @enderror
 
                 <p id="descClientError" class="hidden text-xs text-red-500 mt-1">Deskripsi wajib diisi.</p>
@@ -92,27 +115,27 @@
                     <label class="block text-sm font-medium text-gray-400 mb-2">Foto 1 [Landscape]</label>
 
                     @if($berita->photo_landscape)
-                        <div class="mb-3">
-                            <img src="{{ Storage::url($berita->photo_landscape) }}"
-                                 class="w-full h-32 object-cover rounded-lg border border-gray-200"
-                                 alt="Current Landscape">
-                            <p class="text-xs text-gray-500 mt-1">Foto landscape saat ini</p>
-                        </div>
+                    <div class="mb-3">
+                        <img src="{{ Storage::url($berita->photo_landscape) }}"
+                            class="w-full h-32 object-cover rounded-lg border border-gray-200"
+                            alt="Current Landscape">
+                        <p class="text-xs text-gray-500 mt-1">Foto landscape saat ini</p>
+                    </div>
                     @endif
 
                     <div class="relative">
                         <input type="file"
-                               name="photo_landscape"
-                               id="photoLandscape"
-                               accept="image/*"
-                               class="hidden"
-                               onchange="handlePickLandscape(this)">
+                            name="photo_landscape"
+                            id="photoLandscape"
+                            accept="image/*"
+                            class="hidden"
+                            onchange="handlePickLandscape(this)">
                         <label for="photoLandscape"
-                               class="flex flex-col items-center justify-center w-full h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                            class="flex flex-col items-center justify-center w-full h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
                             <div id="previewLandscape" class="flex flex-col items-center justify-center w-full h-full">
                                 <svg class="w-12 h-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                                 </svg>
                                 <p class="text-sm text-gray-500">Klik untuk upload</p>
                                 <p class="text-xs text-gray-400 mt-1">Format: Landscape</p>
@@ -121,7 +144,7 @@
                     </div>
 
                     @error('photo_landscape')
-                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -130,27 +153,27 @@
                     <label class="block text-sm font-medium text-gray-400 mb-2">Foto 2 [Square]</label>
 
                     @if($berita->photo_square)
-                        <div class="mb-3">
-                            <img src="{{ Storage::url($berita->photo_square) }}"
-                                 class="w-full h-32 object-cover rounded-lg border border-gray-200"
-                                 alt="Current Square">
-                            <p class="text-xs text-gray-500 mt-1">Foto square saat ini</p>
-                        </div>
+                    <div class="mb-3">
+                        <img src="{{ Storage::url($berita->photo_square) }}"
+                            class="w-full h-32 object-cover rounded-lg border border-gray-200"
+                            alt="Current Square">
+                        <p class="text-xs text-gray-500 mt-1">Foto square saat ini</p>
+                    </div>
                     @endif
 
                     <div class="relative">
                         <input type="file"
-                               name="photo_square"
-                               id="photoSquare"
-                               accept="image/*"
-                               class="hidden"
-                               onchange="handlePickSquare(this)">
+                            name="photo_square"
+                            id="photoSquare"
+                            accept="image/*"
+                            class="hidden"
+                            onchange="handlePickSquare(this)">
                         <label for="photoSquare"
-                               class="flex flex-col items-center justify-center w-full h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                            class="flex flex-col items-center justify-center w-full h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
                             <div id="previewSquare" class="flex flex-col items-center justify-center w-full h-full">
                                 <svg class="w-12 h-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                                 </svg>
                                 <p class="text-sm text-gray-500">Klik untuk upload</p>
                                 <p class="text-xs text-gray-400 mt-1">Format: Square</p>
@@ -159,7 +182,7 @@
                     </div>
 
                     @error('photo_square')
-                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -174,15 +197,13 @@
                     {{-- HERO --}}
                     <div class="relative w-full h-[220px] bg-gradient-to-b from-gray-900 via-gray-700 to-gray-500">
                         <img id="previewHero"
-                             class="w-full h-full object-cover opacity-30"
-                             alt="Preview Hero"
-                             @if($berita->photo_landscape)
-                                src="{{ Storage::url($berita->photo_landscape) }}"
-                             @elseif($berita->thumbnail)
-                                src="{{ Storage::url($berita->thumbnail) }}"
-                             @else
-                                class="hidden"
-                             @endif
+                            class="w-full h-full object-cover opacity-30 {{ ($berita->photo_landscape || $berita->thumbnail) ? '' : 'hidden' }}"
+                            alt="Preview Hero"
+                            @if($berita->photo_landscape)
+                        src="{{ Storage::url($berita->photo_landscape) }}"
+                        @elseif($berita->thumbnail)
+                        src="{{ Storage::url($berita->thumbnail) }}"
+                        @endif
                         >
 
                         <div class="absolute inset-0 flex items-end">
@@ -206,16 +227,16 @@
 
                             <div class="rounded-xl overflow-hidden shadow-lg bg-white">
                                 <img id="previewSideImg"
-                                     class="w-full h-[260px] object-cover {{ $berita->photo_square || $berita->thumbnail ? '' : 'hidden' }}"
-                                     alt="Preview Side"
-                                     @if($berita->photo_square)
-                                        src="{{ Storage::url($berita->photo_square) }}"
-                                     @elseif($berita->thumbnail)
-                                        src="{{ Storage::url($berita->thumbnail) }}"
-                                     @endif
+                                    class="w-full h-[260px] object-cover {{ $berita->photo_square || $berita->thumbnail ? '' : 'hidden' }}"
+                                    alt="Preview Side"
+                                    @if($berita->photo_square)
+                                src="{{ Storage::url($berita->photo_square) }}"
+                                @elseif($berita->thumbnail)
+                                src="{{ Storage::url($berita->thumbnail) }}"
+                                @endif
                                 >
                                 <div id="previewSideEmpty"
-                                     class="w-full h-[260px] bg-gray-200 {{ $berita->photo_square || $berita->thumbnail ? 'hidden' : '' }}">
+                                    class="w-full h-[260px] bg-gray-200 {{ $berita->photo_square || $berita->thumbnail ? 'hidden' : '' }}">
                                 </div>
                             </div>
                         </div>
@@ -229,12 +250,12 @@
             <div class="pt-4 border-t border-gray-200">
                 <div class="flex items-start gap-3">
                     <input type="checkbox"
-                           name="featured"
-                           value="1"
-                           id="featured"
-                           {{ old('featured', $berita->featured) ? 'checked' : '' }}
-                           {{ (!$berita->featured && $featuredCount >= 3) ? 'disabled' : '' }}
-                           class="mt-1 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                        name="featured"
+                        value="1"
+                        id="featured"
+                        {{ old('featured', $berita->featured) ? 'checked' : '' }}
+                        {{ (!$berita->featured && $featuredCount >= 3) ? 'disabled' : '' }}
+                        class="mt-1 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
                     <div class="flex-1">
                         <label for="featured" class="text-sm font-medium text-gray-700 cursor-pointer">
                             Tampilkan di halaman utama
@@ -246,9 +267,9 @@
                             </span>
                         </p>
                         @if(!$berita->featured && $featuredCount >= 3)
-                            <p class="text-xs text-red-600 mt-1">
-                                Maksimal 3 berita sudah tercapai. Nonaktifkan berita lain terlebih dahulu.
-                            </p>
+                        <p class="text-xs text-red-600 mt-1">
+                            Maksimal 3 berita sudah tercapai. Nonaktifkan berita lain terlebih dahulu.
+                        </p>
                         @endif
                     </div>
                 </div>
@@ -257,7 +278,7 @@
             {{-- Submit --}}
             <div class="pt-4">
                 <button type="submit"
-                        class="w-full py-3.5 bg-teal-700 text-white text-sm font-semibold rounded-lg hover:bg-teal-800 transition-colors shadow-sm">
+                    class="w-full py-3.5 bg-teal-700 text-white text-sm font-semibold rounded-lg hover:bg-teal-800 transition-colors shadow-sm">
                     Update Data
                 </button>
             </div>
@@ -270,7 +291,7 @@
      ✅ MODAL VALIDASI FORM EDIT (NO X)
 ========================= --}}
 <div id="beritaEditInvalidModal"
-     class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
+    class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
     {{-- backdrop --}}
     <div class="absolute inset-0 bg-black/50" data-close-berita-edit-modal></div>
 
@@ -285,7 +306,7 @@
                 <div class="w-11 h-11 rounded-xl bg-yellow-100 flex items-center justify-center shrink-0">
                     <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M12 9v2m0 4h.01M5.07 19H18.93c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
+                            d="M12 9v2m0 4h.01M5.07 19H18.93c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
                     </svg>
                 </div>
 
@@ -307,8 +328,8 @@
 
         <div class="px-6 py-4 border-t border-gray-200 bg-white flex justify-end">
             <button type="button"
-                    class="px-5 py-2.5 rounded-lg text-sm font-medium bg-gray-900 hover:bg-gray-800 text-white transition-colors"
-                    data-close-berita-edit-modal>
+                class="px-5 py-2.5 rounded-lg text-sm font-medium bg-gray-900 hover:bg-gray-800 text-white transition-colors"
+                data-close-berita-edit-modal>
                 Oke
             </button>
         </div>
@@ -319,205 +340,221 @@
 <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
 
 <script>
-const toolbarOptions = [
-  [{ header: [1, 2, 3, false] }],
-  ['bold', 'italic', 'underline'],
-  [{ list: 'ordered'}, { list: 'bullet' }],
-  ['link'],
-  ['clean']
-];
+    const toolbarOptions = [
+        [{
+            header: [1, 2, 3, false]
+        }],
+        ['bold', 'italic', 'underline'],
+        [{
+            list: 'ordered'
+        }, {
+            list: 'bullet'
+        }],
+        ['link'],
+        ['clean']
+    ];
 
-const quill = new Quill('#editor', {
-  theme: 'snow',
-  modules: { toolbar: toolbarOptions },
-  placeholder: 'Tulis isi berita...'
-});
+    const quill = new Quill('#editor', {
+        theme: 'snow',
+        modules: {
+            toolbar: toolbarOptions
+        },
+        placeholder: 'Tulis isi berita...'
+    });
 
-// load existing html ke editor
-const initialHtml = document.getElementById('description').value || '';
-if (initialHtml.trim().length) quill.root.innerHTML = initialHtml;
+    // load existing html ke editor
+    const initialHtml = document.getElementById('description').value || '';
+    if (initialHtml.trim().length) quill.root.innerHTML = initialHtml;
 
-// ===== split paragraf untuk preview (samain show) =====
-function splitHtmlIntoParts(html) {
-  const wrap = document.createElement('div');
-  wrap.innerHTML = (html || '').trim();
+    // ===== split paragraf untuk preview (samain show) =====
+    function splitHtmlIntoParts(html) {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = (html || '').trim();
 
-  const ps = Array.from(wrap.querySelectorAll('p'))
-    .filter(p => {
-      const text = (p.textContent || '').replace(/\u00A0/g,' ').trim();
-      const onlyBr = p.innerHTML.replace(/\s/g,'').toLowerCase() === '<br>';
-      return text.length > 0 && !onlyBr;
-    })
-    .map(p => p.outerHTML);
+        const ps = Array.from(wrap.querySelectorAll('p'))
+            .filter(p => {
+                const text = (p.textContent || '').replace(/\u00A0/g, ' ').trim();
+                const onlyBr = p.innerHTML.replace(/\s/g, '').toLowerCase() === '<br>';
+                return text.length > 0 && !onlyBr;
+            })
+            .map(p => p.outerHTML);
 
-  const top  = ps[0] || '';
-  const mid  = (ps[1] || '') + (ps[2] || '');
-  const rest = ps.length > 3 ? ps.slice(3).join('') : '';
+        const top = ps[0] || '';
+        const mid = (ps[1] || '') + (ps[2] || '');
+        const rest = ps.length > 3 ? ps.slice(3).join('') : '';
 
-  return { top, mid, rest };
-}
+        return {
+            top,
+            mid,
+            rest
+        };
+    }
 
-function updatePreviewFromHtml(html) {
-  const { top, mid, rest } = splitHtmlIntoParts(html);
+    function updatePreviewFromHtml(html) {
+        const {
+            top,
+            mid,
+            rest
+        } = splitHtmlIntoParts(html);
 
-  document.getElementById('previewTop').innerHTML =
-    top || '<p class="text-gray-400 text-sm">Isi berita akan muncul di sini...</p>';
+        document.getElementById('previewTop').innerHTML =
+            top || '<p class="text-gray-400 text-sm">Isi berita akan muncul di sini...</p>';
 
-  document.getElementById('previewMid').innerHTML = mid || '';
-  document.getElementById('previewRest').innerHTML = rest || '';
-}
+        document.getElementById('previewMid').innerHTML = mid || '';
+        document.getElementById('previewRest').innerHTML = rest || '';
+    }
 
-function updatePreviewText() {
-  const title = document.getElementById('titleInput').value || 'Judul berita...';
-  document.getElementById('previewTitle').textContent = title;
+    function updatePreviewText() {
+        const title = document.getElementById('titleInput').value || 'Judul berita...';
+        document.getElementById('previewTitle').textContent = title;
 
-  const html = quill.root.innerHTML.trim();
-  const hasText = quill.getText().trim().length > 0;
+        const html = quill.root.innerHTML.trim();
+        const hasText = quill.getText().trim().length > 0;
 
-  updatePreviewFromHtml(hasText ? html : '');
-}
+        updatePreviewFromHtml(hasText ? html : '');
+    }
 
-document.getElementById('titleInput').addEventListener('input', updatePreviewText);
-quill.on('text-change', updatePreviewText);
+    document.getElementById('titleInput').addEventListener('input', updatePreviewText);
+    quill.on('text-change', updatePreviewText);
 
-// ===== preview dropzone kecil (UI upload) =====
-function previewImageBox(input, boxId) {
-  const box = document.getElementById(boxId);
-  if (input.files && input.files[0]) {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      box.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover rounded-lg" alt="Preview">`;
-    };
-    reader.readAsDataURL(input.files[0]);
-  }
-}
+    // ===== preview dropzone kecil (UI upload) =====
+    function previewImageBox(input, boxId) {
+        const box = document.getElementById(boxId);
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                box.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover rounded-lg" alt="Preview">`;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
 
-// ===== preview hero/side (SAMAIN show) =====
-function setHeroFromFile(file) {
-  const hero = document.getElementById('previewHero');
-  if (!file) return;
+    // ===== preview hero/side (SAMAIN show) =====
+    function setHeroFromFile(file) {
+        const hero = document.getElementById('previewHero');
+        if (!file) return;
 
-  const r = new FileReader();
-  r.onload = (e) => {
-    hero.src = e.target.result;
-    hero.classList.remove('hidden');
-  };
-  r.readAsDataURL(file);
-}
+        const r = new FileReader();
+        r.onload = (e) => {
+            hero.src = e.target.result;
+            hero.classList.remove('hidden');
+        };
+        r.readAsDataURL(file);
+    }
 
-function setSideFromFile(file) {
-  const img = document.getElementById('previewSideImg');
-  const empty = document.getElementById('previewSideEmpty');
-  if (!file) return;
+    function setSideFromFile(file) {
+        const img = document.getElementById('previewSideImg');
+        const empty = document.getElementById('previewSideEmpty');
+        if (!file) return;
 
-  const r = new FileReader();
-  r.onload = (e) => {
-    img.src = e.target.result;
-    img.classList.remove('hidden');
-    empty.classList.add('hidden');
-  };
-  r.readAsDataURL(file);
-}
+        const r = new FileReader();
+        r.onload = (e) => {
+            img.src = e.target.result;
+            img.classList.remove('hidden');
+            empty.classList.add('hidden');
+        };
+        r.readAsDataURL(file);
+    }
 
-function handlePickLandscape(input) {
-  previewImageBox(input, 'previewLandscape');
-  const file = input.files && input.files[0] ? input.files[0] : null;
-  setHeroFromFile(file);
-}
+    function handlePickLandscape(input) {
+        previewImageBox(input, 'previewLandscape');
+        const file = input.files && input.files[0] ? input.files[0] : null;
+        setHeroFromFile(file);
+    }
 
-function handlePickSquare(input) {
-  previewImageBox(input, 'previewSquare');
-  const file = input.files && input.files[0] ? input.files[0] : null;
-  setSideFromFile(file);
-}
+    function handlePickSquare(input) {
+        previewImageBox(input, 'previewSquare');
+        const file = input.files && input.files[0] ? input.files[0] : null;
+        setSideFromFile(file);
+    }
 
-// expose ke global biar kepanggil onchange
-window.handlePickLandscape = handlePickLandscape;
-window.handlePickSquare = handlePickSquare;
+    // expose ke global biar kepanggil onchange
+    window.handlePickLandscape = handlePickLandscape;
+    window.handlePickSquare = handlePickSquare;
 
-// ============================
-// ✅ MODAL VALIDATION EDIT
-// ============================
-const beritaEditForm = document.getElementById('beritaEditForm');
-const modalEdit = document.getElementById('beritaEditInvalidModal');
-const listEdit = document.getElementById('beritaEditInvalidList');
+    // ============================
+    // ✅ MODAL VALIDATION EDIT
+    // ============================
+    const beritaEditForm = document.getElementById('beritaEditForm');
+    const modalEdit = document.getElementById('beritaEditInvalidModal');
+    const listEdit = document.getElementById('beritaEditInvalidList');
 
-const hasOldLandscape = @json((bool) $berita->photo_landscape);
-const hasOldSquare = @json((bool) $berita->photo_square);
+    const hasOldLandscape = @json((bool) $berita - > photo_landscape);
+    const hasOldSquare = @json((bool) $berita - > photo_square);
 
-function openEditModal(missing) {
-  listEdit.innerHTML = '';
-  missing.forEach(item => {
-    const li = document.createElement('li');
-    li.className = 'flex items-start gap-2';
-    li.innerHTML = `
+    function openEditModal(missing) {
+        listEdit.innerHTML = '';
+        missing.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2';
+            li.innerHTML = `
       <span class="mt-0.5 w-5 h-5 rounded-full bg-yellow-100 text-yellow-700 flex items-center justify-center text-xs font-bold">!</span>
       <span>${item}</span>
     `;
-    listEdit.appendChild(li);
-  });
+            listEdit.appendChild(li);
+        });
 
-  modalEdit.classList.remove('hidden');
-  modalEdit.classList.add('flex');
-  document.body.style.overflow = 'hidden';
-}
+        modalEdit.classList.remove('hidden');
+        modalEdit.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
 
-function closeEditModal() {
-  modalEdit.classList.add('hidden');
-  modalEdit.classList.remove('flex');
-  document.body.style.overflow = '';
-}
+    function closeEditModal() {
+        modalEdit.classList.add('hidden');
+        modalEdit.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
 
-modalEdit.addEventListener('click', (e) => {
-  if (e.target.matches('[data-close-berita-edit-modal]')) closeEditModal();
-});
+    modalEdit.addEventListener('click', (e) => {
+        if (e.target.matches('[data-close-berita-edit-modal]')) closeEditModal();
+    });
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !modalEdit.classList.contains('hidden')) {
-    e.preventDefault();
-    closeEditModal();
-  }
-});
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalEdit.classList.contains('hidden')) {
+            e.preventDefault();
+            closeEditModal();
+        }
+    });
 
-// ===== SUBMIT SYNC + VALIDATION =====
-beritaEditForm.addEventListener('submit', function(e) {
-  document.getElementById('description').value = quill.root.innerHTML;
+    // ===== SUBMIT SYNC + VALIDATION =====
+    beritaEditForm.addEventListener('submit', function(e) {
+        document.getElementById('description').value = quill.root.innerHTML;
 
-  const missing = [];
+        const missing = [];
 
-  const title = (document.getElementById('titleInput')?.value || '').trim();
-  const hasDesc = quill.getText().trim().length > 0;
+        const title = (document.getElementById('titleInput')?.value || '').trim();
+        const hasDesc = quill.getText().trim().length > 0;
 
-  if (!title) missing.push('Judul wajib diisi.');
-  if (!hasDesc) missing.push('Deskripsi wajib diisi.');
+        if (!title) missing.push('Judul wajib diisi.');
+        if (!hasDesc) missing.push('Deskripsi wajib diisi.');
 
-  // foto hanya wajib kalau data lama kosong & user juga gak upload baru
-  const photoLandscape = document.getElementById('photoLandscape');
-  const photoSquare = document.getElementById('photoSquare');
+        // foto hanya wajib kalau data lama kosong & user juga gak upload baru
+        const photoLandscape = document.getElementById('photoLandscape');
+        const photoSquare = document.getElementById('photoSquare');
 
-  const fileLand = photoLandscape?.files?.[0] ?? null;
-  const fileSq = photoSquare?.files?.[0] ?? null;
+        const fileLand = photoLandscape?.files?.[0] ?? null;
+        const fileSq = photoSquare?.files?.[0] ?? null;
 
-  if (!hasOldLandscape && !fileLand) missing.push('Foto 1 [Landscape] wajib diupload.');
-  if (!hasOldSquare && !fileSq) missing.push('Foto 2 [Square] wajib diupload.');
+        if (!hasOldLandscape && !fileLand) missing.push('Foto 1 [Landscape] wajib diupload.');
+        if (!hasOldSquare && !fileSq) missing.push('Foto 2 [Square] wajib diupload.');
 
-  if (missing.length > 0) {
-    e.preventDefault();
-    openEditModal(missing);
+        if (missing.length > 0) {
+            e.preventDefault();
+            openEditModal(missing);
 
-    if (!title) document.getElementById('titleInput')?.focus();
-    else if (!hasDesc) quill.focus();
-    else if (!hasOldLandscape && !fileLand) photoLandscape?.focus();
-    else if (!hasOldSquare && !fileSq) photoSquare?.focus();
+            if (!title) document.getElementById('titleInput')?.focus();
+            else if (!hasDesc) quill.focus();
+            else if (!hasOldLandscape && !fileLand) photoLandscape?.focus();
+            else if (!hasOldSquare && !fileSq) photoSquare?.focus();
 
-    return false;
-  }
+            return false;
+        }
 
-  document.getElementById('descClientError').classList.add('hidden');
-});
+        document.getElementById('descClientError').classList.add('hidden');
+    });
 
-// init
-updatePreviewText();
+    // init
+    updatePreviewText();
 </script>
 @endpush
 @endsection

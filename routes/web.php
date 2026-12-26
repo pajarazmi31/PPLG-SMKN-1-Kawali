@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\BeritaController as AdminBeritaController;
+use App\Http\Controllers\Admin\HeroSettingController;
 use App\Http\Controllers\Admin\ProyekController as AdminProyekController;
 use App\Http\Controllers\Admin\ProyekPengaturanController;
 use App\Http\Controllers\Admin\UserController;
@@ -48,7 +49,6 @@ Route::get('/gallery', [PublicGalleryController::class, 'index'])->name('gallery
 Route::get('/proyek', [PublicProyekController::class, 'index'])->name('proyek.index');
 Route::get('/proyek/{proyek:slug}', [PublicProyekController::class, 'show'])->name('proyek.show');
 
-
 // ======================
 // AUTH ROUTES
 // ======================
@@ -64,7 +64,7 @@ Route::middleware(['auth', 'role:admin'])
     ->group(function () {
 
         // redirect /admin -> /admin/dashboard
-        Route::get('/', fn () => redirect()->route('admin.dashboard'));
+        Route::get('/', fn() => redirect()->route('admin.dashboard'));
 
         // dashboard
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
@@ -94,7 +94,7 @@ Route::middleware(['auth', 'role:admin'])
             ->name('staffs.import');
 
         // legacy (optional)
-        Route::get('staffs-export', fn () => redirect()->route('admin.staffs.export'))
+        Route::get('staffs-export', fn() => redirect()->route('admin.staffs.export'))
             ->name('staffs.export.legacy');
 
 
@@ -105,7 +105,8 @@ Route::middleware(['auth', 'role:admin'])
             ->except(['show'])
             ->parameters(['berita' => 'berita']);
 
-        Route::post('berita/{berita}/toggle-featured',
+        Route::post(
+            'berita/{berita}/toggle-featured',
             [AdminBeritaController::class, 'toggleFeatured']
         )->name('berita.toggleFeatured');
 
@@ -149,7 +150,7 @@ Route::middleware(['auth', 'role:admin'])
             ->name('users.import');
 
         // legacy
-        Route::get('users-export', fn () => redirect()->route('admin.users.export'))
+        Route::get('users-export', fn() => redirect()->route('admin.users.export'))
             ->name('users.export.legacy');
 
         Route::post('users-import', [UserController::class, 'import'])
@@ -160,6 +161,18 @@ Route::middleware(['auth', 'role:admin'])
         // KELAS
         // ======================
         Route::resource('kelas', KelasController::class)->except(['show']);
+
+        
+        // ======================
+        // PENGATURAN HERO (DINAMIS: proyek, gallery, berita)
+        // ======================
+        Route::get('/pengaturan-hero/{page}', [HeroSettingController::class, 'edit'])
+            ->whereIn('page', ['proyek', 'gallery', 'berita'])
+            ->name('hero.edit');
+
+        Route::put('/pengaturan-hero/{page}', [HeroSettingController::class, 'update'])
+            ->whereIn('page', ['proyek', 'gallery', 'berita'])
+            ->name('hero.update');
     });
 
 
@@ -172,7 +185,7 @@ Route::middleware(['auth', 'role:siswa'])
     ->group(function () {
 
         // redirect /siswa -> /siswa/dashboard
-        Route::get('/', fn () => redirect()->route('siswa.dashboard'));
+        Route::get('/', fn() => redirect()->route('siswa.dashboard'));
 
         Route::get('/dashboard', [SiswaDashboardController::class, 'index'])
             ->name('dashboard');
