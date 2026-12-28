@@ -4,14 +4,9 @@
 
 @section('content')
 @php
-    $isEdit = false;
     $pageTitle = 'Tambah Data Galeri';
     $submitText = 'Tambah Data';
     $formAction = route('admin.gallery.store');
-    $methodSpoof = null; // no PUT
-    $oldImageUrl = null;
-
-    // default category jika kamu mau: kegiatan
     $defaultCategory = old('category', 'kegiatan');
 
     $inputId = 'galleryImageInputCreate';
@@ -19,137 +14,130 @@
     $placeholderId = 'galleryUploadPlaceholderCreate';
 @endphp
 
-<div class="p-6 flex justify-center">
-    <div class="w-full max-w-4xl">
+<div class="max-w-4xl mx-auto px-2 sm:px-0 py-2">
 
-        <div class="mb-6">
-            <h1 class="text-2xl font-bold text-gray-900">{{ $pageTitle }}</h1>
+    {{-- Header + Kembali --}}
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-[#D9A000] mb-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
+                Manajemen Konten
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#141414] tracking-tight">{{ $pageTitle }}</h1>
         </div>
 
-        <div class="mb-6">
-            <a href="{{ route('admin.gallery.index', ['category' => $defaultCategory]) }}"
-               class="inline-flex items-center px-4 py-2 text-sm text-white bg-teal-600 rounded-lg hover:bg-teal-700">
-                Kembali
-            </a>
-        </div>
+        <a href="{{ route('admin.gallery.index', ['category' => $defaultCategory]) }}"
+           class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-[#ECEAE4] text-[#141414] text-sm font-semibold rounded-xl hover:bg-[#F7F6F2] transition-colors">
+            <i class="bi bi-arrow-left"></i>
+            <span>Kembali</span>
+        </a>
+    </div>
 
-        {{-- Error --}}
-        @if ($errors->any())
-            <div class="mb-4 bg-red-50 border border-red-200 text-red-800 text-sm px-4 py-3 rounded-lg">
-                <ul class="list-disc list-inside space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+    {{-- Error --}}
+    @if ($errors->any())
+        <div class="mb-6 bg-rose-50 border border-rose-200 text-rose-800 text-sm px-4 py-3 rounded-2xl">
+            <ul class="list-disc list-inside space-y-1">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <div class="bg-white rounded-3xl border border-[#ECEAE4] shadow-sm p-6 sm:p-8">
+        <form action="{{ $formAction }}"
+              method="POST"
+              enctype="multipart/form-data"
+              class="space-y-6"
+              id="galleryFormCreate"
+              novalidate>
+            @csrf
+
+            {{-- Gambar --}}
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Foto 1 [Landscape]</label>
+
+                <div class="border-2 border-dashed border-[#ECEAE4] hover:border-[#F5B800] rounded-2xl bg-[#F7F6F2] hover:bg-[#F5B800]/5 text-center overflow-hidden transition-colors" style="height: 360px;">
+                    <input type="file"
+                           name="image"
+                           accept="image/*"
+                           id="{{ $inputId }}"
+                           class="hidden">
+
+                    <label for="{{ $inputId }}" class="cursor-pointer h-full flex items-center justify-center">
+                        <div id="{{ $placeholderId }}">
+                            <div class="text-gray-400 mb-2">
+                                <i class="bi bi-image text-4xl"></i>
+                            </div>
+                            <p class="text-gray-600 text-sm font-semibold">Klik untuk upload foto</p>
+                            <p class="text-gray-400 text-xs mt-1">Rekomendasi orientasi Landscape</p>
+                        </div>
+
+                        <div id="{{ $previewId }}" class="hidden h-full w-full">
+                            <img src="" alt="Preview" class="h-full w-full object-cover">
+                        </div>
+                    </label>
+                </div>
+
+                <p class="text-xs text-gray-400 mt-2">
+                    Format: JPG, JPEG, PNG, WEBP. Maksimal 2MB.
+                </p>
             </div>
-        @endif
 
-        <div class="bg-white rounded-lg p-8">
-            <form action="{{ $formAction }}"
-                  method="POST"
-                  enctype="multipart/form-data"
-                  class="space-y-6"
-                  id="galleryFormCreate"
-                  novalidate>
-                @csrf
+            {{-- Judul --}}
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Judul</label>
+                <input type="text"
+                       name="title"
+                       id="galleryTitleInput"
+                       value="{{ old('title') }}"
+                       class="w-full border border-[#ECEAE4] bg-[#F7F6F2]/50 rounded-xl px-4 py-3 text-sm text-[#141414] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#F5B800]/30 focus:border-[#F5B800] transition"
+                       placeholder="Masukkan judul foto">
+            </div>
 
-                {{-- Gambar --}}
-                <div>
-                    <label class="block text-sm text-gray-500 mb-2">Foto 1 [Landscape]</label>
+            {{-- Deskripsi --}}
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Deskripsi (opsional)</label>
+                <textarea name="description" rows="3"
+                          class="w-full border border-[#ECEAE4] bg-[#F7F6F2]/50 rounded-xl px-4 py-3 text-sm text-[#141414] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#F5B800]/30 focus:border-[#F5B800] transition"
+                          placeholder="Masukkan deskripsi">{{ old('description') }}</textarea>
+            </div>
 
-                    <div class="border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 text-center overflow-hidden" style="height: 400px;">
-                        <input type="file"
-                               name="image"
-                               accept="image/*"
-                               id="{{ $inputId }}"
-                               class="hidden">
+            {{-- Kategori --}}
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Kategori</label>
+                <select name="category"
+                        id="galleryCategorySelect"
+                        class="w-full border border-[#ECEAE4] bg-[#F7F6F2]/50 rounded-xl px-4 py-3 text-sm text-[#141414] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#F5B800]/30 focus:border-[#F5B800] transition">
+                    <option value="kegiatan" {{ $defaultCategory == 'kegiatan' ? 'selected' : '' }}>Kegiatan</option>
+                    <option value="prestasi" {{ $defaultCategory == 'prestasi' ? 'selected' : '' }}>Prestasi</option>
+                </select>
+            </div>
 
-                        <label for="{{ $inputId }}" class="cursor-pointer h-full flex items-center justify-center">
-                            <div id="{{ $placeholderId }}">
-                                <div class="text-gray-400 mb-2">
-                                    <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                    </svg>
-                                </div>
-                                <p class="text-gray-500 text-sm">Klik untuk upload foto</p>
-                            </div>
-
-                            <div id="{{ $previewId }}" class="hidden h-full w-full">
-                                <img src="" alt="Preview" class="h-full w-full object-cover">
-                            </div>
-                        </label>
-                    </div>
-
-                    <p class="text-xs text-gray-500 mt-2">
-                        Format: JPG, JPEG, PNG, WEBP. Maksimal 2MB.
-                    </p>
-                </div>
-
-                {{-- Judul --}}
-                <div>
-                    <label class="block text-sm text-gray-500 mb-2">Judul</label>
-                    <input type="text"
-                           name="title"
-                           id="galleryTitleInput"
-                           value="{{ old('title') }}"
-                           class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                           placeholder="Masukkan judul foto">
-                </div>
-
-                {{-- Deskripsi --}}
-                <div>
-                    <label class="block text-sm text-gray-500 mb-2">Deskripsi (opsional)</label>
-                    <textarea name="description" rows="3"
-                              class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                              placeholder="Masukkan deskripsi">{{ old('description') }}</textarea>
-                </div>
-
-                {{-- Kategori --}}
-                <div>
-                    <label class="block text-sm text-gray-500 mb-2">Kategori</label>
-                    <select name="category"
-                            id="galleryCategorySelect"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent">
-                        <option value="kegiatan" {{ $defaultCategory == 'kegiatan' ? 'selected' : '' }}>Kegiatan</option>
-                        <option value="prestasi" {{ $defaultCategory == 'prestasi' ? 'selected' : '' }}>Prestasi</option>
-                    </select>
-                </div>
-
-                <div class="pt-4">
-                    <button type="submit"
-                            class="w-full py-3 bg-teal-600 text-white text-sm font-medium rounded-lg hover:bg-teal-700 transition-colors">
-                        {{ $submitText }}
-                    </button>
-                </div>
-            </form>
-        </div>
-
+            <div class="pt-4">
+                <button type="submit"
+                        class="w-full py-3.5 bg-[#F5B800] hover:bg-[#141414] text-[#141414] hover:text-white text-sm font-bold rounded-xl transition-colors shadow-sm">
+                    {{ $submitText }}
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 
-{{-- =========================
-     ✅ MODAL VALIDASI FORM (Tailwind)
-     - TANPA tombol X
-========================= --}}
+{{-- Modal Validasi Form --}}
 <div id="galleryInvalidModal"
      class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
-    {{-- backdrop --}}
-    <div class="absolute inset-0 bg-black/50" data-close-gallery-modal></div>
+    <div class="absolute inset-0 bg-[#141414]/60 backdrop-blur-sm" data-close-gallery-modal></div>
 
-    {{-- modal box --}}
-    <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
-            <h3 class="text-base font-semibold text-gray-900">Form belum lengkap</h3>
+    <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-[#ECEAE4] overflow-hidden">
+        <div class="px-6 py-4 border-b border-[#ECEAE4] bg-[#F7F6F2]">
+            <h3 class="text-base font-bold text-[#141414]">Form belum lengkap</h3>
         </div>
 
         <div class="p-6">
             <div class="flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-yellow-100 flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M12 9v2m0 4h.01M5.07 19H18.93c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
-                    </svg>
+                <div class="w-11 h-11 rounded-xl bg-[#F5B800]/20 flex items-center justify-center shrink-0">
+                    <i class="bi bi-exclamation-triangle-fill text-[#D9A000] text-lg"></i>
                 </div>
 
                 <div class="min-w-0 w-full">
@@ -157,20 +145,18 @@
                         Ada beberapa field yang wajib diisi sebelum submit:
                     </p>
 
-                    <ul id="galleryInvalidList" class="mt-3 space-y-2 text-sm text-gray-700">
-                        {{-- diisi via JS --}}
-                    </ul>
+                    <ul id="galleryInvalidList" class="mt-3 space-y-2 text-sm text-gray-700"></ul>
 
-                    <p class="text-xs text-gray-500 mt-4">
-                        Isi dulu datanya, baru klik tombol <span class="font-semibold">Tambah Data</span>.
+                    <p class="text-xs text-gray-400 mt-4">
+                        Isi dulu datanya, baru klik tombol <span class="font-semibold text-[#141414]">Tambah Data</span>.
                     </p>
                 </div>
             </div>
         </div>
 
-        <div class="px-6 py-4 border-t border-gray-200 bg-white flex justify-end">
+        <div class="px-6 py-4 border-t border-[#ECEAE4] bg-[#F7F6F2] flex justify-end">
             <button type="button"
-                    class="px-5 py-2.5 rounded-lg text-sm font-medium bg-gray-900 hover:bg-gray-800 text-white transition-colors"
+                    class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#141414] hover:bg-[#F5B800] text-white hover:text-[#141414] transition-colors"
                     data-close-gallery-modal>
                 Oke
             </button>
@@ -180,9 +166,6 @@
 
 <script>
 (function () {
-    // =============================
-    // Preview Image (tetap sama)
-    // =============================
     const input = document.getElementById(@json($inputId));
     const preview = document.getElementById(@json($previewId));
     const placeholder = document.getElementById(@json($placeholderId));
@@ -196,7 +179,6 @@
             reader.onload = function (evt) {
                 const img = preview.querySelector('img');
                 img.src = evt.target.result;
-
                 placeholder.classList.add('hidden');
                 preview.classList.remove('hidden');
             };
@@ -204,13 +186,9 @@
         });
     }
 
-    // =============================
-    // Modal Validation
-    // =============================
     const form = document.getElementById('galleryFormCreate');
     const modal = document.getElementById('galleryInvalidModal');
     const list = document.getElementById('galleryInvalidList');
-
     const titleInput = document.getElementById('galleryTitleInput');
     const categorySelect = document.getElementById('galleryCategorySelect');
 
@@ -218,21 +196,14 @@
 
     const openModal = (missing) => {
         list.innerHTML = '';
-
         missing.forEach((item) => {
             const li = document.createElement('li');
             li.className = 'flex items-start gap-2';
-
-            li.innerHTML = `
-                <span class="mt-0.5 w-5 h-5 rounded-full bg-yellow-100 text-yellow-700 flex items-center justify-center text-xs font-bold">!</span>
-                <span>${item}</span>
-            `;
+            li.innerHTML = `<span class="mt-0.5 w-5 h-5 rounded-full bg-[#F5B800]/20 text-[#9A6F00] flex items-center justify-center text-xs font-bold">!</span><span>${item}</span>`;
             list.appendChild(li);
         });
-
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-
         document.body.style.overflow = 'hidden';
     };
 
@@ -255,7 +226,6 @@
 
     form.addEventListener('submit', function (e) {
         const missing = [];
-
         const file = input?.files?.[0] ?? null;
         const title = (titleInput?.value || '').trim();
         const category = (categorySelect?.value || '').trim();
@@ -267,11 +237,9 @@
         if (missing.length > 0) {
             e.preventDefault();
             openModal(missing);
-
             if (!file) input?.focus();
             else if (!title) titleInput?.focus();
             else if (!category) categorySelect?.focus();
-
             return false;
         }
     });

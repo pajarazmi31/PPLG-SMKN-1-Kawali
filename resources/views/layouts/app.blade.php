@@ -14,7 +14,7 @@ $b = $berandaSettings ?? null;
     <title>@yield('title', 'PPLG - Jurusan Pengembangan Perangkat Lunak dan Gim')</title>
     <link rel="icon" type="image/png" href="{{ asset('image/logo-smk.png') }}">
 
-    <!-- Google Fonts - Manrope -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,13 +30,15 @@ $b = $berandaSettings ?? null;
             theme: {
                 extend: {
                     fontFamily: {
-                        'manrope': ['Manrope', 'sans-serif'],
+                        'manrope': ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        'gray-custom': '#F5F5F5',
-                        'orange-accent': '#FF8800',
-                        'teal-custom': '#295A60',
-                        'teal-hover': '#0F766E',
+                        'gray-custom': '#F7F6F2',
+                        'amber-primary': '#F5B800',
+                        'amber-hover': '#E0A800',
+                        'amber-deep': '#D9A000',
+                        'charcoal': '#141414',
+                        'border-soft': '#ECEAE4',
                     }
                 }
             }
@@ -48,16 +50,18 @@ $b = $berandaSettings ?? null;
             font-family: "Plus Jakarta Sans", sans-serif;
             font-weight: 400;
             line-height: 1.6;
+            background-color: #F7F6F2;
+            color: #141414;
         }
 
         .hero-gradient {
-            background: linear-gradient(to right, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+            background: linear-gradient(to right, rgba(20, 20, 20, 0.78) 0%, rgba(20, 20, 20, 0.45) 55%, rgba(245, 184, 0, 0.2) 100%);
         }
 
         .burger-line {
             width: 28px;
             height: 3px;
-            background-color: #1f2937;
+            background-color: #141414;
             transition: all 0.3s;
             border-radius: 2px;
         }
@@ -77,30 +81,30 @@ $b = $berandaSettings ?? null;
 
         /* Navbar default (saat di halaman selain hero atau setelah di-scroll) */
         .glass-nav {
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(229, 231, 235, 0.9);
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(236, 234, 228, 0.95);
             backdrop-filter: blur(18px) saturate(160%);
             -webkit-backdrop-filter: blur(18px) saturate(160%);
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 10px 30px rgba(20, 20, 20, 0.08);
             transition: all 0.35s ease;
         }
 
         .nav-color,
         .nav-link-base {
-            color: #111827;
+            color: #141414;
             transition: color 0.3s ease;
         }
 
         .nav-link-base:hover {
-            color: #FF8800;
+            color: #D9A000;
         }
 
         .nav-link-active {
-            color: #FF8800;
-            font-weight: 600;
+            color: #D9A000;
+            font-weight: 700;
         }
 
-        /* NAV TRANSPARAN (Saat berada di atas Hero - Menyatu seperti di foto!) */
+        /* NAV TRANSPARAN (Saat berada di atas Hero) */
         .nav-dark.glass-nav {
             background: transparent !important;
             border: 1px solid transparent !important;
@@ -115,22 +119,22 @@ $b = $berandaSettings ?? null;
         }
 
         .nav-dark .nav-link-base:hover {
-            color: #E6FF66;
+            color: #F5B800;
         }
 
         .nav-dark .nav-link-active {
-            color: #E6FF66;
-            font-weight: 600;
+            color: #F5B800;
+            font-weight: 700;
         }
 
         .nav-dark .burger-line {
             background-color: #ffffff;
         }
 
-        /* Tombol Pill Neon seperti "BUY TEMPLATE" di foto */
+        /* Tombol Pill Kuning Amber */
         .btn-nav-pill {
-            background-color: #E6FF66;
-            color: #111827 !important;
+            background-color: #F5B800;
+            color: #141414 !important;
             border-radius: 9999px;
             font-weight: 700;
             font-size: 0.78rem;
@@ -138,13 +142,15 @@ $b = $berandaSettings ?? null;
             text-transform: uppercase;
             padding: 0.6rem 1.4rem;
             transition: all 0.25s ease;
-            box-shadow: 0 4px 14px rgba(230, 255, 102, 0.28);
+            box-shadow: 0 4px 14px rgba(245, 184, 0, 0.28);
             text-decoration: none;
         }
 
         .btn-nav-pill:hover {
-            background-color: #d8f542;
+            background-color: #141414;
+            color: #FFFFFF !important;
             transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(20, 20, 20, 0.22);
         }
 
         .mobile-menu {
@@ -156,11 +162,11 @@ $b = $berandaSettings ?? null;
         }
 
         .mobile-menu-panel {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-radius: 1rem;
-            border: 1px solid rgba(229, 231, 235, 0.9);
+            border: 1px solid #ECEAE4;
             margin-top: .5rem;
             padding: 1rem 1.25rem;
         }
@@ -194,21 +200,14 @@ $b = $berandaSettings ?? null;
             height: 300px;
         }
 
-        /* =========================
-           CONTAINER STANDAR (BARU)
-           - agar semua halaman bisa sejajar
-           ========================= */
         :root {
             --container-w: 1280px;
-            /* setara max-w-screen-xl */
             --container-px: 1.5rem;
-            /* px-6 */
         }
 
         @media (min-width: 768px) {
             :root {
                 --container-px: 2rem;
-                /* md:px-8 */
             }
         }
 
@@ -268,7 +267,7 @@ $b = $berandaSettings ?? null;
     @stack('styles')
 </head>
 
-<body class="m-0 font-manrope bg-gray-custom text-gray-800">
+<body class="m-0 font-manrope bg-[#F7F6F2] text-[#141414]">
 
     <!-- HEADER / NAVBAR -->
     <header class="fixed top-7 left-0 right-0 z-50">
@@ -354,37 +353,37 @@ $b = $berandaSettings ?? null;
                 </div>
             </div>
 
-            <!-- Mobile Menu (tetap sama) -->
+            <!-- Mobile Menu -->
             <div id="mobile-menu" class="mobile-menu lg:hidden">
                 <div class="mobile-menu-panel">
                     <ul class="flex flex-col gap-3 pt-4 pb-4 mb-0 list-none">
                         <li>
                             <a href="{{ route('home') }}"
-                                class="{{ request()->routeIs('home') ? 'text-orange-accent font-semibold' : 'text-gray-800' }} transition-colors hover:text-orange-accent no-underline">
+                                class="{{ request()->routeIs('home') ? 'text-[#D9A000] font-semibold' : 'text-[#141414]' }} transition-colors hover:text-[#D9A000] no-underline">
                                 Beranda
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('profile') }}"
-                                class="{{ request()->routeIs('profile') ? 'text-orange-accent font-semibold' : 'text-gray-800' }} transition-colors hover:text-orange-accent no-underline">
+                                class="{{ request()->routeIs('profile') ? 'text-[#D9A000] font-semibold' : 'text-[#141414]' }} transition-colors hover:text-[#D9A000] no-underline">
                                 Profil
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('berita.index') }}"
-                                class="{{ request()->routeIs('berita.*') ? 'text-orange-accent font-semibold' : 'text-gray-800' }} transition-colors hover:text-orange-accent no-underline">
+                                class="{{ request()->routeIs('berita.*') ? 'text-[#D9A000] font-semibold' : 'text-[#141414]' }} transition-colors hover:text-[#D9A000] no-underline">
                                 Berita
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('gallery') }}"
-                                class="{{ request()->routeIs('gallery') ? 'text-orange-accent font-semibold' : 'text-gray-800' }} transition-colors hover:text-orange-accent no-underline">
+                                class="{{ request()->routeIs('gallery') ? 'text-[#D9A000] font-semibold' : 'text-[#141414]' }} transition-colors hover:text-[#D9A000] no-underline">
                                 Galeri
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('proyek.index') }}"
-                                class="{{ request()->routeIs('proyek.*') ? 'text-orange-accent font-semibold' : 'text-gray-800' }} transition-colors hover:text-orange-accent no-underline">
+                                class="{{ request()->routeIs('proyek.*') ? 'text-[#D9A000] font-semibold' : 'text-[#141414]' }} transition-colors hover:text-[#D9A000] no-underline">
                                 Proyek
                             </a>
                         </li>
@@ -421,7 +420,7 @@ $b = $berandaSettings ?? null;
     <div class="page-container py-4 md:py-8">
         @yield('content')
 
-        {{-- FOOTER (Dua Kartu Berdampingan seperti Referensi) --}}
+        {{-- FOOTER (Kuning Amber + Putih Bersih + Aksen Hitam Arang) --}}
         <footer class="mt-16 mb-6">
             @php
             $footerLogo = ($b && $b->logo_footer)
@@ -436,30 +435,30 @@ $b = $berandaSettings ?? null;
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
 
-                {{-- KARTU KIRI: Biru Gradasi PPLG + Tagline + Sosial Media --}}
-                <div class="lg:col-span-4 rounded-3xl p-7 sm:p-8 text-white flex flex-col justify-between min-h-[290px] sm:min-h-[320px] shadow-lg relative overflow-hidden"
-                    style="background: linear-gradient(155deg, #075EA8 0%, #0E74C2 60%, #1d8fe1 100%);">
+                {{-- KARTU KIRI: Kuning Amber Gradasi (selaras panel kanan Login) --}}
+                <div class="lg:col-span-4 rounded-3xl p-7 sm:p-8 text-[#141414] flex flex-col justify-between min-h-[290px] sm:min-h-[320px] shadow-lg relative overflow-hidden"
+                    style="background: linear-gradient(145deg, #FFC928 0%, #F5B800 58%, #E6A800 100%);">
 
-                    {{-- Aksen cahaya lembut di sudut kanan atas --}}
-                    <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#E6FF66]/15 blur-2xl pointer-events-none"></div>
+                    {{-- Aksen cahaya putih lembut di sudut kanan atas --}}
+                    <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/30 blur-2xl pointer-events-none"></div>
 
                     {{-- Logo: Tengah Horizontal --}}
                     <a href="{{ route('home') }}"
                         class="relative z-10 flex justify-center w-full mb-5">
                         <img src="{{ $footerLogo }}"
                             alt="Logo PPLG"
-                            class="w-40 h-40 sm:w-44 sm:h-44 object-contain">
+                            class="w-40 h-40 sm:w-44 sm:h-44 object-contain drop-shadow-md">
                     </a>
 
                     {{-- Baris Bawah: Tagline & Ikon Sosial Media --}}
                     <div class="relative z-10 mt-auto">
-                        <p class="text-lg sm:text-base leading-snug tracking-tight mb-6 m-0 text-white">
+                        <p class="text-lg sm:text-base font-bold leading-snug tracking-tight mb-6 m-0 text-[#141414]">
                             Pengembangan Perangkat Lunak dan Gim<br>
-                            <span class="text-white/75 font-normal">smkn 1 kawali</span>
+                            <span class="text-[#141414]/70 font-medium">smkn 1 kawali</span>
                         </p>
 
                         <div class="flex flex-wrap items-center justify-between gap-3">
-                            <span class="text-xs italic font-medium text-white/85">
+                            <span class="text-xs italic font-semibold text-[#141414]/80">
                                 Media Sosial Kami!
                             </span>
 
@@ -469,7 +468,7 @@ $b = $berandaSettings ?? null;
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="Instagram"
-                                    class="w-9 h-9 rounded-xl bg-[#0B0F17]/80 hover:bg-[#E6FF66] text-white hover:text-gray-900 flex items-center justify-center transition-all duration-300 border border-white/10">
+                                    class="w-9 h-9 rounded-xl bg-[#141414] hover:bg-white text-[#F5B800] hover:text-[#141414] flex items-center justify-center transition-all duration-300 shadow-sm">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                                         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -482,7 +481,7 @@ $b = $berandaSettings ?? null;
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="TikTok"
-                                    class="w-9 h-9 rounded-xl bg-[#0B0F17]/80 hover:bg-[#E6FF66] text-white hover:text-gray-900 flex items-center justify-center transition-all duration-300 border border-white/10">
+                                    class="w-9 h-9 rounded-xl bg-[#141414] hover:bg-white text-[#F5B800] hover:text-[#141414] flex items-center justify-center transition-all duration-300 shadow-sm">
                                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                                     </svg>
@@ -493,7 +492,7 @@ $b = $berandaSettings ?? null;
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="YouTube"
-                                    class="w-9 h-9 rounded-xl bg-[#0B0F17]/80 hover:bg-[#E6FF66] text-white hover:text-gray-900 flex items-center justify-center transition-all duration-300 border border-white/10">
+                                    class="w-9 h-9 rounded-xl bg-[#141414] hover:bg-white text-[#F5B800] hover:text-[#141414] flex items-center justify-center transition-all duration-300 shadow-sm">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                                         <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
                                         <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
@@ -503,7 +502,7 @@ $b = $berandaSettings ?? null;
                                 {{-- Email --}}
                                 <a href="mailto:{{ $b->footer_email ?? 'sekolah@gmail.com' }}"
                                     aria-label="Email"
-                                    class="w-9 h-9 rounded-xl bg-[#0B0F17]/80 hover:bg-[#E6FF66] text-white hover:text-gray-900 flex items-center justify-center transition-all duration-300 border border-white/10">
+                                    class="w-9 h-9 rounded-xl bg-[#141414] hover:bg-white text-[#F5B800] hover:text-[#141414] flex items-center justify-center transition-all duration-300 shadow-sm">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                                         <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -514,10 +513,9 @@ $b = $berandaSettings ?? null;
                     </div>
                 </div>
 
-                {{-- KARTU KANAN: Putih Bersih + Navigasi + Kontak + Media Sosial + Copyright --}}
-                <div class="lg:col-span-8 bg-white rounded-3xl p-7 sm:p-10 border border-gray-100 shadow-sm flex flex-col justify-between gap-10 relative overflow-hidden">
+                {{-- KARTU KANAN: Putih Bersih + Navigasi + Media Sosial + Kontak + Copyright --}}
+                <div class="lg:col-span-8 bg-white rounded-3xl p-7 sm:p-10 border border-[#ECEAE4] shadow-sm flex flex-col justify-between gap-10 relative overflow-hidden">
 
-                    {{-- Bagian Atas: 3 Kolom (Navigasi, Kontak, Media Sosial) --}}
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-8">
                         {{-- Kolom Navigasi --}}
                         <div class="sm:col-span-3">
@@ -526,27 +524,27 @@ $b = $berandaSettings ?? null;
                             </h4>
                             <ul class="space-y-2.5 m-0 p-0 list-none text-base">
                                 <li>
-                                    <a href="{{ route('home') }}" class="text-gray-900 hover:text-[#075EA8] font-medium transition-colors no-underline">
+                                    <a href="{{ route('home') }}" class="text-[#141414] hover:text-[#D9A000] font-medium transition-colors no-underline">
                                         Beranda
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('profile') }}" class="text-gray-900 hover:text-[#075EA8] font-medium transition-colors no-underline">
+                                    <a href="{{ route('profile') }}" class="text-[#141414] hover:text-[#D9A000] font-medium transition-colors no-underline">
                                         Profil Jurusan
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('berita.index') }}" class="text-gray-900 hover:text-[#075EA8] font-medium transition-colors no-underline">
+                                    <a href="{{ route('berita.index') }}" class="text-[#141414] hover:text-[#D9A000] font-medium transition-colors no-underline">
                                         Berita
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('gallery') }}" class="text-gray-900 hover:text-[#075EA8] font-medium transition-colors no-underline">
+                                    <a href="{{ route('gallery') }}" class="text-[#141414] hover:text-[#D9A000] font-medium transition-colors no-underline">
                                         Galeri
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('proyek.index') }}" class="text-gray-900 hover:text-[#075EA8] font-medium transition-colors no-underline">
+                                    <a href="{{ route('proyek.index') }}" class="text-[#141414] hover:text-[#D9A000] font-medium transition-colors no-underline">
                                         Proyek Siswa
                                     </a>
                                 </li>
@@ -559,14 +557,13 @@ $b = $berandaSettings ?? null;
                                 Media Sosial
                             </h4>
                             <ul class="space-y-3 m-0 p-0 list-none text-sm">
-                                {{-- Instagram --}}
                                 <li>
                                     <a href="https://instagram.com/{{ ltrim($igHandle, '@') }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="flex items-center gap-2.5 text-gray-900 hover:text-[#075EA8] font-medium transition-colors no-underline group">
-                                        <span class="w-8 h-8 rounded-lg bg-gray-100 group-hover:bg-[#075EA8]/10 flex items-center justify-center shrink-0 transition-colors">
-                                            <svg class="w-4 h-4 text-gray-600 group-hover:text-[#075EA8]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                        class="flex items-center gap-2.5 text-[#141414] hover:text-[#D9A000] font-medium transition-colors no-underline group">
+                                        <span class="w-8 h-8 rounded-lg bg-[#F7F6F2] group-hover:bg-[#F5B800]/20 flex items-center justify-center shrink-0 transition-colors">
+                                            <svg class="w-4 h-4 text-gray-600 group-hover:text-[#D9A000]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                                                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                                                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -576,14 +573,13 @@ $b = $berandaSettings ?? null;
                                     </a>
                                 </li>
 
-                                {{-- TikTok --}}
                                 <li>
                                     <a href="https://tiktok.com/{{ '@' . ltrim($ttHandle, '@') }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="flex items-center gap-2.5 text-gray-900 hover:text-[#075EA8] font-medium transition-colors no-underline group">
-                                        <span class="w-8 h-8 rounded-lg bg-gray-100 group-hover:bg-[#075EA8]/10 flex items-center justify-center shrink-0 transition-colors">
-                                            <svg class="w-4 h-4 text-gray-600 group-hover:text-[#075EA8]" fill="currentColor" viewBox="0 0 24 24">
+                                        class="flex items-center gap-2.5 text-[#141414] hover:text-[#D9A000] font-medium transition-colors no-underline group">
+                                        <span class="w-8 h-8 rounded-lg bg-[#F7F6F2] group-hover:bg-[#F5B800]/20 flex items-center justify-center shrink-0 transition-colors">
+                                            <svg class="w-4 h-4 text-gray-600 group-hover:text-[#D9A000]" fill="currentColor" viewBox="0 0 24 24">
                                                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                                             </svg>
                                         </span>
@@ -591,14 +587,13 @@ $b = $berandaSettings ?? null;
                                     </a>
                                 </li>
 
-                                {{-- YouTube --}}
                                 <li>
                                     <a href="https://youtube.com/{{ '@' . ltrim($ytHandle, '@') }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="flex items-center gap-2.5 text-gray-900 hover:text-[#075EA8] font-medium transition-colors no-underline group">
-                                        <span class="w-8 h-8 rounded-lg bg-gray-100 group-hover:bg-[#075EA8]/10 flex items-center justify-center shrink-0 transition-colors">
-                                            <svg class="w-4 h-4 text-gray-600 group-hover:text-[#075EA8]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                        class="flex items-center gap-2.5 text-[#141414] hover:text-[#D9A000] font-medium transition-colors no-underline group">
+                                        <span class="w-8 h-8 rounded-lg bg-[#F7F6F2] group-hover:bg-[#F5B800]/20 flex items-center justify-center shrink-0 transition-colors">
+                                            <svg class="w-4 h-4 text-gray-600 group-hover:text-[#D9A000]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                                                 <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
                                                 <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
                                             </svg>
@@ -609,13 +604,12 @@ $b = $berandaSettings ?? null;
                             </ul>
                         </div>
 
-
                         {{-- Kolom Informasi & Kontak --}}
                         <div class="sm:col-span-5">
                             <h4 class="text-sm italic font-medium text-gray-400 mb-4 m-0">
                                 Informasi &amp; Kontak
                             </h4>
-                            <ul class="space-y-2.5 m-0 p-0 list-none text-base text-gray-900 font-medium">
+                            <ul class="space-y-2.5 m-0 p-0 list-none text-base text-[#141414] font-medium">
                                 <li class="break-all">{{ $b->footer_email ?? 'sekolah@gmail.com' }}</li>
                                 <li>{{ $b->footer_phone ?? '(089) 001-009-098' }}</li>
                                 <li class="text-gray-500 font-normal leading-relaxed max-w-sm pt-1 text-xs sm:text-sm">
@@ -626,9 +620,9 @@ $b = $berandaSettings ?? null;
                     </div>
 
                     {{-- Bagian Bawah: Copyright --}}
-                    <div class="grid grid-cols-1 gap-6 items-end pt-4 border-t border-gray-100">
-                        <p class="text-sm text-gray-400 m-0">
-                            © {{ date('Y') }} Jurusan PPLG — SMKN 1 Kawali. All rights reserved.
+                    <div class="grid grid-cols-1 gap-6 items-end pt-4 border-t border-[#ECEAE4]">
+                        <p class="text-sm text-gray-500 m-0">
+                            © {{ date('Y') }} <strong class="text-[#141414]">Jurusan PPLG</strong> — SMKN 1 Kawali. All rights reserved.
                         </p>
                     </div>
                 </div>
@@ -661,11 +655,9 @@ $b = $berandaSettings ?? null;
         function updateNavTheme() {
             if (!navWrapper) return;
 
-            // Jika sudah di-scroll lebih dari 20px ke bawah, langsung pakai background glass
             if (window.scrollY > 20) {
                 navWrapper.classList.remove('nav-dark');
             } else {
-                // Jika kembali ke paling atas & halaman punya hero, jadikan transparan
                 if (heroSection) {
                     navWrapper.classList.add('nav-dark');
                 } else {

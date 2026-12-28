@@ -4,172 +4,177 @@
 
 @section('content')
 
-
-<div class="flex items-center justify-between mb-6 sm:mb-8 gap-3 flex-nowrap" style="animation: slideDown 0.6s ease-out;">
-    <div class="flex items-center gap-3 min-w-0">
-        <div class="h-8 w-1 rounded-full bg-[#295A60]"></div>
-        <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-900 truncate">
-            Hallo, Admin <span class="align-middle">👋🏻</span>
+{{-- HEADER + JAM REALTIME --}}
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div class="min-w-0">
+        <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-[#D9A000] mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
+            Ringkasan Aktivitas
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#141414] tracking-tight truncate">
+            Halo, {{ Auth::user()->nama ?? 'Admin' }}
         </h1>
+        <p class="text-sm text-gray-500 mt-1">Pantau pengguna, berita, dan verifikasi proyek siswa terbaru.</p>
     </div>
 
-
-    <div class="bg-white rounded-[20px] shadow-[0_20px_45px_rgba(15,23,42,0.06)] px-4 sm:px-5 py-3 border border-gray-100 flex items-center gap-3 flex-shrink-0">
-        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#DFF3EA] flex items-center justify-center flex-shrink-0">
-            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#295A60]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    {{-- JAM REALTIME --}}
+    <div class="self-start sm:self-auto shrink-0 bg-[#141414] text-white rounded-2xl px-4 py-3 shadow-md flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#F5B800] text-[#141414] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
         </div>
-        <div class="text-right leading-tight flex-1">
-            <div class="text-[10px] sm:text-[11px] text-gray-500" id="adminDate">-</div>
-            <div class="text-base sm:text-lg font-bold text-gray-900 tracking-wide" id="adminClock">--:--:--</div>
+
+        <div class="leading-tight">
+            <div class="text-[11px] text-white/70 whitespace-nowrap" id="adminDate">-</div>
+            <div class="text-base sm:text-lg font-bold text-[#F5B800] tracking-wider whitespace-nowrap tabular-nums" id="adminClock">--:--:--</div>
         </div>
     </div>
 </div>
 
+{{-- STAT CARDS --}}
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
 
-
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-10">
     {{-- Jumlah Pengguna --}}
-    <div class="bg-white rounded-[20px] sm:rounded-[26px] shadow-[0_20px_45px_rgba(15,23,42,0.06)] px-6 sm:px-8 py-5 sm:py-7 flex items-center gap-4 sm:gap-6 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group"
-         style="animation: fadeInUp 0.6s ease-out 0.1s both;">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#DFF3EA] flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 flex-shrink-0">
-            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#295A60]" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                    d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z">
-                </path>
-            </svg>
+    <div class="group bg-white rounded-2xl p-5 border border-[#ECEAE4] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#F5B800]">
+        <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-[#141414] text-[#F5B800] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+            </div>
         </div>
-        <div class="flex-1 min-w-0">
-            <p class="text-xs text-gray-500 mb-1">Jumlah Pengguna</p>
-            <p class="text-2xl sm:text-3xl font-bold text-gray-900 transition-colors duration-300 group-hover:text-[#295A60]">
-                {{ $totalUsers ?? 0 }}
-            </p>
-        </div>
+        <p class="text-xs font-medium text-gray-500 mb-0.5">Jumlah Pengguna</p>
+        <p class="text-2xl sm:text-3xl font-extrabold text-[#141414] tracking-tight">{{ $totalUsers ?? 0 }}</p>
     </div>
 
     {{-- Jumlah Berita --}}
-    <div class="bg-white rounded-[20px] sm:rounded-[26px] shadow-[0_20px_45px_rgba(15,23,42,0.06)] px-6 sm:px-8 py-5 sm:py-7 flex items-center gap-4 sm:gap-6 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group"
-         style="animation: fadeInUp 0.6s ease-out 0.2s both;">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#DFF3EA] flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 flex-shrink-0">
-            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#295A60]" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                      d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z"
-                      clip-rule="evenodd"></path>
-                <path d="M15 7h1a2 2 0 012 2v5.5a1.5 1.5 0 01-3 0V7z"></path>
-            </svg>
+    <div class="group bg-white rounded-2xl p-5 border border-[#ECEAE4] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#F5B800]">
+        <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-[#F5B800]/20 text-[#D9A000] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                </svg>
+            </div>
         </div>
-        <div class="flex-1 min-w-0">
-            <p class="text-xs text-gray-500 mb-1">Jumlah Berita</p>
-            <p class="text-2xl sm:text-3xl font-bold text-gray-900 transition-colors duration-300 group-hover:text-[#295A60]">
-                {{ $totalNews ?? 0 }}
-            </p>
-        </div>
+        <p class="text-xs font-medium text-gray-500 mb-0.5">Jumlah Berita</p>
+        <p class="text-2xl sm:text-3xl font-extrabold text-[#141414] tracking-tight">{{ $totalNews ?? 0 }}</p>
     </div>
 
     {{-- Jumlah Proyek --}}
-    <div class="bg-white rounded-[20px] sm:rounded-[26px] shadow-[0_20px_45px_rgba(15,23,42,0.06)] px-6 sm:px-8 py-5 sm:py-7 flex items-center gap-4 sm:gap-6 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group sm:col-span-2 md:col-span-1"
-         style="animation: fadeInUp 0.6s ease-out 0.3s both;">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#E2F7F2] flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 flex-shrink-0">
-            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#295A60]" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                      d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z"
-                      clip-rule="evenodd"></path>
-            </svg>
+    <div class="group bg-white rounded-2xl p-5 border border-[#ECEAE4] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#F5B800]">
+        <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+                </svg>
+            </div>
         </div>
-        <div class="flex-1 min-w-0">
-            <p class="text-xs text-gray-500 mb-1">Jumlah Proyek</p>
-            <p class="text-2xl sm:text-3xl font-bold text-gray-900 transition-colors duration-300 group-hover:text-[#295A60]">
-                {{ $totalProjects ?? 0 }}
-            </p>
-        </div>
+        <p class="text-xs font-medium text-gray-500 mb-0.5">Jumlah Proyek</p>
+        <p class="text-2xl sm:text-3xl font-extrabold text-[#141414] tracking-tight">{{ $totalProjects ?? 0 }}</p>
     </div>
+
 </div>
 
-{{-- Judul tabel --}}
-<h2 class="text-lg sm:text-xl font-semibold text-gray-900 mb-4" style="animation: fadeInUp 0.6s ease-out 0.4s both;">
-    Postingan Menunggu Konfirmasi
-</h2>
-
-{{-- Tabel Postingan (RESPONSIF + BISA DIGESER) --}}
-<div class="bg-white rounded-[20px] sm:rounded-[26px] shadow-[0_20px_45px_rgba(15,23,42,0.06)] transition-all duration-500 hover:shadow-2xl"
-     style="animation: fadeInUp 0.6s ease-out 0.5s both;">
+{{-- DAFTAR POSTINGAN MENUNGGU KONFIRMASI --}}
+<div class="bg-white rounded-3xl border border-[#ECEAE4] shadow-sm p-5 sm:p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#ECEAE4]">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-[#F5B800]"></span>
+            <h2 class="text-lg sm:text-xl font-bold text-[#141414]">Postingan Menunggu Konfirmasi</h2>
+        </div>
+        <a href="{{ route('admin.proyek.index') }}"
+           class="text-xs font-bold uppercase tracking-wider text-[#D9A000] hover:text-[#141414] transition-colors">
+            Kelola Semua Proyek
+        </a>
+    </div>
 
     @if(isset($pendingProjects) && $pendingProjects->count())
 
-        {{-- ✅ WRAPPER SCROLL: INI YANG BIKIN TABEL BISA DIGESER --}}
-        <div class="w-full overflow-x-auto rounded-[20px] sm:rounded-[26px]" style="-webkit-overflow-scrolling: touch;">
-            {{-- ✅ min-width dipaksa biar ada konten yg bisa di-scroll di HP --}}
-            <table class="min-w-[700px] w-full text-sm">
+        {{-- TAMPILAN MOBILE: STACKED CARDS --}}
+        <div class="space-y-3 md:hidden">
+            @foreach($pendingProjects as $proyek)
+                <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#ECEAE4]">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-[#141414] truncate">{{ $proyek->nama_siswa }}</p>
+                            <p class="text-xs text-gray-500">{{ $proyek->kelas }} · NIS {{ $proyek->nis }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <a href="{{ route('admin.proyek.preview', $proyek) }}"
+                           class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#F5B800] text-[#141414] text-xs font-bold hover:bg-[#E0A800] transition">
+                            <i class="bi bi-eye"></i>
+                            <span>Preview</span>
+                        </a>
+
+                        <form action="{{ route('admin.proyek.approve', $proyek) }}" method="POST" class="flex-1">
+                            @csrf
+                            <button type="submit"
+                                    class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+                                <i class="bi bi-check-lg"></i>
+                                <span>Setujui</span>
+                            </button>
+                        </form>
+
+                        <button type="button"
+                                onclick="openRejectModal({{ $proyek->id }}, '{{ addslashes($proyek->nama_siswa) }}')"
+                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition">
+                            <i class="bi bi-x-lg"></i>
+                            <span>Tolak</span>
+                        </button>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- TAMPILAN DESKTOP: TABEL --}}
+        <div class="hidden md:block overflow-x-auto">
+            <table class="w-full">
                 <thead>
-                    <tr class="bg-gray-50 text-gray-500">
-                        <th class="text-left px-4 sm:px-8 py-3 sm:py-4 w-12 sm:w-16 whitespace-nowrap text-xs sm:text-sm">No</th>
-                        <th class="text-left py-3 sm:py-4 px-2 whitespace-nowrap text-xs sm:text-sm">Nama</th>
-                        <th class="text-left py-3 sm:py-4 px-2 whitespace-nowrap text-xs sm:text-sm">Kelas</th>
-                        <th class="text-left py-3 sm:py-4 px-2 whitespace-nowrap text-xs sm:text-sm">NIS</th>
-                        <th class="text-left py-3 sm:py-4 pr-4 sm:pr-8 px-2 w-32 sm:w-40 whitespace-nowrap text-xs sm:text-sm">Aksi</th>
+                    <tr class="border-b border-[#ECEAE4]">
+                        <th class="text-left py-3.5 px-4 text-[11px] font-bold text-gray-400 uppercase tracking-wider w-16">No</th>
+                        <th class="text-left py-3.5 px-4 text-[11px] font-bold text-gray-400 uppercase tracking-wider">Nama</th>
+                        <th class="text-left py-3.5 px-4 text-[11px] font-bold text-gray-400 uppercase tracking-wider">Kelas</th>
+                        <th class="text-left py-3.5 px-4 text-[11px] font-bold text-gray-400 uppercase tracking-wider">NIS</th>
+                        <th class="text-right py-3.5 px-4 text-[11px] font-bold text-gray-400 uppercase tracking-wider w-40">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y divide-[#ECEAE4]/70">
                     @foreach($pendingProjects as $proyek)
-                        <tr class="border-t border-gray-100 hover:bg-gray-50/60 transition-all duration-300">
-                            <td class="px-4 sm:px-8 py-3 sm:py-4 text-gray-700 whitespace-nowrap text-xs sm:text-sm">
-                                {{ $loop->iteration }}
-                            </td>
-
-                            <td class="py-3 sm:py-4 px-2 text-gray-800 text-xs sm:text-sm">
-                                <div class="max-w-[200px] sm:max-w-[360px] truncate" title="{{ $proyek->nama_siswa }}">
+                        <tr class="hover:bg-[#F7F6F2]/70 transition-colors">
+                            <td class="py-4 px-4 text-sm text-gray-500">{{ $loop->iteration }}</td>
+                            <td class="py-4 px-4 text-sm text-[#141414] font-semibold">
+                                <div class="max-w-[360px] truncate" title="{{ $proyek->nama_siswa }}">
                                     {{ $proyek->nama_siswa }}
                                 </div>
                             </td>
-
-                            <td class="py-3 sm:py-4 px-2 text-gray-600 whitespace-nowrap text-xs sm:text-sm">
-                                {{ $proyek->kelas }}
-                            </td>
-
-                            <td class="py-3 sm:py-4 px-2 text-gray-600 whitespace-nowrap text-xs sm:text-sm">
-                                {{ $proyek->nis }}
-                            </td>
-
-                            <td class="py-3 pr-4 sm:pr-8 px-2 whitespace-nowrap">
-                                <div class="flex items-center gap-1.5 sm:gap-2">
-
-                                    {{-- ✅ Lihat: PREVIEW ADMIN (bukan route publik) --}}
+                            <td class="py-4 px-4 text-sm text-gray-600">{{ $proyek->kelas }}</td>
+                            <td class="py-4 px-4 text-sm text-gray-600 tabular-nums">{{ $proyek->nis }}</td>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center justify-end gap-2">
                                     <a href="{{ route('admin.proyek.preview', $proyek) }}"
-                                       class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#FFC94A] flex items-center justify-center text-white text-xs transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                                       class="w-8 h-8 rounded-lg bg-[#F5B800] hover:bg-[#E0A800] flex items-center justify-center text-[#141414] text-xs transition"
                                        title="Preview Proyek">
-                                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
-                                            <path d="M10 3C5 3 1.73 7.11.46 9.58a1 1 0 000 .84C1.73 12.89 5 17 10 17s8.27-4.11 9.54-6.58a1 1 0 000-.84C18.27 7.11 15 3 10 3zm0 10a3 3 0 110-6 3 3 0 010 6z"></path>
-                                        </svg>
+                                        <i class="bi bi-eye-fill text-sm"></i>
                                     </a>
 
-                                    {{-- Setujui --}}
                                     <form action="{{ route('admin.proyek.approve', $proyek) }}" method="POST" class="inline">
                                         @csrf
                                         <button type="submit"
-                                                class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#22C55E] flex items-center justify-center text-white text-xs transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                                                class="w-8 h-8 rounded-lg bg-emerald-500 hover:bg-emerald-600 flex items-center justify-center text-white text-xs transition"
                                                 title="Approve">
-                                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd"
-                                                      d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 111.414-1.414l3.05 3.05 6.657-6.657a1 1 0 011.414 0z"
-                                                      clip-rule="evenodd"></path>
-                                            </svg>
+                                            <i class="bi bi-check-lg text-sm"></i>
                                         </button>
                                     </form>
 
-                                    {{-- ✅ TOLAK: KLIK BUKA MODAL --}}
                                     <button type="button"
                                             onclick="openRejectModal({{ $proyek->id }}, '{{ addslashes($proyek->nama_siswa) }}')"
-                                            class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#EF4444] flex items-center justify-center text-white text-xs transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                                            class="w-8 h-8 rounded-lg bg-rose-500 hover:bg-rose-600 flex items-center justify-center text-white text-xs transition"
                                             title="Reject">
-                                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                                                  clip-rule="evenodd"></path>
-                                        </svg>
+                                        <i class="bi bi-x-lg text-sm"></i>
                                     </button>
-
                                 </div>
                             </td>
                         </tr>
@@ -179,112 +184,68 @@
         </div>
 
     @else
-        <div class="py-12 sm:py-16 flex flex-col items-center justify-center px-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4 transition-transform duration-500 hover:scale-110">
-                <svg class="w-8 h-8 sm:w-10 sm:h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293L18 8v11a2 2 0 01-2 2z"/>
-                </svg>
+        <div class="py-12 flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-[#F7F6F2] flex items-center justify-center text-gray-300 mb-3">
+                <i class="bi bi-inbox text-3xl"></i>
             </div>
-            <h3 class="text-sm sm:text-base font-semibold text-gray-800 mb-1 text-center">Tidak Ada Postingan</h3>
-            <p class="text-xs sm:text-sm text-gray-500 text-center">Tidak ada postingan yang menunggu konfirmasi saat ini.</p>
+            <h3 class="text-sm font-semibold text-gray-500">Tidak Ada Postingan</h3>
+            <p class="text-xs text-gray-400 mt-1">Tidak ada postingan yang menunggu konfirmasi saat ini.</p>
         </div>
     @endif
 </div>
 
-{{-- ========================================
-     ✅ MODAL REJECT + INPUT CATATAN ADMIN
-======================================== --}}
-<div id="rejectModal" class="hidden fixed inset-0 z-[9999] bg-black/50 px-3 sm:px-4">
+{{-- MODAL REJECT --}}
+<div id="rejectModal" class="hidden fixed inset-0 z-[9999] bg-[#141414]/60 backdrop-blur-sm px-3 sm:px-4">
     <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[92vw] sm:max-w-lg">
-        <div class="rounded-2xl bg-white shadow-2xl overflow-hidden border border-gray-200">
-            
-            {{-- Header --}}
-            <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-200 flex items-center justify-between">
-                <h3 class="text-sm sm:text-base font-semibold text-gray-900">Tolak Proyek</h3>
-                <button type="button" onclick="closeRejectModal()" class="text-gray-400 hover:text-gray-600 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
+        <div class="rounded-3xl bg-white shadow-2xl overflow-hidden border border-[#ECEAE4]">
+            <div class="px-5 sm:px-6 py-4 bg-rose-50 border-b border-rose-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                        <i class="bi bi-exclamation-triangle-fill text-lg"></i>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-bold text-rose-900">Tolak Proyek</h3>
+                </div>
+                <button type="button" onclick="closeRejectModal()" class="w-8 h-8 rounded-lg text-rose-400 hover:bg-rose-100 hover:text-rose-700 flex items-center justify-center transition">
+                    <i class="bi bi-x-lg text-sm"></i>
                 </button>
             </div>
 
-            {{-- Form --}}
             <form id="rejectForm" method="POST" action="">
                 @csrf
-                <div class="px-4 sm:px-6 py-4 sm:py-5 max-h-[60vh] overflow-y-auto">
-                    
-                    {{-- Info Siswa --}}
-                    <div class="mb-4 p-3 bg-red-50 border border-red-100 rounded-lg">
-                        <p class="text-xs text-red-600 mb-1">Anda akan menolak proyek dari:</p>
-                        <p class="text-sm font-semibold text-red-900" id="rejectNamaSiswa">-</p>
+                <div class="px-5 sm:px-6 py-5 max-h-[60vh] overflow-y-auto space-y-4">
+                    <div class="p-3.5 bg-[#F7F6F2] rounded-xl border border-[#ECEAE4]">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Anda akan menolak proyek dari</p>
+                        <p class="text-sm font-bold text-[#141414]" id="rejectNamaSiswa">-</p>
                     </div>
 
-                    {{-- Input Catatan --}}
                     <div>
-                        <label for="catatan_admin" class="block text-sm font-semibold text-gray-700 mb-2">
-                            Alasan Penolakan <span class="text-red-500">*</span>
+                        <label for="catatan_admin" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                            Alasan Penolakan <span class="text-rose-500">*</span>
                         </label>
-                        <textarea id="catatan_admin" name="catatan_admin" rows="5" required
-                                  class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                        <textarea id="catatan_admin" name="catatan_admin" rows="4" required
+                                  class="w-full rounded-xl border border-[#ECEAE4] bg-[#F7F6F2]/50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#F5B800] focus:border-[#F5B800] focus:bg-white transition"
                                   placeholder="Contoh: Thumbnail kurang jelas, deskripsi terlalu singkat, mohon perbaiki..."></textarea>
-                        <p class="text-xs text-gray-500 mt-1">Minimal 5 karakter. Catatan akan dilihat oleh siswa.</p>
-                        <p id="catatanError" class="hidden text-xs text-red-500 mt-1"></p>
+                        <p class="text-xs text-gray-400 mt-1.5">Minimal 5 karakter. Catatan akan dilihat oleh siswa.</p>
+                        <p id="catatanError" class="hidden text-xs text-rose-500 mt-1"></p>
                     </div>
-
                 </div>
 
-                {{-- Footer --}}
-                <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-gray-200 flex justify-end gap-3">
+                <div class="px-5 sm:px-6 py-4 bg-[#F7F6F2] border-t border-[#ECEAE4] flex justify-end gap-2.5">
                     <button type="button" onclick="closeRejectModal()"
-                            class="px-4 py-2.5 rounded-lg border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">
+                            class="px-4 py-2.5 rounded-xl border border-[#ECEAE4] bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 transition">
                         Batal
                     </button>
                     <button type="submit"
-                            class="px-5 py-2.5 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition">
+                            class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition">
                         Tolak Proyek
                     </button>
                 </div>
             </form>
-
         </div>
     </div>
 </div>
 
-<style>
-    @keyframes slideDown {
-        from { opacity: 0; transform: translateY(-20px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(30px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Custom scrollbar untuk tabel */
-    @media (min-width: 640px) {
-        .overflow-x-auto::-webkit-scrollbar {
-            height: 8px;
-        }
-        .overflow-x-auto::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-        }
-        .overflow-x-auto::-webkit-scrollbar-thumb {
-            background: #295A60;
-            border-radius: 10px;
-        }
-        .overflow-x-auto::-webkit-scrollbar-thumb:hover {
-            background: #1d4347;
-        }
-    }
-</style>
-
-{{-- SCRIPT JAM REALTIME + MODAL --}}
 <script>
-// ==================
-// JAM REALTIME
-// ==================
 (function () {
     const clockEl = document.getElementById('adminClock');
     const dateEl  = document.getElementById('adminDate');
@@ -307,9 +268,6 @@
     setInterval(render, 1000);
 })();
 
-// ==================
-// MODAL REJECT
-// ==================
 const modal = document.getElementById('rejectModal');
 const form = document.getElementById('rejectForm');
 const namaSiswaEl = document.getElementById('rejectNamaSiswa');
@@ -317,21 +275,12 @@ const catatanInput = document.getElementById('catatan_admin');
 const catatanError = document.getElementById('catatanError');
 
 function openRejectModal(proyekId, namaSiswa) {
-    // Set action form
     form.action = `/admin/proyek/${proyekId}/reject`;
-    
-    // Set nama siswa
     namaSiswaEl.textContent = namaSiswa;
-    
-    // Reset input & error
     catatanInput.value = '';
     catatanError.classList.add('hidden');
-    
-    // Show modal
     modal.classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
-    
-    // Focus textarea
     setTimeout(() => catatanInput.focus(), 100);
 }
 
@@ -340,17 +289,14 @@ function closeRejectModal() {
     document.body.classList.remove('overflow-hidden');
 }
 
-// Close modal dengan ESC
 document.addEventListener('keydown', function(e) {
     if (!modal.classList.contains('hidden') && e.key === 'Escape') {
         closeRejectModal();
     }
 });
 
-// Validasi form sebelum submit
 form.addEventListener('submit', function(e) {
     const catatan = catatanInput.value.trim();
-    
     if (catatan.length < 5) {
         e.preventDefault();
         catatanError.textContent = 'Catatan minimal 5 karakter.';
@@ -358,7 +304,6 @@ form.addEventListener('submit', function(e) {
         catatanInput.focus();
         return false;
     }
-    
     catatanError.classList.add('hidden');
     return true;
 });

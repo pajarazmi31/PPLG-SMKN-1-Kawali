@@ -160,9 +160,11 @@ Route::middleware(['auth', 'role:admin'])
         // ======================
         // KELAS
         // ======================
-        Route::resource('kelas', KelasController::class)->except(['show']);
+        Route::resource('kelas', KelasController::class);
+        Route::post('kelas/naik-kelas', [KelasController::class, 'naikKelas'])->name('kelas.naikKelas');
+        Route::post('kelas/luluskan', [KelasController::class, 'luluskan'])->name('kelas.luluskan');
 
-        
+
         // ======================
         // PENGATURAN HERO (DINAMIS: proyek, gallery, berita)
         // ======================

@@ -11,7 +11,6 @@
         ? ($imgUrl($pengaturan->hero_background) ?? $pengaturan->hero_background)
         : asset('image/heroimage.png');
 
-    // Siapkan data JSON dari collection/paginator $proyeks untuk Hero Slider Dinamis
     $rawProyeks = method_exists($proyeks, 'items') ? $proyeks->items() : $proyeks->all();
     $sliderData = collect($rawProyeks)->map(function ($p) use ($imgUrl, $defaultBg) {
         $thumb = $imgUrl($p->thumbnail) ?: $defaultBg;
@@ -46,15 +45,13 @@
 
 @section('content')
 
-{{-- HERO DINAMIS PROYEK (Background, Teks & Tombol ikut berubah saat card dipilih) --}}
-<section id="hero-section" data-hero="true" class="hero-proyek relative rounded-3xl overflow-hidden mb-16 shadow-2xl bg-[#0B0F17]">
-    {{-- Background Foto Dinamis --}}
+{{-- HERO DINAMIS PROYEK --}}
+<section id="hero-section" data-hero="true" class="hero-proyek relative rounded-3xl overflow-hidden mb-16 shadow-2xl bg-[#141414]">
     <img id="ps-bg"
          src="{{ $first['thumbnail'] ?? $defaultBg }}"
          alt="{{ $first['judul'] ?? 'Hero Proyek' }}"
          class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out">
 
-    {{-- Overlay Gradien Biru Gelap khas PPLG --}}
     <div class="hero-proyek-overlay absolute inset-0"></div>
 
     <div class="relative z-10 flex flex-col justify-between h-full px-6 md:px-14 pt-28 md:pt-36 pb-8 md:pb-12 min-h-[540px] lg:min-h-[600px]">
@@ -65,13 +62,13 @@
                 <div class="lg:col-span-5 text-white" id="ps-text-wrap">
                     <div class="flex flex-wrap items-center gap-2 mb-4">
                         <span id="ps-category"
-                              class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#E6FF66]/15 text-[#E6FF66] border border-[#E6FF66]/35 backdrop-blur-sm">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#E6FF66]"></span>
+                              class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F5B800]/20 text-[#F5B800] border border-[#F5B800]/40 backdrop-blur-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
                             <span id="ps-category-text">{{ $first['kategori'] }}</span>
                         </span>
 
                         <span id="ps-date"
-                              class="text-[10px] font-medium px-3 py-1 rounded-full bg-black/35 text-white/90 backdrop-blur-sm border border-white/15 {{ empty($first['tanggal']) ? 'hidden' : '' }}">
+                              class="text-[10px] font-medium px-3 py-1 rounded-full bg-[#141414]/50 text-white/90 backdrop-blur-sm border border-white/15 {{ empty($first['tanggal']) ? 'hidden' : '' }}">
                             {{ $first['tanggal'] }}
                         </span>
                     </div>
@@ -94,9 +91,9 @@
 
                     <a id="ps-link"
                        href="{{ $first['url'] }}"
-                       class="inline-flex items-center gap-3 bg-[#E6FF66] hover:bg-[#d8f542] text-gray-900 font-bold text-xs tracking-wide uppercase pl-6 pr-2 py-2 rounded-full transition-all duration-300 shadow-lg hover:scale-105 no-underline">
+                       class="inline-flex items-center gap-3 bg-[#F5B800] hover:bg-white text-[#141414] font-bold text-xs tracking-wide uppercase pl-6 pr-2 py-2 rounded-full transition-all duration-300 shadow-lg hover:scale-105 no-underline">
                         <span>Lihat Detail</span>
-                        <span class="w-8 h-8 rounded-full bg-gray-900 text-[#E6FF66] flex items-center justify-center">
+                        <span class="w-8 h-8 rounded-full bg-[#141414] text-[#F5B800] flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
                             </svg>
@@ -104,27 +101,25 @@
                     </a>
                 </div>
 
-                {{-- KOLOM KANAN: Deretan Card Proyek ke Samping --}}
+                {{-- KOLOM KANAN: Deretan Card Proyek --}}
                 <div class="lg:col-span-7 flex flex-col justify-center">
                     <div id="ps-cards"
                          class="flex gap-4 overflow-x-auto pb-4 pt-2 px-1 no-scrollbar snap-x snap-mandatory items-center">
                         @foreach($sliderData as $idx => $item)
-                            <div class="ps-card group relative shrink-0 w-[190px] sm:w-[210px] h-[250px] sm:h-[280px] rounded-2xl overflow-hidden cursor-pointer snap-start transition-all duration-500 border-2 {{ $idx === 0 ? 'scale-105 border-[#E6FF66] shadow-2xl' : 'border-white/20 opacity-75 hover:opacity-100' }}"
+                            <div class="ps-card group relative shrink-0 w-[190px] sm:w-[210px] h-[250px] sm:h-[280px] rounded-2xl overflow-hidden cursor-pointer snap-start transition-all duration-500 border-2 {{ $idx === 0 ? 'scale-105 border-[#F5B800] shadow-2xl' : 'border-white/20 opacity-75 hover:opacity-100' }}"
                                  data-index="{{ $idx }}">
                                 <img src="{{ $item['thumbnail'] }}"
                                      alt="{{ $item['judul'] }}"
                                      class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110 pointer-events-none">
 
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#141414]/90 via-black/30 to-black/10"></div>
 
-                                {{-- Baris Atas: Kategori --}}
                                 <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                                    <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/50 text-[#E6FF66] backdrop-blur-sm border border-white/15 truncate">
+                                    <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#141414]/65 text-[#F5B800] backdrop-blur-sm border border-white/15 truncate">
                                         {{ $item['kategori'] }}
                                     </span>
                                 </div>
 
-                                {{-- Baris Bawah: Judul Card --}}
                                 <div class="absolute bottom-3 left-3 right-3 text-white">
                                     <h3 class="text-sm font-bold leading-snug line-clamp-2 m-0">
                                         {{ $item['judul'] }}
@@ -137,14 +132,13 @@
                         @endforeach
                     </div>
 
-                    {{-- Kontrol Panah & Nomor Slide --}}
                     @if($sliderData->count() > 1)
                         <div class="flex items-center justify-between mt-3 px-1">
                             <div class="flex items-center gap-2">
                                 <button type="button"
                                         id="ps-prev"
                                         aria-label="Sebelumnya"
-                                        class="w-10 h-10 rounded-full bg-white/15 hover:bg-[#E6FF66] text-white hover:text-gray-900 backdrop-blur-md border border-white/25 flex items-center justify-center transition-all duration-300 cursor-pointer">
+                                        class="w-10 h-10 rounded-full bg-white/15 hover:bg-[#F5B800] text-white hover:text-[#141414] backdrop-blur-md border border-white/25 flex items-center justify-center transition-all duration-300 cursor-pointer">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
                                     </svg>
@@ -152,7 +146,7 @@
                                 <button type="button"
                                         id="ps-next"
                                         aria-label="Berikutnya"
-                                        class="w-10 h-10 rounded-full bg-white/15 hover:bg-[#E6FF66] text-white hover:text-gray-900 backdrop-blur-md border border-white/25 flex items-center justify-center transition-all duration-300 cursor-pointer">
+                                        class="w-10 h-10 rounded-full bg-white/15 hover:bg-[#F5B800] text-white hover:text-[#141414] backdrop-blur-md border border-white/25 flex items-center justify-center transition-all duration-300 cursor-pointer">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                                     </svg>
@@ -160,9 +154,9 @@
                             </div>
 
                             <div class="flex items-center gap-3 text-white text-xs font-bold tracking-widest">
-                                <span id="ps-counter" class="text-[#E6FF66]">01</span>
+                                <span id="ps-counter" class="text-[#F5B800]">01</span>
                                 <span class="w-10 h-[2px] bg-white/30 rounded-full overflow-hidden">
-                                    <span id="ps-progress" class="block h-full bg-[#E6FF66] transition-all duration-500" style="width: {{ 100 / $sliderData->count() }}%"></span>
+                                    <span id="ps-progress" class="block h-full bg-[#F5B800] transition-all duration-500" style="width: {{ 100 / $sliderData->count() }}%"></span>
                                 </span>
                                 <span class="text-white/60">{{ str_pad($sliderData->count(), 2, '0', STR_PAD_LEFT) }}</span>
                             </div>
@@ -184,29 +178,28 @@
     </div>
 </section>
 
-{{-- HEADER SECTION GRID & TAB KATEGORI (SEMUA, WEBSITE, GAME) --}}
+{{-- HEADER SECTION GRID & TAB KATEGORI --}}
 <section class="mb-8 scroll-animate">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900">
-            <span class="w-2 h-2 rounded-full bg-[#075EA8]"></span>
+        <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#141414]">
+            <span class="w-2 h-2 rounded-full bg-[#F5B800]"></span>
             Semua Karya Siswa
         </span>
 
-        {{-- Filter Kategori: Semua, Website, Game --}}
-        <div class="inline-flex items-center gap-1.5 bg-white p-1.5 rounded-full border border-gray-200 shadow-sm self-start sm:self-auto">
+        <div class="inline-flex items-center gap-1.5 bg-white p-1.5 rounded-full border border-[#ECEAE4] shadow-sm self-start sm:self-auto">
             <button type="button"
                     data-filter="semua"
-                    class="proyek-filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-0 bg-[#0B0F17] text-[#E6FF66] shadow-sm">
+                    class="proyek-filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-0 bg-[#141414] text-[#F5B800] shadow-sm">
                 Semua
             </button>
             <button type="button"
                     data-filter="website"
-                    class="proyek-filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-0 bg-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                    class="proyek-filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-0 bg-transparent text-gray-600 hover:text-[#141414] hover:bg-[#F7F6F2]">
                 Website
             </button>
             <button type="button"
                     data-filter="game"
-                    class="proyek-filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-0 bg-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                    class="proyek-filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-0 bg-transparent text-gray-600 hover:text-[#141414] hover:bg-[#F7F6F2]">
                 Game
             </button>
         </div>
@@ -234,8 +227,8 @@
                     $isDarkText = !$isCenterDark && !$thumbUrl;
 
                     $cardClasses = $isCenterDark
-                        ? 'bg-[#0B0F17] text-white border border-white/15 shadow-xl'
-                        : 'bg-white text-gray-900 border border-gray-100 shadow-sm';
+                        ? 'bg-[#141414] text-white border border-white/15 shadow-xl'
+                        : 'bg-white text-[#141414] border border-[#ECEAE4] shadow-sm';
                 @endphp
 
                 <div role="button"
@@ -248,33 +241,33 @@
                         <img src="{{ $thumbUrl }}"
                              alt="{{ $proyek->judul }}"
                              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15 pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#141414]/90 via-black/35 to-black/15 pointer-events-none"></div>
                     @endif
 
                     <div class="relative z-10 flex items-start justify-between gap-2 pointer-events-none">
                         <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0
                             {{ $isCenterDark
-                                ? 'bg-[#E6FF66]/15 text-[#E6FF66] border border-[#E6FF66]/30'
-                                : ($isDarkText ? 'bg-gray-100 text-gray-700' : 'bg-white/20 text-white backdrop-blur-sm border border-white/30') }}">
+                                ? 'bg-[#F5B800]/20 text-[#F5B800] border border-[#F5B800]/35'
+                                : ($isDarkText ? 'bg-[#F5B800]/15 text-[#141414]' : 'bg-white/20 text-white backdrop-blur-sm border border-white/30') }}">
                             {{ $proyek->kategori ?? 'Website' }}
                         </span>
 
                         @if($bulanTahun)
                             <span class="text-[10px] font-medium px-2.5 py-1 rounded-full shrink-0
-                                {{ $isDarkText ? 'bg-gray-100 text-gray-600' : 'bg-black/35 text-white/90 backdrop-blur-sm border border-white/15' }}">
+                                {{ $isDarkText ? 'bg-[#F7F6F2] text-gray-600' : 'bg-[#141414]/55 text-white/90 backdrop-blur-sm border border-white/15' }}">
                                 {{ $bulanTahun }}
                             </span>
                         @endif
                     </div>
 
                     <div class="relative z-10 mt-auto pt-4 pointer-events-none">
-                        <h3 class="text-lg font-bold leading-snug line-clamp-2 mb-3 {{ $isDarkText ? 'text-gray-900 group-hover:text-[#075EA8] transition-colors' : 'text-white' }}">
+                        <h3 class="text-lg font-bold leading-snug line-clamp-2 mb-3 {{ $isDarkText ? 'text-[#141414] group-hover:text-[#D9A000] transition-colors' : 'text-white' }}">
                             {{ $proyek->judul }}
                         </h3>
 
-                        <div class="flex items-center justify-between gap-2 pt-3 border-t {{ $isDarkText ? 'border-gray-200' : 'border-white/20' }}">
+                        <div class="flex items-center justify-between gap-2 pt-3 border-t {{ $isDarkText ? 'border-[#ECEAE4]' : 'border-white/20' }}">
                             <div class="min-w-0">
-                                <div class="text-xs font-semibold truncate {{ $isDarkText ? 'text-gray-800' : 'text-white' }}">
+                                <div class="text-xs font-semibold truncate {{ $isDarkText ? 'text-[#141414]' : 'text-white' }}">
                                     {{ $proyek->nama_siswa ?? 'Siswa PPLG' }}
                                 </div>
                                 @if(!empty($proyek->kelas))
@@ -285,7 +278,7 @@
                             </div>
 
                             <span class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 group-hover:translate-x-0.5
-                                {{ $isCenterDark ? 'bg-[#E6FF66] text-gray-900' : ($isDarkText ? 'bg-gray-900 text-white group-hover:bg-[#E6FF66] group-hover:text-gray-900' : 'bg-white/25 text-white backdrop-blur-sm group-hover:bg-[#E6FF66] group-hover:text-gray-900') }}">
+                                {{ $isCenterDark ? 'bg-[#F5B800] text-[#141414]' : ($isDarkText ? 'bg-[#141414] text-white group-hover:bg-[#F5B800] group-hover:text-[#141414]' : 'bg-white/25 text-white backdrop-blur-sm group-hover:bg-[#F5B800] group-hover:text-[#141414]') }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
                                 </svg>
@@ -296,8 +289,7 @@
             @endforeach
         </div>
 
-        {{-- Pesan jika kategori yang dipilih kosong --}}
-        <div id="proyek-empty-filter" class="hidden bg-white rounded-3xl p-12 text-center border border-gray-100 shadow-sm mt-6">
+        <div id="proyek-empty-filter" class="hidden bg-white rounded-3xl p-12 text-center border border-[#ECEAE4] shadow-sm mt-6">
             <p class="text-gray-500 text-sm md:text-base m-0">
                 Belum ada proyek di kategori ini.
             </p>
@@ -368,7 +360,7 @@
             </div>
         @endif
     @else
-        <div class="bg-white rounded-3xl p-12 text-center border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-3xl p-12 text-center border border-[#ECEAE4] shadow-sm">
             <p class="text-gray-500 text-sm md:text-base m-0">
                 Belum ada proyek yang dipublikasikan.
             </p>
@@ -386,9 +378,9 @@
     .hero-proyek-overlay {
         background: linear-gradient(
             100deg,
-            rgba(7, 94, 168, 0.92) 0%,
-            rgba(11, 15, 23, 0.72) 48%,
-            rgba(11, 15, 23, 0.45) 100%
+            rgba(20, 20, 20, 0.92) 0%,
+            rgba(20, 20, 20, 0.68) 48%,
+            rgba(245, 184, 0, 0.30) 100%
         );
     }
 
@@ -427,24 +419,24 @@
     }
     .pagination-number {
         background: #ffffff;
-        color: #111827;
-        border: 1px solid #e5e7eb;
+        color: #141414;
+        border: 1px solid #ECEAE4;
     }
     .pagination-number:hover {
-        background: #E6FF66;
-        border-color: #E6FF66;
-        color: #111827;
+        background: #F5B800;
+        border-color: #F5B800;
+        color: #141414;
         transform: translateY(-2px);
     }
     .pagination-active {
-        background: #0B0F17;
-        color: #E6FF66;
-        box-shadow: 0 4px 14px rgba(11, 15, 23, 0.2);
+        background: #141414;
+        color: #F5B800;
+        box-shadow: 0 4px 14px rgba(20, 20, 20, 0.2);
     }
     .pagination-dots { color: #6b7280; }
-    .pagination-dots:hover { color: #111827; }
+    .pagination-dots:hover { color: #141414; }
     .pagination-disabled {
-        background: #f3f4f6;
+        background: #f3f2ed;
         color: #9ca3af;
         cursor: not-allowed;
     }
@@ -461,7 +453,6 @@
     const proyekSliderData = @json($sliderData);
 
     document.addEventListener('DOMContentLoaded', () => {
-        // Scroll Animate
         const els = document.querySelectorAll('.scroll-animate');
         const onScroll = () => {
             els.forEach(el => {
@@ -473,7 +464,6 @@
         window.addEventListener('scroll', onScroll);
         onScroll();
 
-        // Interactive Dynamic Hero Slider
         const heroSection = document.getElementById('hero-section');
         const cards = Array.from(document.querySelectorAll('.ps-card'));
         const gridCards = Array.from(document.querySelectorAll('.proyek-grid-card'));
@@ -501,12 +491,10 @@
             activeIndex = (index + total) % total;
             const data = proyekSliderData[activeIndex];
 
-            // Scroll otomatis ke Hero Section jika diklik dari card bawah
             if (scrollToHero && heroSection) {
                 heroSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
 
-            // Efek fade out teks sebentar lalu ganti data
             if (textWrap && bgEl) {
                 textWrap.classList.add('is-changing');
                 bgEl.style.opacity = '0.5';
@@ -548,25 +536,22 @@
                 }, 180);
             }
 
-            // Highlight card aktif di dalam Hero & geser slider kanan
             cards.forEach((card, i) => {
                 if (i === activeIndex) {
-                    card.classList.add('scale-105', 'border-[#E6FF66]', 'shadow-2xl');
+                    card.classList.add('scale-105', 'border-[#F5B800]', 'shadow-2xl');
                     card.classList.remove('border-white/20', 'opacity-75');
                     card.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
                 } else {
-                    card.classList.remove('scale-105', 'border-[#E6FF66]', 'shadow-2xl');
+                    card.classList.remove('scale-105', 'border-[#F5B800]', 'shadow-2xl');
                     card.classList.add('border-white/20', 'opacity-75');
                 }
             });
         }
 
-        // Klik card di dalam Hero Slider
         cards.forEach((card, idx) => {
             card.addEventListener('click', () => setActive(idx, false));
         });
 
-        // Klik card di grid bawah -> pindah ke Hero & sesuaikan isinya
         gridCards.forEach((card) => {
             const idx = parseInt(card.dataset.gridIndex, 10);
             card.addEventListener('click', () => setActive(idx, true));
@@ -578,20 +563,18 @@
             });
         });
 
-        // Tombol Prev / Next di Hero
         document.getElementById('ps-prev')?.addEventListener('click', () => setActive(activeIndex - 1, false));
         document.getElementById('ps-next')?.addEventListener('click', () => setActive(activeIndex + 1, false));
 
-        // Filter Kategori Grid (Semua, Website, Game)
         filterBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
                 const filter = btn.dataset.filter;
 
                 filterBtns.forEach((b) => {
-                    b.classList.remove('bg-[#0B0F17]', 'text-[#E6FF66]', 'shadow-sm');
+                    b.classList.remove('bg-[#141414]', 'text-[#F5B800]', 'shadow-sm');
                     b.classList.add('bg-transparent', 'text-gray-600');
                 });
-                btn.classList.add('bg-[#0B0F17]', 'text-[#E6FF66]', 'shadow-sm');
+                btn.classList.add('bg-[#141414]', 'text-[#F5B800]', 'shadow-sm');
                 btn.classList.remove('bg-transparent', 'text-gray-600');
 
                 let visibleCount = 0;

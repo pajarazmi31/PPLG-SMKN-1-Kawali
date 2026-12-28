@@ -16,8 +16,9 @@ return new class extends Migration
             $table->string('username')->unique();
             $table->string('nama');
             $table->string('password');
-            $table->enum('role', ['siswa', 'admin'])->default('siswa');
+            $table->enum('role', ['siswa', 'alumni', 'admin'])->default('siswa');
             $table->string('kelas')->nullable();
+            $table->string('tahun_lulus', 4)->nullable();
             $table->boolean('is_default_password')->default(1);
             $table->rememberToken();
             $table->timestamps();

@@ -21,22 +21,21 @@
 
 @section('content')
 
-{{-- HERO SECTION (Menyatu dengan Navbar Transparan di app.blade.php) --}}
-<section id="hero-section" data-hero="true" class="hero-berita relative rounded-3xl overflow-hidden mb-12 shadow-2xl">
+{{-- HERO SECTION --}}
+<section id="hero-section" data-hero="true" class="hero-berita relative rounded-3xl overflow-hidden mb-12 shadow-2xl bg-[#141414]">
     <img src="{{ $heroBg }}"
          alt="Berita PPLG"
          class="absolute inset-0 w-full h-full object-cover object-center hero-kenburns">
-    <div class="hero-blue-overlay absolute inset-0"></div>
+    <div class="hero-amber-overlay absolute inset-0"></div>
 
     <div class="relative z-10 flex flex-col justify-end h-full px-6 md:px-14 pt-32 md:pt-40 pb-10 md:pb-12">
         <div class="w-full max-w-3xl mx-auto text-center text-white hero-slide-up">
-
             <h1 class="text-3xl sm:text-5xl md:text-[54px] font-bold leading-[1.1] tracking-[-0.03em] mb-4 hero-title-shadow">
-                Berita & Kabar Terbaru
+                {{ $heroJudul }}
             </h1>
 
             <p class="text-sm md:text-base text-white/90 leading-relaxed m-0">
-                Ikuti perkembangan terkini, prestasi siswa, dan berbagai kegiatan seru di Jurusan PPLG.
+                {{ $heroSubjudul }}
             </p>
         </div>
     </div>
@@ -45,8 +44,8 @@
 {{-- SEARCH BAR, FILTER RENTANG TANGGAL & LABEL --}}
 <section class="mb-10 scroll-animate">
     <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-800 shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-gray-900"></span>
+        <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#141414] shrink-0">
+            <span class="w-2 h-2 rounded-full bg-[#F5B800]"></span>
             @if(request('q'))
                 Hasil Pencarian: "{{ request('q') }}"
             @else
@@ -55,8 +54,8 @@
         </span>
 
         <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 w-full xl:w-auto">
-            {{-- Filter Rentang Tanggal (Mulai - Selesai) --}}
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white border border-gray-200 rounded-2xl sm:rounded-full px-3 py-1.5 shadow-sm transition-all duration-300 focus-within:border-[#075EA8] focus-within:shadow-md">
+            {{-- Filter Rentang Tanggal --}}
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white border border-[#ECEAE4] rounded-2xl sm:rounded-full px-3 py-1.5 shadow-sm transition-all duration-300 focus-within:border-[#F5B800] focus-within:shadow-md">
                 <div class="flex items-center gap-1.5 flex-1 sm:flex-initial">
                     <label for="berita-start-date" class="text-[11px] font-semibold text-gray-500 whitespace-nowrap pl-1">
                         Dari
@@ -65,7 +64,7 @@
                         type="date"
                         id="berita-start-date"
                         aria-label="Tanggal mulai"
-                        class="border-0 bg-transparent text-xs sm:text-sm text-gray-700 focus:outline-none focus:ring-0 cursor-pointer w-full sm:w-auto"
+                        class="border-0 bg-transparent text-xs sm:text-sm text-[#141414] focus:outline-none focus:ring-0 cursor-pointer w-full sm:w-auto"
                     />
                 </div>
 
@@ -79,7 +78,7 @@
                         type="date"
                         id="berita-end-date"
                         aria-label="Tanggal selesai"
-                        class="border-0 bg-transparent text-xs sm:text-sm text-gray-700 focus:outline-none focus:ring-0 cursor-pointer w-full sm:w-auto"
+                        class="border-0 bg-transparent text-xs sm:text-sm text-[#141414] focus:outline-none focus:ring-0 cursor-pointer w-full sm:w-auto"
                     />
                 </div>
 
@@ -87,7 +86,7 @@
                     type="button"
                     id="berita-reset-date"
                     title="Reset tanggal"
-                    class="hidden shrink-0 px-3 py-1 rounded-full bg-gray-100 hover:bg-[#E6FF66] text-gray-600 hover:text-gray-900 text-[11px] font-bold transition-colors border-0 cursor-pointer"
+                    class="hidden shrink-0 px-3 py-1 rounded-full bg-[#F7F6F2] hover:bg-[#F5B800] text-gray-600 hover:text-[#141414] text-[11px] font-bold transition-colors border-0 cursor-pointer"
                 >
                     Reset
                 </button>
@@ -95,10 +94,10 @@
 
             {{-- Search Bar --}}
             <form method="GET" action="{{ route('berita.index') }}" class="w-full lg:w-[300px]">
-                <div class="flex items-center bg-white border border-gray-200 rounded-full px-2 py-1.5 shadow-sm gap-2 transition-all duration-300 focus-within:border-[#075EA8] focus-within:shadow-md">
+                <div class="flex items-center bg-white border border-[#ECEAE4] rounded-full px-2 py-1.5 shadow-sm gap-2 transition-all duration-300 focus-within:border-[#F5B800] focus-within:shadow-md">
                     <button
                         type="submit"
-                        class="flex-shrink-0 w-9 h-9 rounded-full bg-gray-900 hover:bg-[#E6FF66] text-white hover:text-gray-900 flex items-center justify-center transition-all duration-300 border-0 cursor-pointer"
+                        class="flex-shrink-0 w-9 h-9 rounded-full bg-[#141414] hover:bg-[#F5B800] text-white hover:text-[#141414] flex items-center justify-center transition-all duration-300 border-0 cursor-pointer"
                         aria-label="Cari"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
@@ -111,7 +110,7 @@
                         name="q"
                         value="{{ request('q') }}"
                         placeholder="Cari berita atau kegiatan..."
-                        class="w-full border-0 bg-transparent text-sm text-gray-700 placeholder-gray-400 pr-3 focus:outline-none focus:ring-0"
+                        class="w-full border-0 bg-transparent text-sm text-[#141414] placeholder-gray-400 pr-3 focus:outline-none focus:ring-0"
                         autocomplete="off"
                         inputmode="search"
                     />
@@ -124,7 +123,7 @@
 {{-- DAFTAR CARD BERITA --}}
 <section class="mb-16 scroll-animate">
     @if ($posts->isEmpty())
-        <div class="bg-white rounded-3xl p-12 text-center border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-3xl p-12 text-center border border-[#ECEAE4] shadow-sm">
             <p class="text-sm text-gray-500 m-0">
                 @if(request('q'))
                     Tidak ada berita yang cocok dengan pencarian "{{ request('q') }}".
@@ -134,7 +133,7 @@
             </p>
             @if(request('q'))
                 <a href="{{ route('berita.index') }}"
-                   class="inline-flex items-center gap-2 mt-5 bg-gray-900 hover:bg-[#E6FF66] text-white hover:text-gray-900 text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition-all duration-300 no-underline">
+                   class="inline-flex items-center gap-2 mt-5 bg-[#141414] hover:bg-[#F5B800] text-white hover:text-[#141414] text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition-all duration-300 no-underline">
                     Reset Pencarian
                 </a>
             @endif
@@ -153,27 +152,23 @@
 
                 <a href="{{ route('berita.show', $post->slug) }}"
                    data-date="{{ $post->created_at->format('Y-m-d') }}"
-                   class="berita-card group relative rounded-3xl overflow-hidden flex flex-col justify-between aspect-[3/4] min-h-[380px] bg-[#0B0F17] text-white shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 no-underline">
+                   class="berita-card group relative rounded-3xl overflow-hidden flex flex-col justify-between aspect-[3/4] min-h-[380px] bg-[#141414] text-white shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 no-underline">
 
-                    {{-- Background Foto Berita --}}
                     @if($thumbUrl)
                         <img src="{{ $thumbUrl }}"
                              alt="{{ $post->title }}"
                              class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
                     @endif
 
-                    {{-- Gradient Overlay Gelap di Bawah --}}
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#141414]/95 via-[#141414]/45 to-black/10"></div>
 
-                    {{-- Baris Atas: Badge Pill Tanggal --}}
                     <div class="relative z-10 p-4 flex items-start">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-black/50 text-white backdrop-blur-sm border border-white/15">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#E6FF66]"></span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-[#141414]/65 text-white backdrop-blur-sm border border-white/15">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
                             {{ $post->created_at->locale('id')->translatedFormat('d M Y') }}
                         </span>
                     </div>
 
-                    {{-- Baris Bawah: Judul, Ringkasan & Link Aksi --}}
                     <div class="relative z-10 mt-auto p-5 pt-0 flex flex-col">
                         <h3 class="text-base sm:text-lg font-bold tracking-tight leading-snug text-white line-clamp-2 mb-2">
                             {{ $post->title }}
@@ -183,7 +178,7 @@
                             {{ Str::limit($ringkasan, 100) }}
                         </p>
 
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#E6FF66] group-hover:text-[#d8f542] transition-colors">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5B800] group-hover:text-[#FFC928] transition-colors">
                             <span>Lihat Detail Berita</span>
                             <svg xmlns="http://www.w3.org/2000/svg"
                                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
@@ -196,8 +191,7 @@
             @endforeach
         </div>
 
-        {{-- Pesan kosong saat filter tanggal tidak menemukan hasil --}}
-        <div id="berita-empty-filter" class="hidden bg-white rounded-3xl p-12 text-center border border-gray-100 shadow-sm mt-6">
+        <div id="berita-empty-filter" class="hidden bg-white rounded-3xl p-12 text-center border border-[#ECEAE4] shadow-sm mt-6">
             <p class="text-sm text-gray-500 m-0">
                 Tidak ada berita pada rentang tanggal yang dipilih.
             </p>
@@ -214,7 +208,6 @@
             @endphp
 
             <div class="flex justify-center items-center mt-12 gap-2 flex-wrap">
-                {{-- Previous --}}
                 @if ($posts->onFirstPage())
                     <span class="pagination-btn pagination-disabled">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
@@ -229,7 +222,6 @@
                     </a>
                 @endif
 
-                {{-- First Page --}}
                 @if ($start > 1)
                     <a href="{{ $posts->url(1) }}" class="pagination-btn pagination-number">1</a>
                     @if ($start > 2)
@@ -238,7 +230,6 @@
                     @endif
                 @endif
 
-                {{-- Numbers --}}
                 @for ($page = $start; $page <= $end; $page++)
                     @if ($page == $current)
                         <span class="pagination-btn pagination-active">{{ $page }}</span>
@@ -247,7 +238,6 @@
                     @endif
                 @endfor
 
-                {{-- Last Page --}}
                 @if ($end < $last)
                     @if ($end < $last - 1)
                         @php $middlePageRight = ceil(($end + $last) / 2); @endphp
@@ -256,7 +246,6 @@
                     <a href="{{ $posts->url($last) }}" class="pagination-btn pagination-number">{{ $last }}</a>
                 @endif
 
-                {{-- Next --}}
                 @if ($posts->hasMorePages())
                     <a href="{{ $posts->nextPageUrl() }}" class="pagination-btn pagination-number">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
@@ -295,14 +284,14 @@
         animation: slideUp 0.8s ease-out;
     }
     .hero-title-shadow {
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
     }
-    .hero-blue-overlay {
+    .hero-amber-overlay {
         background: linear-gradient(
             105deg,
-            rgba(7, 94, 168, 0.92) 0%,
-            rgba(14, 116, 194, 0.72) 45%,
-            rgba(14, 116, 194, 0.25) 100%
+            rgba(20, 20, 20, 0.90) 0%,
+            rgba(20, 20, 20, 0.58) 50%,
+            rgba(245, 184, 0, 0.30) 100%
         );
     }
 
@@ -330,28 +319,28 @@
     }
     .pagination-number {
         background: #ffffff;
-        color: #111827;
-        border: 1px solid #e5e7eb;
+        color: #141414;
+        border: 1px solid #ECEAE4;
     }
     .pagination-number:hover {
-        background: #E6FF66;
-        border-color: #E6FF66;
-        color: #111827;
+        background: #F5B800;
+        border-color: #F5B800;
+        color: #141414;
         transform: translateY(-2px);
     }
     .pagination-active {
-        background: #0B0F17;
-        color: #E6FF66;
-        box-shadow: 0 4px 14px rgba(11, 15, 23, 0.2);
+        background: #141414;
+        color: #F5B800;
+        box-shadow: 0 4px 14px rgba(20, 20, 20, 0.2);
     }
     .pagination-dots {
         color: #6b7280;
     }
     .pagination-dots:hover {
-        color: #111827;
+        color: #141414;
     }
     .pagination-disabled {
-        background: #f3f4f6;
+        background: #f3f2ed;
         color: #9ca3af;
         cursor: not-allowed;
     }
@@ -366,7 +355,6 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        // Scroll Animate
         const els = document.querySelectorAll('.scroll-animate');
         const onScroll = () => {
             els.forEach(el => {
@@ -378,7 +366,6 @@
         window.addEventListener('scroll', onScroll);
         onScroll();
 
-        // Filter Berdasarkan Tanggal Mulai & Selesai
         const startInput = document.getElementById('berita-start-date');
         const endInput = document.getElementById('berita-end-date');
         const resetBtn = document.getElementById('berita-reset-date');
@@ -390,14 +377,12 @@
         const cards = Array.from(grid.querySelectorAll('.berita-card'));
 
         function applyDateFilter() {
-            const startDate = startInput.value; // format YYYY-MM-DD
-            const endDate = endInput.value;     // format YYYY-MM-DD
+            const startDate = startInput.value;
+            const endDate = endInput.value;
 
-            // Sinkronkan batas min/max agar tanggal selesai tidak lebih kecil dari tanggal mulai
             endInput.min = startDate || '';
             startInput.max = endDate || '';
 
-            // Tampilkan tombol Reset jika salah satu input terisi
             if (resetBtn) {
                 resetBtn.classList.toggle('hidden', !startDate && !endDate);
             }
@@ -405,7 +390,7 @@
             let visibleCount = 0;
 
             cards.forEach(card => {
-                const cardDate = card.dataset.date; // format YYYY-MM-DD
+                const cardDate = card.dataset.date;
                 let show = true;
 
                 if (startDate && cardDate < startDate) {

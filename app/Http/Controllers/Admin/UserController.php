@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Kelas;
-use App\Models\Proyek; 
+use App\Models\Proyek;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -38,12 +38,12 @@ class UserController extends Controller
 
             $query->where(function ($q) use ($s) {
                 $q->where('nama', 'like', "{$s}%")
-                  ->orWhere('username', 'like', "{$s}%")
-                  ->orWhere('kelas', 'like', "{$s}%");
+                    ->orWhere('username', 'like', "{$s}%")
+                    ->orWhere('kelas', 'like', "{$s}%");
             });
         }
 
-        
+
         //descending
         $users = $query
             ->orderBy('nama', 'asc')
@@ -94,7 +94,7 @@ class UserController extends Controller
         $data = $request->validate([
             'username' => ['required', 'string', 'max:255', 'unique:users,username,' . $user->id],
             'nama'     => ['required', 'string', 'max:255'],
-            'role'     => ['required', 'in:siswa,admin'],
+            'role'     => ['required', 'in:siswa,alumni,admin'],
             'kelas'    => [$request->role === 'siswa' ? 'required' : 'nullable', 'string', 'max:255'],
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
         ]);
@@ -131,7 +131,6 @@ class UserController extends Controller
                 $updatedCount = Proyek::where('user_id', $user->id)->update([
                     'nama_siswa' => $data['nama'],
                     'nis' => $data['username'],
-                    'kelas' => $data['kelas'] ?? null,
                 ]);
 
                 // Optional: Tambahkan info ke flash message

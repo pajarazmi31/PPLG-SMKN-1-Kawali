@@ -6,11 +6,11 @@
 <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
 <style>
     .ql-editor { min-height: 180px; max-height: 360px; overflow-y: auto; }
-    .ql-container { font-size: 14px; }
+    .ql-container { font-size: 14px; border-bottom-left-radius: 0.75rem; border-bottom-right-radius: 0.75rem; border-color: #ECEAE4 !important; }
+    .ql-toolbar { border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem; border-color: #ECEAE4 !important; background: #F7F6F2; }
 
-    /* preview typography (samain show) */
     .content-prose p { margin: 0 0 18px 0; }
-    .content-prose strong { font-weight: 700; }
+    .content-prose strong { font-weight: 700; color: #141414; }
     .content-prose em { font-style: italic; }
     .content-prose ul, .content-prose ol { padding-left: 1.25rem; margin: 0 0 18px 0; }
     .content-prose li { margin: 6px 0; }
@@ -18,29 +18,33 @@
 @endpush
 
 @section('content')
-<div class="max-w-4xl mx-auto px-6 py-8">
+<div class="max-w-4xl mx-auto px-2 sm:px-0 py-2">
 
-    {{-- Header --}}
-    <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">Tambah Data Berita</h1>
+    {{-- Header + Kembali --}}
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-[#D9A000] mb-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
+                Manajemen Konten
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#141414] tracking-tight">Tambah Data Berita</h1>
+        </div>
+
+        <a href="{{ route('admin.berita.index') }}"
+           class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-[#ECEAE4] text-[#141414] text-sm font-semibold rounded-xl hover:bg-[#F7F6F2] transition-colors">
+            <i class="bi bi-arrow-left"></i>
+            <span>Kembali</span>
+        </a>
     </div>
 
     {{-- Error --}}
     @if(session('error'))
-        <div class="mb-6 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+        <div class="mb-6 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-2xl text-sm font-medium">
             {{ session('error') }}
         </div>
     @endif
 
-    {{-- Back --}}
-    <div class="mb-6">
-        <a href="{{ route('admin.berita.index') }}"
-           class="inline-flex items-center px-5 py-2.5 bg-teal-700 text-white text-sm font-medium rounded-lg hover:bg-teal-800 transition-colors">
-            Kembali
-        </a>
-    </div>
-
-    <div class="bg-white rounded-xl border border-gray-200 p-8">
+    <div class="bg-white rounded-3xl border border-[#ECEAE4] shadow-sm p-6 sm:p-8">
         <form action="{{ route('admin.berita.store') }}"
               method="POST"
               enctype="multipart/form-data"
@@ -51,30 +55,30 @@
 
             {{-- Judul --}}
             <div>
-                <label class="block text-sm font-medium text-gray-400 mb-2">Judul</label>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Judul</label>
                 <input type="text"
                        name="title"
                        id="titleInput"
                        value="{{ old('title') }}"
-                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition-colors"
+                       class="w-full px-4 py-3 rounded-xl border border-[#ECEAE4] bg-[#F7F6F2]/50 text-[#141414] text-sm focus:outline-none focus:bg-white focus:border-[#F5B800] focus:ring-2 focus:ring-[#F5B800]/30 transition-colors"
                        placeholder="Masukkan judul berita..."
                        required>
                 @error('title')
-                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
                 @enderror
             </div>
 
             {{-- Deskripsi --}}
             <div>
-                <label class="block text-sm font-medium text-gray-400 mb-2">Deskripsi Berita</label>
-                <div id="editor" class="bg-white rounded-lg border border-gray-300"></div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Deskripsi Berita</label>
+                <div id="editor" class="bg-white rounded-xl"></div>
                 <textarea name="description" id="description" class="hidden" aria-hidden="true">{{ old('description') }}</textarea>
 
                 @error('description')
-                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
                 @enderror
 
-                <p id="descClientError" class="hidden text-xs text-red-500 mt-1">Deskripsi wajib diisi.</p>
+                <p id="descClientError" class="hidden text-xs text-rose-500 mt-1">Deskripsi wajib diisi.</p>
             </div>
 
             {{-- Upload Foto --}}
@@ -82,7 +86,7 @@
 
                 {{-- Landscape --}}
                 <div>
-                    <label class="block text-sm font-medium text-gray-400 mb-2">Foto 1 [Landscape]</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Foto 1 [Landscape]</label>
                     <div class="relative">
                         <input type="file"
                                name="photo_landscape"
@@ -91,25 +95,22 @@
                                class="hidden"
                                onchange="handlePickLandscape(this)">
                         <label for="photoLandscape"
-                               class="flex flex-col items-center justify-center w-full h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                               class="flex flex-col items-center justify-center w-full h-48 bg-[#F7F6F2] border-2 border-dashed border-[#ECEAE4] rounded-2xl cursor-pointer hover:border-[#F5B800] hover:bg-[#F5B800]/5 transition-colors overflow-hidden">
                             <div id="previewLandscape" class="flex flex-col items-center justify-center w-full h-full">
-                                <svg class="w-12 h-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                </svg>
-                                <p class="text-sm text-gray-500">Klik untuk upload</p>
+                                <i class="bi bi-image text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-sm font-medium text-gray-600">Klik untuk upload</p>
                                 <p class="text-xs text-gray-400 mt-1">Format: Landscape</p>
                             </div>
                         </label>
                     </div>
                     @error('photo_landscape')
-                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 {{-- Square --}}
                 <div>
-                    <label class="block text-sm font-medium text-gray-400 mb-2">Foto 2 [Square]</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Foto 2 [Square]</label>
                     <div class="relative">
                         <input type="file"
                                name="photo_square"
@@ -118,87 +119,87 @@
                                class="hidden"
                                onchange="handlePickSquare(this)">
                         <label for="photoSquare"
-                               class="flex flex-col items-center justify-center w-full h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                               class="flex flex-col items-center justify-center w-full h-48 bg-[#F7F6F2] border-2 border-dashed border-[#ECEAE4] rounded-2xl cursor-pointer hover:border-[#F5B800] hover:bg-[#F5B800]/5 transition-colors overflow-hidden">
                             <div id="previewSquare" class="flex flex-col items-center justify-center w-full h-full">
-                                <svg class="w-12 h-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                </svg>
-                                <p class="text-sm text-gray-500">Klik untuk upload</p>
+                                <i class="bi bi-image text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-sm font-medium text-gray-600">Klik untuk upload</p>
                                 <p class="text-xs text-gray-400 mt-1">Format: Square</p>
                             </div>
                         </label>
                     </div>
                     @error('photo_square')
-                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
             </div>
 
-            {{-- 🔥 PREVIEW REALTIME (SAMA SEPERTI SHOW) --}}
-            <div class="pt-6 border-t border-gray-200">
-                <h2 class="text-sm font-semibold text-gray-700 mb-3">Preview Realtime</h2>
+            {{-- Preview Realtime --}}
+            <div class="pt-6 border-t border-[#ECEAE4]">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
+                    Preview Realtime
+                </h2>
 
-                <div class="bg-white rounded-xl overflow-hidden border border-gray-200">
-
-                    {{-- HERO --}}
-                    <div class="relative w-full h-[220px] bg-gradient-to-b from-gray-900 via-gray-700 to-gray-500">
+                <div class="bg-white rounded-2xl overflow-hidden border border-[#ECEAE4]">
+                    <div class="relative w-full h-[220px] bg-[#141414]">
                         <img id="previewHero"
-                             class="w-full h-full object-cover opacity-30 hidden"
+                             class="w-full h-full object-cover opacity-50 hidden"
                              alt="Preview Hero">
 
-                        <div class="absolute inset-0 flex items-end">
+                        <div class="absolute inset-0 flex items-end bg-gradient-to-t from-[#141414]/90 via-[#141414]/40 to-transparent">
                             <div class="px-6 pb-6">
                                 <h3 id="previewTitle" class="text-2xl font-bold text-white">
                                     Judul berita...
                                 </h3>
-                                <p class="text-gray-100 text-sm mt-1">
+                                <p class="text-white/80 text-xs mt-1.5 inline-flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
                                     {{ now()->translatedFormat('d F Y') }}
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    {{-- CONTENT --}}
                     <div class="p-6">
-                        <div id="previewTop" class="content-prose text-gray-800 leading-relaxed text-justify"></div>
+                        <div id="previewTop" class="content-prose text-gray-700 leading-relaxed text-justify text-sm"></div>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-8 items-start">
-                            <div id="previewMid" class="content-prose text-gray-800 leading-relaxed text-justify"></div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6 items-start">
+                            <div id="previewMid" class="content-prose text-gray-700 leading-relaxed text-justify text-sm"></div>
 
-                            <div class="rounded-xl overflow-hidden shadow-lg bg-white">
-                                <img id="previewSideImg" class="w-full h-[260px] object-cover hidden" alt="Preview Side">
-                                <div id="previewSideEmpty" class="w-full h-[260px] bg-gray-200"></div>
+                            <div class="rounded-2xl overflow-hidden border border-[#ECEAE4] bg-[#F7F6F2]">
+                                <img id="previewSideImg" class="w-full h-[240px] object-cover hidden" alt="Preview Side">
+                                <div id="previewSideEmpty" class="w-full h-[240px] bg-[#F7F6F2] flex items-center justify-center text-gray-300">
+                                    <i class="bi bi-image text-3xl"></i>
+                                </div>
                             </div>
                         </div>
 
-                        <div id="previewRest" class="content-prose text-gray-800 leading-relaxed text-justify mt-8"></div>
+                        <div id="previewRest" class="content-prose text-gray-700 leading-relaxed text-justify text-sm mt-6"></div>
                     </div>
                 </div>
             </div>
 
             {{-- Featured --}}
-            <div class="pt-4 border-t border-gray-200">
+            <div class="pt-4 border-t border-[#ECEAE4]">
                 <div class="flex items-start gap-3">
                     <input type="checkbox"
                            name="featured"
                            value="1"
                            id="featured"
                            {{ $featuredCount >= 3 ? 'disabled' : '' }}
-                           class="mt-1 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                           class="mt-1 rounded border-gray-300 text-[#F5B800] focus:ring-[#F5B800]">
                     <div class="flex-1">
-                        <label for="featured" class="text-sm font-medium text-gray-700 cursor-pointer">
+                        <label for="featured" class="text-sm font-semibold text-[#141414] cursor-pointer">
                             Tampilkan di halaman utama
                         </label>
                         <p class="text-xs text-gray-500 mt-1">
                             Berita yang ditampilkan:
-                            <span class="font-semibold {{ $featuredCount >= 3 ? 'text-red-600' : 'text-teal-600' }}">
+                            <span class="font-bold {{ $featuredCount >= 3 ? 'text-rose-600' : 'text-[#D9A000]' }}">
                                 {{ $featuredCount }}/3
                             </span>
                         </p>
                         @if($featuredCount >= 3)
-                            <p class="text-xs text-red-600 mt-1">
+                            <p class="text-xs text-rose-600 mt-1">
                                 Maksimal 3 berita sudah tercapai. Nonaktifkan berita lain terlebih dahulu.
                             </p>
                         @endif
@@ -209,7 +210,7 @@
             {{-- Submit --}}
             <div class="pt-4">
                 <button type="submit"
-                        class="w-full py-3.5 bg-teal-700 text-white text-sm font-semibold rounded-lg hover:bg-teal-800 transition-colors shadow-sm">
+                        class="w-full py-3.5 bg-[#F5B800] hover:bg-[#141414] text-[#141414] hover:text-white text-sm font-bold rounded-xl transition-colors shadow-sm">
                     Tambah Data
                 </button>
             </div>
@@ -218,48 +219,36 @@
     </div>
 </div>
 
-{{-- =========================
-     ✅ MODAL VALIDASI FORM (NO X)
-========================= --}}
-<div id="beritaInvalidModal"
-     class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
-    {{-- backdrop --}}
-    <div class="absolute inset-0 bg-black/50" data-close-berita-modal></div>
+{{-- Modal Validasi Form --}}
+<div id="beritaInvalidModal" class="fixed inset-0 z-[9999] hidden items-center justify-center px-4">
+    <div class="absolute inset-0 bg-[#141414]/60 backdrop-blur-sm" data-close-berita-modal></div>
 
-    {{-- modal box --}}
-    <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
-            <h3 class="text-base font-semibold text-gray-900">Form belum lengkap</h3>
+    <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-[#ECEAE4] overflow-hidden">
+        <div class="px-6 py-4 border-b border-[#ECEAE4] bg-[#F7F6F2]">
+            <h3 class="text-base font-bold text-[#141414]">Form belum lengkap</h3>
         </div>
 
         <div class="p-6">
             <div class="flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-yellow-100 flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M12 9v2m0 4h.01M5.07 19H18.93c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
-                    </svg>
+                <div class="w-11 h-11 rounded-xl bg-[#F5B800]/20 flex items-center justify-center shrink-0">
+                    <i class="bi bi-exclamation-triangle-fill text-[#D9A000] text-lg"></i>
                 </div>
 
                 <div class="min-w-0 w-full">
                     <p class="text-sm text-gray-700 leading-relaxed">
                         Ada beberapa field yang wajib diisi sebelum submit:
                     </p>
-
-                    <ul id="beritaInvalidList" class="mt-3 space-y-2 text-sm text-gray-700">
-                        {{-- diisi via JS --}}
-                    </ul>
-
-                    <p class="text-xs text-gray-500 mt-4">
-                        Isi dulu datanya, baru klik tombol <span class="font-semibold">Tambah Data</span>.
+                    <ul id="beritaInvalidList" class="mt-3 space-y-2 text-sm text-gray-700"></ul>
+                    <p class="text-xs text-gray-400 mt-4">
+                        Isi dulu datanya, baru klik tombol <span class="font-semibold text-[#141414]">Tambah Data</span>.
                     </p>
                 </div>
             </div>
         </div>
 
-        <div class="px-6 py-4 border-t border-gray-200 bg-white flex justify-end">
+        <div class="px-6 py-4 border-t border-[#ECEAE4] bg-[#F7F6F2] flex justify-end">
             <button type="button"
-                    class="px-5 py-2.5 rounded-lg text-sm font-medium bg-gray-900 hover:bg-gray-800 text-white transition-colors"
+                    class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#141414] hover:bg-[#F5B800] text-white hover:text-[#141414] transition-colors"
                     data-close-berita-modal>
                 Oke
             </button>
@@ -269,7 +258,6 @@
 
 @push('scripts')
 <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
-
 <script>
 const toolbarOptions = [
   [{ header: [1, 2, 3, false] }],
@@ -285,11 +273,9 @@ const quill = new Quill('#editor', {
   placeholder: 'Tulis isi berita...'
 });
 
-// ===== split paragraf untuk preview (samain show) =====
 function splitHtmlIntoParts(html) {
   const wrap = document.createElement('div');
   wrap.innerHTML = (html || '').trim();
-
   const ps = Array.from(wrap.querySelectorAll('p'))
     .filter(p => {
       const text = (p.textContent || '').replace(/\u00A0/g,' ').trim();
@@ -297,59 +283,41 @@ function splitHtmlIntoParts(html) {
       return text.length > 0 && !onlyBr;
     })
     .map(p => p.outerHTML);
-
-  const top  = ps[0] || '';
-  const mid  = (ps[1] || '') + (ps[2] || '');
-  const rest = ps.length > 3 ? ps.slice(3).join('') : '';
-
-  return { top, mid, rest };
+  return { top: ps[0] || '', mid: (ps[1] || '') + (ps[2] || ''), rest: ps.length > 3 ? ps.slice(3).join('') : '' };
 }
 
 function updatePreviewFromHtml(html) {
   const { top, mid, rest } = splitHtmlIntoParts(html);
-
-  document.getElementById('previewTop').innerHTML =
-    top || '<p class="text-gray-400 text-sm">Isi berita akan muncul di sini...</p>';
-
+  document.getElementById('previewTop').innerHTML = top || '<p class="text-gray-400 text-sm">Isi berita akan muncul di sini...</p>';
   document.getElementById('previewMid').innerHTML = mid || '';
   document.getElementById('previewRest').innerHTML = rest || '';
 }
 
 function updatePreviewText() {
-  const title = document.getElementById('titleInput').value || 'Judul berita...';
-  document.getElementById('previewTitle').textContent = title;
-
+  document.getElementById('previewTitle').textContent = document.getElementById('titleInput').value || 'Judul berita...';
   const html = quill.root.innerHTML.trim();
-  const hasText = quill.getText().trim().length > 0;
-
-  updatePreviewFromHtml(hasText ? html : '');
+  updatePreviewFromHtml(quill.getText().trim().length > 0 ? html : '');
 }
 
 document.getElementById('titleInput').addEventListener('input', updatePreviewText);
 quill.on('text-change', updatePreviewText);
 
-// ===== preview dropzone kecil (UI upload awal) =====
 function previewImageBox(input, boxId) {
   const box = document.getElementById(boxId);
   if (input.files && input.files[0]) {
     const reader = new FileReader();
     reader.onload = (e) => {
-      box.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover rounded-lg" alt="Preview">`;
+      box.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover" alt="Preview">`;
     };
     reader.readAsDataURL(input.files[0]);
   }
 }
 
-// ===== preview hero/side (SAMAIN show) =====
 function setHeroFromFile(file) {
   const hero = document.getElementById('previewHero');
   if (!file) return;
-
   const r = new FileReader();
-  r.onload = (e) => {
-    hero.src = e.target.result;
-    hero.classList.remove('hidden');
-  };
+  r.onload = (e) => { hero.src = e.target.result; hero.classList.remove('hidden'); };
   r.readAsDataURL(file);
 }
 
@@ -357,31 +325,21 @@ function setSideFromFile(file) {
   const img = document.getElementById('previewSideImg');
   const empty = document.getElementById('previewSideEmpty');
   if (!file) return;
-
   const r = new FileReader();
-  r.onload = (e) => {
-    img.src = e.target.result;
-    img.classList.remove('hidden');
-    empty.classList.add('hidden');
-  };
+  r.onload = (e) => { img.src = e.target.result; img.classList.remove('hidden'); empty.classList.add('hidden'); };
   r.readAsDataURL(file);
 }
 
 function handlePickLandscape(input) {
   previewImageBox(input, 'previewLandscape');
-  const file = input.files && input.files[0] ? input.files[0] : null;
-  setHeroFromFile(file);
+  setHeroFromFile(input.files?.[0] || null);
 }
 
 function handlePickSquare(input) {
   previewImageBox(input, 'previewSquare');
-  const file = input.files && input.files[0] ? input.files[0] : null;
-  setSideFromFile(file);
+  setSideFromFile(input.files?.[0] || null);
 }
 
-// ============================
-// ✅ MODAL VALIDATION (NO ALERT)
-// ============================
 const beritaForm = document.getElementById('beritaForm');
 const modal = document.getElementById('beritaInvalidModal');
 const list = document.getElementById('beritaInvalidList');
@@ -391,13 +349,9 @@ function openModal(missing) {
   missing.forEach(item => {
     const li = document.createElement('li');
     li.className = 'flex items-start gap-2';
-    li.innerHTML = `
-      <span class="mt-0.5 w-5 h-5 rounded-full bg-yellow-100 text-yellow-700 flex items-center justify-center text-xs font-bold">!</span>
-      <span>${item}</span>
-    `;
+    li.innerHTML = `<span class="mt-0.5 w-5 h-5 rounded-full bg-[#F5B800]/20 text-[#9A6F00] flex items-center justify-center text-xs font-bold">!</span><span>${item}</span>`;
     list.appendChild(li);
   });
-
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   document.body.style.overflow = 'hidden';
@@ -409,29 +363,16 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
-modal.addEventListener('click', (e) => {
-  if (e.target.matches('[data-close-berita-modal]')) closeModal();
-});
+modal.addEventListener('click', (e) => { if (e.target.matches('[data-close-berita-modal]')) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) { e.preventDefault(); closeModal(); } });
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-    e.preventDefault();
-    closeModal();
-  }
-});
-
-// ===== SUBMIT SYNC + VALIDATION =====
 beritaForm.addEventListener('submit', function(e) {
   document.getElementById('description').value = quill.root.innerHTML;
-
   const missing = [];
-
   const title = (document.getElementById('titleInput')?.value || '').trim();
   const hasDesc = quill.getText().trim().length > 0;
-
   const photoLandscape = document.getElementById('photoLandscape');
   const photoSquare = document.getElementById('photoSquare');
-
   const fileLand = photoLandscape?.files?.[0] ?? null;
   const fileSq = photoSquare?.files?.[0] ?? null;
 
@@ -443,17 +384,10 @@ beritaForm.addEventListener('submit', function(e) {
   if (missing.length > 0) {
     e.preventDefault();
     openModal(missing);
-
-    // optional: fokus otomatis ke yg pertama kosong
     if (!title) document.getElementById('titleInput')?.focus();
     else if (!hasDesc) quill.focus();
-    else if (!fileLand) photoLandscape?.focus();
-    else if (!fileSq) photoSquare?.focus();
-
     return false;
   }
-
-  // client error desc label (kalau masih dipake)
   document.getElementById('descClientError').classList.add('hidden');
 });
 

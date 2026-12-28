@@ -15,7 +15,7 @@ class AuthController extends Controller
     public function login(Request $req)
     {
         $credentials = $req->validate([
-            'email' => ['required','email'],
+            'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
@@ -23,8 +23,12 @@ class AuthController extends Controller
             $req->session()->regenerate();
             // redirect berdasarkan role
             $user = Auth::user();
-            if($user->role === 'admin') {
+            if ($user->role === 'admin') {
                 return redirect()->intended(route('admin.dashboard'));
+            }
+            if ($user->role === 'alumni') {
+                Auth::logout();
+                return back()->withErrors(['username' => 'Akun alumni sudah dinonaktifkan untuk login.']);
             }
             return redirect()->intended(route('user.dashboard'));
         }

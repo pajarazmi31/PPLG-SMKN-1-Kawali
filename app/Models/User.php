@@ -15,6 +15,7 @@ class User extends Authenticatable
         'username', // NIS / username login
         'nama',
         'kelas',
+        'tahun_lulus',
         'email',
         'password',
         'role',
@@ -35,6 +36,11 @@ class User extends Authenticatable
     public function isSiswa()
     {
         return $this->role === 'siswa';
+    }
+
+    public function isAlumni()
+    {
+        return $this->role === 'alumni';
     }
 
   

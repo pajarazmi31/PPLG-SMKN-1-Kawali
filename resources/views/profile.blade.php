@@ -23,17 +23,16 @@ $facilityList = $facilities ?? collect();
 
 @section('content')
 
-{{-- HERO SECTION (Menyatu dengan Navbar Transparan di app.blade.php) --}}
-<section id="hero-section" data-hero="true" class="hero-profile relative rounded-3xl overflow-hidden mb-20 shadow-2xl">
+{{-- HERO SECTION --}}
+<section id="hero-section" data-hero="true" class="hero-profile relative rounded-3xl overflow-hidden mb-20 shadow-2xl bg-[#141414]">
     <img src="{{ $profileImage }}"
         alt="Profil Jurusan PPLG"
         class="absolute inset-0 w-full h-full object-cover object-center hero-kenburns">
 
-    <div class="hero-blue-overlay absolute inset-0"></div>
+    <div class="hero-amber-overlay absolute inset-0"></div>
 
     <div class="relative z-10 flex flex-col justify-center items-center h-full px-6 md:px-14 pt-32 md:pt-44 pb-12 md:pb-16">
         <div class="w-full max-w-3xl mx-auto text-center text-white hero-slide-up">
-
             <h1 class="text-3xl sm:text-5xl md:text-[52px] font-bold leading-[1.12] tracking-[-0.03em] mb-4 hero-title-shadow">
                 Profil Jurusan Pengembangan Perangkat Lunak dan Gim
             </h1>
@@ -45,15 +44,13 @@ $facilityList = $facilities ?? collect();
     </div>
 </section>
 
-{{-- 1. SEJARAH JURUSAN (Horizontal Timeline Staggered seperti Referensi) --}}
+{{-- 1. SEJARAH JURUSAN --}}
 @php
-// Jika nanti ada data $histories / $timelines dari database, otomatis dipakai.
-// Jika belum, gunakan data default berikut sebagai contoh tampilan.
 $sejarahList = $histories ?? collect([
 (object) [
 'year' => '2007',
 'image' => 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80&auto=format&fit=crop',
-'offset' => 'top', // naik
+'offset' => 'top',
 'points' => [
 'Pembentukan awal kompetensi keahlian bidang teknologi informasi di SMKN 1 Kawali.',
 'Fokus utama pada pengenalan perangkat lunak, algoritma dasar, dan jaringan komputer.',
@@ -63,7 +60,7 @@ $sejarahList = $histories ?? collect([
 (object) [
 'year' => '2013',
 'image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80&auto=format&fit=crop',
-'offset' => 'bottom', // turun
+'offset' => 'bottom',
 'points' => [
 'Resmi menggunakan kurikulum Rekayasa Perangkat Lunak (RPL) dengan laboratorium komputer yang diperbarui.',
 ],
@@ -71,7 +68,7 @@ $sejarahList = $histories ?? collect([
 (object) [
 'year' => '2018',
 'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80&auto=format&fit=crop',
-'offset' => 'top', // naik
+'offset' => 'top',
 'points' => [
 'Memperkuat kerja sama dengan Dunia Usaha dan Dunia Industri (DUDI) untuk program PKL siswa.',
 'Penerapan pembelajaran berbasis proyek nyata (Project Based Learning).',
@@ -80,7 +77,7 @@ $sejarahList = $histories ?? collect([
 (object) [
 'year' => '2022',
 'image' => 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80&auto=format&fit=crop',
-'offset' => 'bottom', // turun
+'offset' => 'bottom',
 'points' => [
 'Transformasi resmi dari RPL menjadi Pengembangan Perangkat Lunak dan Gim (PPLG) sesuai Kurikulum Merdeka.',
 ],
@@ -88,7 +85,7 @@ $sejarahList = $histories ?? collect([
 (object) [
 'year' => '2026',
 'image' => 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80&auto=format&fit=crop',
-'offset' => 'top', // naik
+'offset' => 'top',
 'points' => [
 'Terus berinovasi mencetak talenta digital di bidang Web, Mobile App, UI/UX, dan Game Development.',
 'Aktif menampilkan berbagai karya unggulan siswa melalui portal resmi jurusan.',
@@ -98,14 +95,12 @@ $sejarahList = $histories ?? collect([
 @endphp
 
 <section id="sejarah" class="mb-24 scroll-animate">
-    {{-- Header Section --}}
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] leading-[1.15] text-gray-900 m-0">
-                Sejarah Jurusan
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] leading-[1.15] text-[#141414] m-0">
+                Sejarah <span class="text-[#F5B800]">Jurusan</span>
             </h2>
-            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900 mb-3">
-                
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#141414] mt-2">
                 Pengembangan Perangkat Lunak dan Gim (PPLG)
             </span>
         </div>
@@ -115,7 +110,6 @@ $sejarahList = $histories ?? collect([
         </p>
     </div>
 
-    {{-- Horizontal Timeline Container --}}
     <div class="relative -mx-4 px-4 sm:mx-0 sm:px-0">
         <div class="flex gap-5 sm:gap-6 overflow-x-auto pb-6 no-scrollbar snap-x snap-mandatory items-start">
             @foreach($sejarahList as $index => $item)
@@ -128,29 +122,25 @@ $sejarahList = $histories ?? collect([
             @endphp
 
             <div class="group shrink-0 w-[230px] sm:w-[250px] lg:w-[260px] snap-start flex flex-col {{ $isDown ? 'mt-16 sm:mt-24' : 'mt-0' }}">
-                {{-- Foto Vertikal + Angka Tahun Besar di Bawah (Ukuran Seragam) --}}
-                <div class="relative w-full aspect-[3/4] overflow-hidden rounded-[10px] bg-[#0B0F17] mb-4 shadow-md">
+                <div class="relative w-full aspect-[3/4] overflow-hidden rounded-[10px] bg-[#141414] mb-4 shadow-md">
                     @if($imgUrl)
                     <img src="{{ $imgUrl }}"
                         alt="Sejarah PPLG {{ $item->year }}"
                         class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
                     @endif
 
-                    {{-- Overlay Gradien Bawah agar angka tahun selalu jelas --}}
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#141414]/85 via-black/15 to-transparent"></div>
 
-                    {{-- Angka Tahun Besar --}}
-                    <span class="absolute bottom-3 left-4 text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-white leading-none select-none group-hover:text-[#E6FF66] transition-colors duration-300">
+                    <span class="absolute bottom-3 left-4 text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-white leading-none select-none group-hover:text-[#F5B800] transition-colors duration-300">
                         {{ $item->year }}
                     </span>
                 </div>
 
-                {{-- Poin-poin Penjelasan di Bawah Foto --}}
                 @if(!empty($points))
                 <ul class="space-y-2.5 m-0 p-0 list-none">
                     @foreach($points as $point)
                     <li class="flex items-start gap-2 text-xs leading-relaxed text-gray-600">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#075EA8] mt-1.5 shrink-0"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800] mt-1.5 shrink-0"></span>
                         <span>{{ $point }}</span>
                     </li>
                     @endforeach
@@ -166,32 +156,32 @@ $sejarahList = $histories ?? collect([
 <section id="visi-misi" class="mb-20 scroll-animate">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900 mb-3">
-                <span class="w-2 h-2 rounded-full bg-[#075EA8]"></span>
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#141414] mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#F5B800]"></span>
                 Arah &amp; Komitmen
             </span>
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-gray-900 m-0">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#141414] m-0">
                 Visi &amp; Misi Jurusan
             </h2>
         </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {{-- VISI (Putih) --}}
-        <div class="group bg-white border border-gray-100 rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 hover:border-[#075EA8]/20 transition-all duration-300">
+        {{-- VISI (Putih Bersih) --}}
+        <div class="group bg-white border border-[#ECEAE4] rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 hover:border-[#F5B800] transition-all duration-300">
             <div>
                 <div class="flex items-center justify-between mb-6">
-                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#075EA8]/10 text-[#075EA8]">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#F5B800]/15 text-[#141414]">
                         01 / Visi
                     </span>
-                    <div class="w-11 h-11 rounded-full bg-[#075EA8]/10 text-[#075EA8] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                    <div class="w-11 h-11 rounded-full bg-[#F5B800]/15 text-[#D9A000] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                         </svg>
                     </div>
                 </div>
-                <h3 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Visi</h3>
+                <h3 class="text-2xl font-bold tracking-tight text-[#141414] mb-3">Visi</h3>
                 <div class="text-gray-600 text-sm sm:text-base leading-relaxed">
                     @if(!empty($profile?->vision))
                     {!! $profile->vision !!}
@@ -202,21 +192,22 @@ $sejarahList = $histories ?? collect([
             </div>
         </div>
 
-        {{-- MISI (Neon Lime - Aksen khas Home) --}}
-        <div class="group bg-[#E6FF66] rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 transition-all duration-300">
+        {{-- MISI (Kuning Amber Cerah) --}}
+        <div class="group rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 transition-all duration-300"
+            style="background: linear-gradient(145deg, #FFC928 0%, #F5B800 58%, #E6A800 100%);">
             <div>
                 <div class="flex items-center justify-between mb-6">
-                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gray-900/10 text-gray-900">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#141414]/10 text-[#141414]">
                         02 / Misi
                     </span>
-                    <div class="w-11 h-11 rounded-full bg-gray-900 text-[#E6FF66] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                    <div class="w-11 h-11 rounded-full bg-[#141414] text-[#F5B800] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                         </svg>
                     </div>
                 </div>
-                <h3 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Misi</h3>
-                <div class="text-gray-900/85 text-sm sm:text-base leading-relaxed">
+                <h3 class="text-2xl font-bold tracking-tight text-[#141414] mb-3">Misi</h3>
+                <div class="text-[#141414]/85 text-sm sm:text-base leading-relaxed">
                     @if(!empty($profile?->mission))
                     {!! $profile->mission !!}
                     @else
@@ -230,37 +221,35 @@ $sejarahList = $histories ?? collect([
 
 {{-- 3. SAMBUTAN KEPALA PROGRAM KEAHLIAN --}}
 <section id="sambutan" class="mb-20 scroll-animate">
-    <div class="bg-[#0B0F17] text-white rounded-3xl overflow-hidden shadow-xl border border-white/10">
+    <div class="bg-[#141414] text-white rounded-3xl overflow-hidden shadow-xl border border-white/10">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {{-- Foto Kepala Program --}}
             <div class="lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] lg:min-h-full">
                 @if($kaprogPhoto)
                 <img src="{{ $kaprogPhoto }}"
                     alt="{{ $profile?->head_name ?? 'Kepala Program Keahlian PPLG' }}"
                     class="absolute inset-0 w-full h-full object-cover object-top">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F17] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0B0F17]"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#141414]"></div>
                 @else
                 <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center"
-                    style="background: linear-gradient(135deg, #075EA8 0%, #0B0F17 100%);">
-                    <div class="w-24 h-24 rounded-full bg-[#E6FF66]/15 border-2 border-[#E6FF66]/40 flex items-center justify-center text-[#E6FF66] text-4xl font-bold mb-4">
+                    style="background: linear-gradient(145deg, #FFC928 0%, #F5B800 58%, #E6A800 100%);">
+                    <div class="w-24 h-24 rounded-full bg-[#141414] flex items-center justify-center text-[#F5B800] text-4xl font-bold mb-4 shadow-md">
                         {{ strtoupper(substr($profile?->head_name ?? 'K', 0, 1)) }}
                     </div>
-                    <span class="text-xs font-semibold uppercase tracking-widest text-white/70">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#141414]/80">
                         Kepala Program Keahlian
                     </span>
                 </div>
                 @endif
             </div>
 
-            {{-- Teks Sambutan --}}
             <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
-                <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6FF66] mb-4">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#E6FF66]"></span>
+                <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5B800] mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
                     Sambutan Kepala Program Keahlian
                 </span>
 
                 <div class="relative mb-6">
-                    <svg class="w-8 h-8 text-[#E6FF66]/25 mb-3" fill="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-8 h-8 text-[#F5B800]/30 mb-3" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
                     <div class="text-white/85 text-sm sm:text-base leading-[1.8]">
@@ -276,7 +265,7 @@ $sejarahList = $histories ?? collect([
                     <h3 class="text-lg font-bold text-white m-0">
                         {{ $profile?->head_name ?? 'Kepala Program Keahlian PPLG' }}
                     </h3>
-                    <p class="text-xs text-[#E6FF66] font-medium mt-1 m-0">
+                    <p class="text-xs text-[#F5B800] font-medium mt-1 m-0">
                         {{ $profile?->head_title ?? 'Kepala Program Keahlian PPLG' }}
                     </p>
                 </div>
@@ -289,11 +278,11 @@ $sejarahList = $histories ?? collect([
 <section id="guru" class="mb-20 scroll-animate">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-8 items-end">
         <div class="lg:col-span-6">
-            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900 mb-3">
-                <span class="w-2 h-2 rounded-full bg-[#075EA8]"></span>
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#141414] mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#F5B800]"></span>
                 Tim Pengajar
             </span>
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-gray-900 m-0">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#141414] m-0">
                 {{ $profile?->staff_title ?? 'Guru Jurusan PPLG' }}
             </h2>
         </div>
@@ -307,23 +296,23 @@ $sejarahList = $histories ?? collect([
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($staffs ?? [] as $staff)
-        <article class="group relative rounded-3xl overflow-hidden bg-[#0B0F17] aspect-[3/4] min-h-[340px] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+        <article class="group relative rounded-3xl overflow-hidden bg-[#141414] aspect-[3/4] min-h-[340px] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
             @if($staff->photo)
             <img src="{{ Storage::url($staff->photo) }}"
                 alt="{{ $staff->name }}"
                 class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414]/95 via-black/30 to-transparent"></div>
             @else
             <div class="absolute inset-0 flex items-center justify-center"
-                style="background: linear-gradient(135deg, #075EA8 0%, #0B0F17 100%);">
-                <span class="text-[#E6FF66] font-bold text-6xl transition-transform duration-500 group-hover:scale-110">
+                style="background: linear-gradient(145deg, #F5B800 0%, #141414 100%);">
+                <span class="text-white font-bold text-6xl transition-transform duration-500 group-hover:scale-110">
                     {{ strtoupper(substr($staff->name, 0, 1)) }}
                 </span>
             </div>
             @endif
 
             <div class="relative z-10 h-full flex flex-col justify-end p-6 text-white">
-                <span class="inline-block w-fit text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-[#E6FF66] mb-2.5">
+                <span class="inline-block w-fit text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#141414]/65 backdrop-blur-sm border border-white/15 text-[#F5B800] mb-2.5">
                     {{ $staff->position ?? 'Guru PPLG' }}
                 </span>
                 <h3 class="text-lg font-bold tracking-tight leading-snug m-0">
@@ -332,14 +321,14 @@ $sejarahList = $histories ?? collect([
             </div>
         </article>
         @empty
-        <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-gray-100 shadow-sm text-gray-500 text-sm">
+        <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-[#ECEAE4] shadow-sm text-gray-500 text-sm">
             Belum ada data guru. Silakan tambahkan dari halaman admin.
         </div>
         @endforelse
     </div>
 </section>
 
-{{-- 5. FASILITAS JURUSAN (Full-Width Auto-Scroll Slider) --}}
+{{-- 5. FASILITAS JURUSAN --}}
 @php
 $sliderFacilities = ($facilityList && $facilityList->isNotEmpty())
 ? $facilityList->values()->map(function ($facility) {
@@ -374,14 +363,13 @@ return (object) [
 @endphp
 
 <section id="fasilitas" class="mb-20 scroll-animate">
-    {{-- Header Section --}}
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-8 items-end">
         <div class="lg:col-span-6">
-            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-gray-900 mb-3">
-                <span class="w-2 h-2 rounded-full bg-[#075EA8]"></span>
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#141414] mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#F5B800]"></span>
                 Sarana &amp; Prasarana
             </span>
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-gray-900 m-0">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#141414] m-0">
                 {{ $profile?->facility_title ?? 'Fasilitas Jurusan' }}
             </h2>
         </div>
@@ -393,11 +381,9 @@ return (object) [
         </div>
     </div>
 
-    {{-- Full-Width Auto-Scroll Slider --}}
-    <div class="relative w-full overflow-hidden rounded-3xl shadow-xl bg-[#0B0F17] group"
+    <div class="relative w-full overflow-hidden rounded-3xl shadow-xl bg-[#141414] group"
         id="facility-slider-wrapper">
 
-        {{-- Track Slide (Menyamping) --}}
         <div id="facility-slider-track"
             class="flex transition-transform duration-700 ease-in-out">
             @foreach($sliderFacilities as $index => $f)
@@ -406,14 +392,12 @@ return (object) [
                     alt="{{ $f->title }}"
                     class="w-full h-full object-cover object-center">
 
-                {{-- Overlay Gradien agar teks selalu terbaca --}}
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#141414]/90 via-black/35 to-black/10"></div>
 
-                {{-- Info Fasilitas di Bawah Kiri --}}
                 <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-10 md:p-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div class="max-w-2xl text-white">
-                        <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 text-[#E6FF66] mb-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#E6FF66]"></span>
+                        <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#141414]/65 backdrop-blur-sm border border-white/15 text-[#F5B800] mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#F5B800]"></span>
                             {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }} / {{ str_pad($sliderFacilities->count(), 2, '0', STR_PAD_LEFT) }}
                         </span>
                         <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-2 m-0">
@@ -428,12 +412,11 @@ return (object) [
             @endforeach
         </div>
 
-        {{-- Tombol Panah Kiri & Kanan (Muncul saat di-hover di desktop) --}}
         @if($sliderFacilities->count() > 1)
         <button type="button"
             onclick="moveFacilitySlide(-1)"
             aria-label="Sebelumnya"
-            class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-[#E6FF66] text-white hover:text-gray-900 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 cursor-pointer">
+            class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#141414]/55 hover:bg-[#F5B800] text-white hover:text-[#141414] backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 cursor-pointer">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
@@ -442,19 +425,18 @@ return (object) [
         <button type="button"
             onclick="moveFacilitySlide(1)"
             aria-label="Berikutnya"
-            class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/40 hover:bg-[#E6FF66] text-white hover:text-gray-900 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 cursor-pointer">
+            class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#141414]/55 hover:bg-[#F5B800] text-white hover:text-[#141414] backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 cursor-pointer">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
         </button>
 
-        {{-- Indikator Dots di Bawah Kanan --}}
         <div class="absolute bottom-6 right-6 sm:bottom-10 sm:right-10 md:right-14 flex items-center gap-2 z-10">
             @foreach($sliderFacilities as $index => $f)
             <button type="button"
                 onclick="goToFacilitySlide({{ $index }})"
                 aria-label="Slide {{ $index + 1 }}"
-                class="facility-dot h-2 rounded-full transition-all duration-300 cursor-pointer border-0 {{ $index === 0 ? 'w-8 bg-[#E6FF66]' : 'w-2 bg-white/50 hover:bg-white' }}">
+                class="facility-dot h-2 rounded-full transition-all duration-300 cursor-pointer border-0 {{ $index === 0 ? 'w-8 bg-[#F5B800]' : 'w-2 bg-white/50 hover:bg-white' }}">
             </button>
             @endforeach
         </div>
@@ -462,7 +444,6 @@ return (object) [
     </div>
 </section>
 
-{{-- Script Auto-Scroll Slider Fasilitas --}}
 <script>
     (function() {
         const track = document.getElementById('facility-slider-track');
@@ -473,16 +454,16 @@ return (object) [
         const totalSlides = track.children.length;
         let currentIndex = 0;
         let autoScrollTimer = null;
-        const intervalMs = 4000; // Otomatis geser setiap 4 detik
+        const intervalMs = 4000;
 
         function updateSlider() {
             track.style.transform = `translateX(-${currentIndex * 100}%)`;
             dots.forEach((dot, idx) => {
                 if (idx === currentIndex) {
-                    dot.classList.add('w-8', 'bg-[#E6FF66]');
+                    dot.classList.add('w-8', 'bg-[#F5B800]');
                     dot.classList.remove('w-2', 'bg-white/50');
                 } else {
-                    dot.classList.remove('w-8', 'bg-[#E6FF66]');
+                    dot.classList.remove('w-8', 'bg-[#F5B800]');
                     dot.classList.add('w-2', 'bg-white/50');
                 }
             });
@@ -512,7 +493,6 @@ return (object) [
             startTimer();
         }
 
-        // Jeda auto-scroll saat mouse diarahkan ke gambar
         if (wrapper) {
             wrapper.addEventListener('mouseenter', () => clearInterval(autoScrollTimer));
             wrapper.addEventListener('mouseleave', startTimer);
@@ -524,25 +504,13 @@ return (object) [
 
 <style>
     @keyframes kenBurns {
-        from {
-            transform: scale(1);
-        }
-
-        to {
-            transform: scale(1.08);
-        }
+        from { transform: scale(1); }
+        to { transform: scale(1.08); }
     }
 
     @keyframes slideUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .hero-profile {
@@ -558,14 +526,14 @@ return (object) [
     }
 
     .hero-title-shadow {
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
     }
 
-    .hero-blue-overlay {
+    .hero-amber-overlay {
         background: linear-gradient(180deg,
-                rgba(7, 94, 168, 0.92) 0%,
-                rgba(14, 116, 194, 0.72) 45%,
-                rgba(14, 116, 194, 0.25) 100%);
+                rgba(20, 20, 20, 0.86) 0%,
+                rgba(20, 20, 20, 0.56) 52%,
+                rgba(245, 184, 0, 0.28) 100%);
     }
 
     .scroll-animate {

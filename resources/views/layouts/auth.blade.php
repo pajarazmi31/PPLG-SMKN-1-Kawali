@@ -24,234 +24,319 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f5f5f5;
+            background-color: #F7F6F2;
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(245, 184, 0, 0.14) 0%, transparent 35%),
+                radial-gradient(circle at 100% 100%, rgba(245, 184, 0, 0.12) 0%, transparent 35%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            color: #141414;
         }
 
         .login-container {
             display: flex;
             width: 100%;
-            max-width: 900px;
-            /* Diperkecil dari 1200px */
-            min-height: 500px;
-            /* Diperkecil dari 600px */
-            background: white;
+            max-width: 920px;
+            min-height: 520px;
+            background: #FFFFFF;
             border-radius: 20px;
-            /* Diperkecil dari 24px */
             overflow: hidden;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, .08);
-            /* Shadow lebih subtle */
+            box-shadow: 0 20px 55px rgba(20, 20, 20, 0.08);
+            border: 1px solid #ECEAE4;
         }
 
+        /* Panel Kiri - Bersih Putih */
         .login-left {
             flex: 1;
-            padding: 40px;
-            /* Diperkecil dari 60px */
+            padding: 44px 42px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .logo-section {
             display: flex;
             align-items: center;
             gap: 10px;
-            /* Diperkecil dari 12px */
             margin-bottom: 30px;
-            /* Diperkecil dari 40px */
         }
 
         .logo-section img {
-            width: 40px;
-            /* Diperkecil dari 48px */
-            height: 40px;
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
         }
 
         .logo-section h1 {
-            font-size: 20px;
-            /* Diperkecil dari 24px */
-            font-weight: 700;
-            color: #1a1a1a;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #141414;
             margin: 0;
         }
 
+        .logo-section h1 span {
+            color: #E0A800;
+        }
+
         .login-header h2 {
-            font-size: 26px;
-            /* Diperkecil dari 32px */
-            font-weight: 700;
-            color: #1a1a1a;
+            font-size: 28px;
+            font-weight: 800;
+            color: #141414;
             margin-bottom: 6px;
-            /* Diperkecil dari 8px */
+            letter-spacing: -0.3px;
+        }
+
+        .login-header h2 span {
+            color: #F5B800;
         }
 
         .login-header p {
-            font-size: 14px;
-            /* Diperkecil dari 15px */
-            color: #6b7280;
-            margin-bottom: 30px;
-            /* Diperkecil dari 40px */
+            font-size: 13.5px;
+            color: #6B7280;
+            margin-bottom: 28px;
         }
 
         .form-group {
-            margin-bottom: 20px;
-            /* Diperkecil dari 24px */
+            margin-bottom: 18px;
         }
 
         .form-group label {
             display: block;
-            font-size: 13px;
-            /* Diperkecil dari 14px */
+            font-size: 12.5px;
             font-weight: 600;
-            color: #374151;
-            margin-bottom: 6px;
-            /* Diperkecil dari 8px */
+            color: #1F2937;
+            margin-bottom: 7px;
         }
 
         .input-wrapper {
             position: relative;
             display: flex;
             align-items: center;
-            background: #f9fafb;
-            border: 2px solid #e5e7eb;
+            background: #F9FAFB;
+            border: 1.5px solid #E5E7EB;
             border-radius: 10px;
-            /* Diperkecil dari 12px */
             overflow: hidden;
-            transition: all 0.3s;
+            transition: all 0.25s ease;
         }
 
         .input-wrapper:focus-within {
-            border-color: #295A60;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(41, 90, 96, 0.1);
-            /* Diperkecil dari 4px */
+            border-color: #F5B800;
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.2);
         }
 
         .input-icon {
-            padding: 12px;
-            /* Diperkecil dari 16px */
+            padding: 12px 14px;
             background: transparent;
-            border-right: 2px solid #e5e7eb;
+            border-right: 1.5px solid #E5E7EB;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #9ca3af;
+            color: #9CA3AF;
+            transition: all 0.25s ease;
         }
 
         .input-wrapper:focus-within .input-icon {
-            border-right-color: #295A60;
-            color: #295A60;
+            border-right-color: #F5B800;
+            color: #D9A000;
         }
 
         .form-control {
             flex: 1;
             border: none;
-            background: transparent;
-            padding: 12px 16px;
-            /* Diperkecil dari 16px 20px */
+            background: transparent !important;
+            padding: 12px 14px;
             font-size: 14px;
-            /* Diperkecil dari 15px */
-            color: #1f2937;
+            color: #141414 !important;
             outline: none;
+            box-shadow: none !important;
         }
 
         .form-control::placeholder {
-            color: #9ca3af;
+            color: #9CA3AF;
         }
 
+        /* Tombol Hitam Tegas dengan Aksen Kuning saat Hover */
         .btn-login {
             width: 100%;
-            background: #295A60;
-            color: white;
+            background: #141414;
+            color: #FFFFFF;
             border: none;
-            padding: 14px;
-            /* Diperkecil dari 16px */
+            padding: 13px;
             border-radius: 10px;
-            /* Diperkecil dari 12px */
-            font-size: 15px;
-            /* Diperkecil dari 16px */
-            font-weight: 600;
+            font-size: 14.5px;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 6px;
-            /* Diperkecil dari 8px */
+            transition: all 0.25s ease;
+            margin-top: 8px;
+            letter-spacing: 0.2px;
         }
 
         .btn-login:hover {
-            background: #1e4449;
+            background: #F5B800;
+            color: #141414;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(41, 90, 96, 0.3);
+            box-shadow: 0 10px 22px rgba(245, 184, 0, 0.35);
         }
 
         .btn-login:active {
             transform: translateY(0);
         }
 
+        .back-link {
+            color: #6B7280;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
 
+        .back-link:hover {
+            color: #141414;
+        }
+
+        /* Panel Kanan - Kuning Amber Cerah Bersih */
         .login-right {
             flex: 1;
             position: relative;
-            min-height: 500px;
-            /* Diperkecil dari 100vh */
-            background: linear-gradient(135deg, #313232, #1a1f3a);
+            min-height: 520px;
+            background: linear-gradient(145deg, #FFC928 0%, #F5B800 58%, #E6A800 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 36px;
         }
 
-        .illustration-wrapper {
-            width: 100%;
-            height: 100%;
-            background-image: url('/image/login.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-
-        .illustration-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 16px;
-        }
-
-        /* Cyber decoration effects */
-        .cyber-circle {
+        /* Aksen garis diagonal lembut di sudut ala referensi */
+        .accent-stripe {
             position: absolute;
-            border: 2px solid rgba(0, 255, 255, 0.2);
-            border-radius: 50%;
-            animation: pulse 3s ease-in-out infinite;
+            background: rgba(255, 255, 255, 0.22);
+            transform: rotate(-28deg);
+            pointer-events: none;
         }
 
-        .cyber-circle:nth-child(1) {
-            width: 250px;
-            /* Diperkecil dari 300px */
-            height: 250px;
+        .accent-stripe.one {
+            width: 140px;
+            height: 620px;
             top: -80px;
-            /* Disesuaikan dari -100px */
-            right: -80px;
-            animation-delay: 0s;
+            right: -30px;
         }
 
-        .cyber-circle:nth-child(2) {
-            width: 160px;
-            /* Diperkecil dari 200px */
-            height: 160px;
-            bottom: -40px;
-            /* Disesuaikan dari -50px */
-            left: -40px;
-            animation-delay: 1s;
+        .accent-stripe.two {
+            width: 36px;
+            height: 620px;
+            top: -80px;
+            left: 38px;
+            background: rgba(20, 20, 20, 0.06);
         }
 
-        @keyframes pulse {
+        .login-right-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+        }
 
-            0%,
-            100% {
-                transform: scale(1);
-                opacity: 0.3;
-            }
+        .login-right-content img {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            filter: drop-shadow(0 16px 26px rgba(20, 20, 20, 0.18));
+        }
 
-            50% {
-                transform: scale(1.1);
-                opacity: 0.6;
-            }
+        .login-right-badge {
+            background: #141414;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 999px;
+        }
+
+        .login-right-badge span {
+            color: #F5B800;
+        }
+
+        /* Strip dekoratif bawah di sudut kanan */
+        .mini-bars {
+            position: absolute;
+            bottom: 22px;
+            right: 24px;
+            display: flex;
+            gap: 5px;
+            z-index: 1;
+        }
+
+        .mini-bars i {
+            display: block;
+            width: 10px;
+            height: 16px;
+            background: rgba(20, 20, 20, 0.85);
+            transform: skewX(-22deg);
+            border-radius: 2px;
+        }
+
+        .mini-bars i:nth-child(2) {
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .mini-bars i:nth-child(3) {
+            background: rgba(20, 20, 20, 0.35);
+        }
+
+        /* Error Alert */
+        .alert {
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .alert-danger {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        /* Icons */
+        .icon-user,
+        .icon-lock {
+            width: 18px;
+            height: 18px;
+        }
+
+        .toggle-password {
+            border: none;
+            background: transparent;
+            padding: 0 14px;
+            height: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #9CA3AF;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .toggle-password:hover,
+        .input-wrapper:focus-within .toggle-password {
+            color: #141414;
+        }
+
+        .toggle-password svg {
+            width: 18px;
+            height: 18px;
         }
 
         /* Responsive Design */
@@ -261,136 +346,51 @@
             }
 
             .login-right {
-                min-height: 250px;
-                /* Diperkecil dari 300px */
+                min-height: 240px;
                 order: -1;
             }
 
-            .login-left {
-                padding: 35px 25px;
-                /* Diperkecil dari 40px 30px */
+            .login-right-content img {
+                width: 145px;
+                height: 145px;
             }
 
-            .login-header h2 {
-                font-size: 24px;
-                /* Diperkecil dari 28px */
+            .login-left {
+                padding: 34px 24px;
             }
         }
 
         @media (max-width: 576px) {
             body {
-                padding: 10px;
+                padding: 12px;
             }
 
             .login-container {
-                border-radius: 14px;
-                /* Diperkecil dari 16px */
+                border-radius: 16px;
             }
 
             .login-left {
-                padding: 25px 18px;
-                /* Diperkecil dari 30px 20px */
-            }
-
-            .logo-section {
-                margin-bottom: 25px;
-                /* Diperkecil dari 30px */
-            }
-
-            .logo-section h1 {
-                font-size: 18px;
-                /* Diperkecil dari 20px */
+                padding: 26px 20px;
             }
 
             .login-header h2 {
-                font-size: 22px;
-                /* Diperkecil dari 24px */
+                font-size: 24px;
             }
-
-            .login-header p {
-                font-size: 13px;
-                /* Diperkecil dari 14px */
-                margin-bottom: 25px;
-                /* Diperkecil dari 30px */
-            }
-
-            .form-control,
-            .btn-login {
-                font-size: 13px;
-                /* Diperkecil dari 14px */
-                padding: 12px 14px;
-                /* Diperkecil dari 14px 16px */
-            }
-
-            .input-icon {
-                padding: 12px;
-                /* Diperkecil dari 14px */
-            }
-        }
-
-        /* Error Alert */
-        .alert {
-            border-radius: 10px;
-            /* Diperkecil dari 12px */
-            padding: 12px 16px;
-            /* Diperkecil dari 14px 18px */
-            margin-bottom: 20px;
-            /* Diperkecil dari 24px */
-            font-size: 13px;
-            /* Diperkecil dari 14px */
-        }
-
-        .alert-danger {
-            background: #fee2e2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
-        }
-
-        /* SVG Icons */
-        .icon-user,
-        .icon-lock {
-            width: 18px;
-            /* Diperkecil dari 20px */
-            height: 18px;
-        }
-
-        .toggle-password {
-            border: none;
-            background: transparent;
-            padding: 0 14px;
-            /* Diperkecil dari 16px */
-            height: 100%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: #9ca3af;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .input-wrapper:focus-within .toggle-password {
-            color: #295A60;
-        }
-
-        .toggle-password svg {
-            width: 18px;
-            /* Diperkecil dari 20px */
-            height: 18px;
         }
     </style>
 </head>
 
 <body>
     <div class="login-container">
-        <!-- Left Side - Form -->
+        <!-- Left Side - Clean White Form -->
         <div class="login-left">
             <div class="logo-section">
-                <img src="{{ asset ('image/logo-pplg.png') }}" alt="Logo PPLG">
-                <h1>Jurusan PPLG</h1>
+                <img src="{{ asset('image/logo-pplg.png') }}" alt="Logo PPLG">
+                <h1>JURUSAN <span>PPLG</span></h1>
             </div>
 
             <div class="login-header">
-                <h2>Halaman Log In</h2>
+                <h2>Halaman <span>Log In</span></h2>
                 <p>Login untuk mengakses Dashboard</p>
             </div>
 
@@ -466,18 +466,24 @@
                 </button>
 
                 <div style="text-align: center; margin-top: 20px;">
-                    <a href="{{ route('home') }}" style="color: #295A60; text-decoration: none; font-size: 13px; font-weight: 500;">
+                    <a href="{{ route('home') }}" class="back-link">
                         ← Kembali ke Beranda
                     </a>
                 </div>
             </form>
         </div>
 
-        <!-- Right Side - Illustration -->
-        <div class="login-right" style="display: flex; justify-content: center; align-items: center;">
-            <img src="{{ asset('image/logo.png') }}"
-                alt="Logo PPLG"
-                style="width: 80%; height: 80%; object-fit: contain;">
+        <!-- Right Side - Amber Yellow Panel -->
+        <div class="login-right">
+            <div class="accent-stripe one"></div>
+            <div class="accent-stripe two"></div>
+            <div class="login-right-content">
+                <img src="{{ asset('image/logo.png') }}" alt="Logo PPLG">
+                <div class="login-right-badge">SMKN 1 <span>Kawali</span></div>
+            </div>
+            <div class="mini-bars" aria-hidden="true">
+                <i></i><i></i><i></i>
+            </div>
         </div>
     </div>
 
@@ -507,4 +513,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
-</html>-
+</html>
